@@ -18,6 +18,13 @@ class AppraisalParseTest(unittest.TestCase):
     def test_missing_fields_use_defaults(self):
         self.assertEqual(Appraisal.parse('{"valence":0.4}').importance, Appraisal().importance)
 
+    def test_tolerates_missing_quote_seen_in_real_model_output(self):
+        ap = Appraisal.parse('{"valence":0.5,"arousal:0.2,"novelty":0.4,"hostility":0,"importance":0.3}')
+        self.assertAlmostEqual(ap.valence, 0.5)
+        self.assertAlmostEqual(ap.arousal, 0.2)
+        self.assertAlmostEqual(ap.novelty, 0.4)
+        self.assertAlmostEqual(ap.importance, 0.3)
+
     def test_garbage_gives_neutral(self):
         self.assertEqual(Appraisal.parse("没有 JSON"), Appraisal())
         self.assertEqual(Appraisal.parse("{坏的}"), Appraisal())

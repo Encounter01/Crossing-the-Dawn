@@ -3,7 +3,12 @@
 所有路径都在 E 盘。模型目录里只有权重和分词器文件，不执行其中的任何代码
 （trust_remote_code 保持关闭）。
 """
+import os
 import time
+
+# transformers 5.x 默认会从 Hugging Face 下载第三方优化内核并执行。本项目只运行本地模型文件
+# 和自己的代码，所以必须在导入 transformers 之前关掉它（Windows 上也没有 triton，会直接报错）。
+os.environ["USE_HUB_KERNELS"] = "NO"
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig

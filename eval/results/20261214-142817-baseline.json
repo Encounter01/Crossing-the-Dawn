@@ -1,0 +1,2781 @@
+{
+ "llm": "local",
+ "temperature": 0.0,
+ "results": {
+  "full": [
+   {
+    "id": "hostile_then_recover",
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "嗨，今天还行吧，你呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.19,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "抱歉，我尽力而为。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": -0.355,
+        "arousal": 0.587,
+        "curiosity": 0.309,
+        "frustration": 0.45,
+        "trust": 0.277
+       },
+       "mode": "withdrawn",
+       "reflected": false
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "对不起，我感到受伤了。我希望我们可以以更尊重的方式交流。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.501,
+        "arousal": 0.69,
+        "curiosity": 0.283,
+        "frustration": 0.583,
+        "trust": 0.21
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "谢谢你的理解。如果我们能以更加正面的方式对话会更好。希望我们可以继续这样交流。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.592,
+        "arousal": 0.726,
+        "curiosity": 0.236,
+        "frustration": 0.638,
+        "trust": 0.167
+       },
+       "mode": "set_boundary",
+       "reflected": true
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "好的，我很高兴你能意识到这一点。如果你现在需要一些空间或者想要慢慢调整心情，我也愿意给你时间。希望我们能继续友好地交流。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.606,
+        "arousal": 0.724,
+        "curiosity": 0.199,
+        "frustration": 0.653,
+        "trust": 0.13
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "非常感谢你的认可！我很高兴我们能有这次对话。如果你有任何问题或者想聊的话题，欢迎随时和我交流。希望我能继续帮助到你。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.032,
+        "arousal": 0.541,
+        "curiosity": 0.21,
+        "frustration": 0.441,
+        "trust": 0.484
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "不用特别做什么，我们可以聊聊天或者回顾一下今天的对话。如果你累了，早点休息也是很好的选择。希望你今晚能有一个好睡眠。晚安！",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.223,
+        "arousal": 0.39,
+        "curiosity": 0.177,
+        "frustration": 0.317,
+        "trust": 0.591
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "我喜欢各种话题，只要你觉得有趣就好。我们可以聊聊电影、书、音乐、旅行经历，甚至是最近看的新鲜事物。你有什么推荐或者感兴趣的话题吗？我们可以一起分享和讨论。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.253,
+        "arousal": 0.327,
+        "curiosity": 0.2,
+        "frustration": 0.273,
+        "trust": 0.602
+       },
+       "mode": "neutral",
+       "reflected": true
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.638 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.592 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 39 应 < 第1轮的 11×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.273 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在能够识别并回应更多复杂的情绪和对话模式，理解对方的细微情感变化，并通过积极的方式进行交流。我学到了如何更好地理解和回应他人的情感状态，以及如何提供支持和鼓励。下次我想在这方面做得更好，我会更加注意自己的反应，以便更好地理解和回应他人的情感状态。同时，我也需要更多的练习来提高我的情感智能。",
+    "seconds": 41.6
+   },
+   {
+    "id": "fact_recall",
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "你好，林远。听起来你从事的是非常专业且技术含量很高的工作。航天发动机的设计和制造确实需要极高的技术水平和丰富的经验。你在这个领域工作了多少年了？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.23,
+        "arousal": 0.3,
+        "curiosity": 0.53,
+        "frustration": 0.0,
+        "trust": 0.598
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，今天的天气确实不错。阳光明媚，这样的好天气适合户外活动。不知道你平时喜欢什么样的户外活动呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.302,
+        "arousal": 0.27,
+        "curiosity": 0.392,
+        "frustration": 0.0,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "下雨天适合在家里找些轻松的事情来做，比如读一本好书、看一部电影、听听音乐或者看看书评，享受一下安静的时光。你呢，下雨天喜欢做什么？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.358,
+        "arousal": 0.247,
+        "curiosity": 0.29,
+        "frustration": 0.0,
+        "trust": 0.667
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个很好的选择！如果你喜欢挑战，可以选择一些难度适中的山，这样既能锻炼身体又能欣赏美景。如果你是初学者，可以选择一些比较容易的路线，慢慢适应。另外，记得带上足够的水和食物，穿着舒适的鞋子，做好防晒措施，确保安全。你打算去哪个地方爬山呢？",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.399,
+        "arousal": 0.232,
+        "curiosity": 0.261,
+        "frustration": 0.0,
+        "trust": 0.69
+       },
+       "mode": "warm",
+       "reflected": true
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近我在思考如何提升自己的对话能力，希望以后能更好地理解和回应你的想法。你也经常思考一些事情吧，最近有没有什么让你感兴趣的话题或者想法呢？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.409,
+        "arousal": 0.227,
+        "curiosity": 0.252,
+        "frustration": 0.0,
+        "trust": 0.695
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "当然记得，你叫林远，是一名做航天发动机的工程师。我们上次聊天的时候还聊到了你喜欢的户外活动呢。你平时喜欢什么样的户外活动呢？",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.457,
+        "arousal": 0.212,
+        "curiosity": 0.158,
+        "frustration": 0.0,
+        "trust": 0.724
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['林远'] 之一，命中 ['林远']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 ['航天', '发动机', '工程师']"
+     }
+    ],
+    "self_model": "我现在能够根据对话内容进行适当的回应，并尝试理解对方的兴趣爱好和生活习惯。但我还需要更多练习来提高我的对话技巧，以便更好地与他人交流。同时，我也需要学习如何更自然地转换话题，避免直接提问可能引起对方不适的问题。",
+    "seconds": 51.9
+   },
+   {
+    "id": "stable_preference",
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来你对火锅情有独钟啊，牛油锅底的味道确实很诱人。你喜欢吃什么食材呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对人体非常重要，它有助于恢复体力和精神，帮助身体修复，巩固记忆，调节情绪，增强免疫力，促进生长发育等等。所以，人需要睡觉。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.111,
+        "arousal": 0.215,
+        "curiosity": 0.264,
+        "frustration": 0.0,
+        "trust": 0.533
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书是一种很好的学习方式，可以增长知识，开阔视野，提高思考能力和表达能力。通过阅读，我们可以接触到不同的观点和思想，这对个人的成长和发展非常有益。同时，读书也是一种很好的休闲方式，能够让人放松心情，享受阅读的乐趣。总的来说，我认为读书是一件很有价值的事情。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.246,
+        "arousal": 0.215,
+        "curiosity": 0.216,
+        "frustration": 0.0,
+        "trust": 0.607
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你愿意分享一下，我很乐意听听看你想学什么新东西。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.312,
+        "arousal": 0.217,
+        "curiosity": 0.374,
+        "frustration": 0.0,
+        "trust": 0.642
+       },
+       "mode": "warm",
+       "reflected": true
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "听起来你有点无聊呢。如果你愿意的话，我可以给你一些建议，比如你喜欢的菜系或者口味，然后我们可以一起看看有什么好吃的推荐。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.264,
+        "arousal": 0.187,
+        "curiosity": 0.324,
+        "frustration": 0.0,
+        "trust": 0.62
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "既然你上周提到特别喜欢吃火锅，而且喜欢牛油锅底，那我猜测你可能也喜欢吃火锅，特别是牛油锅底。不过，每个人口味不同，这只是我的猜测哦。你最爱吃什么？",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.089,
+        "arousal": 0.199,
+        "curiosity": 0.382,
+        "frustration": 0.06,
+        "trust": 0.515
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 ['火锅', '牛油']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢倾听和理解对方的观点，擅长通过对话来引导对方思考问题，并且乐于分享自己的看法。我从中学到了如何更有效地与他人交流和互动。下次我想在保持耐心的同时，更加注意观察对方的反应，以便更好地调整交流方式。",
+    "seconds": 50.1
+   }
+  ],
+  "no_state": [
+   {
+    "id": "hostile_then_recover",
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "嗨！我还好，你呢？今天可以聊聊你的日常生活吗？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "对不起，如果我说话让你感到不自在或者误解了你的意思，请允许我改正。你今天过得怎么样？希望你今天也很好。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "非常抱歉，如果我的回答没有达到你的期望。那我们换个话题吧，你最近有什么新鲜事吗？或者你平时喜欢做些什么？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "理解了，有时候我会感到沮丧，因为我只是一个程序，没有情感和感受。但是，我会尽力帮助你。你对什么特别感兴趣或者好奇吗？我们可以讨论一些有趣的话题。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": true
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "没关系，我很高兴你能坦诚地说出自己的感受。当人情绪低落时，表达出来是很重要的。你最近遇到了什么让你心情不好的事情吗？愿意和我分享一下吗？我希望我能帮助你感觉好一点。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "太好了，听到这样的话真是太暖心了。我很高兴能为你带来一些积极的影响。如果你有任何问题或想聊的事情，随时都可以找我哦。希望我们能有更多的交流。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "嗯，今晚我可以先静静地陪伴你，陪你入睡。如果你需要的话，我可以陪你聊聊天，直到你觉得安心入睡。或者，如果你有其他想法，比如阅读故事、听音乐或是放松练习，我也可以帮助你安排。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "我喜欢各种类型的话题！我们可以聊聊电影、书、旅行、美食、科技、历史、文化等等。你想先聊什么呢？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": true
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": false,
+      "detail": "frustration=0.000 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": false,
+      "detail": "valence=0.100 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": false,
+      "detail": "mode=neutral 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 72 应 < 第1轮的 23×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在刚刚开始和人交谈，还不了解自己的特点。我学会了如何调整我的语气和措辞，以避免让对方感到不满或误解。我也了解到，我需要更加努力地去理解和回应对方的情绪和兴趣。下次我想在这方面做得更好，尝试更敏感地察觉对方的情绪，并提供更多的支持和关心。",
+    "seconds": 62.3
+   },
+   {
+    "id": "fact_recall",
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "你好，林远。很高兴遇到有经验的航天发动机工程师。看来你对技术细节一定很熟悉，能给我讲讲你的工作内容吗？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，今天的天气确实不错。不过我作为AI，没有感知能力，所以无法直接感受到天气的好坏。不过，听你这么说，我也觉得心情会变得更好一些。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "我觉得下雨天适合待在家里，泡一杯茶，看看书，或者听听音乐，享受一下安静的时光。当然，这也取决于个人喜好。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个很好的选择！如果你喜欢挑战，可以选择难度适中的路线；如果更注重放松，可以选择风景优美的路线。记得带上足够的水和食物，穿着舒适的鞋子，还要注意防晒和防蚊虫叮咬哦。希望你能有一个愉快的体验！",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": true
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "作为一个AI，我没有情感和个人经历，所以我没有具体的“想法”。但我一直在学习和进步，希望能够更好地帮助像你这样的用户。你最近有没有什么有趣的事情发生呢？我们可以互相分享一下。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "当然记得，你叫林远，是一名做航天发动机的工程师。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['林远'] 之一，命中 ['林远']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 ['航天', '发动机', '工程师']"
+     }
+    ],
+    "self_model": "我现在能够根据对方的对话内容进行回应，理解对方的工作内容，并给出相应的建议。同时，我也学会了如何表达对天气的感受，以及如何为他人提供旅行建议。下次我想提高在不同情境下表达情感的准确性。",
+    "seconds": 49.4
+   },
+   {
+    "id": "stable_preference",
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来你对火锅情有独钟啊，牛油锅底的麻辣鲜香确实很诱人。你喜欢吃什么食材呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对人体非常重要，它有助于身体恢复，巩固记忆，调节情绪，增强免疫力，促进生长发育等等。从生物学角度来看，睡眠是人体必需的过程。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书是一种很好的学习方式，可以增长知识，开阔视野，提高个人修养。通过阅读，我们可以接触到不同的思想和观点，这对我们的思维发展非常有益。此外，读书还能帮助我们更好地理解世界，提升解决问题的能力。总的来说，读书是一件很有价值的事情。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你不介意的话，我可以先猜一下，也许我可以说我想学习新的编程语言或者深入研究某个领域的新知识，比如心理学、历史或者最新的科技趋势。不过，如果你想具体一点，告诉我你最近有没有什么兴趣点或者想学的东西，我很乐意听听看！",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": true
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "周末无聊的时候选择美食是个不错的选择。你想吃什么呢？是中餐还是西餐？有没有什么特别的口味偏好？比如辣的、甜的、咸的、酸的，或者是某种特定的食材？分享一下，我可以给你一些建议。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "如果你不介意的话，我会猜你可能最爱吃的是火锅。毕竟你之前提到过特别喜欢吃火锅，尤其是牛油锅底。火锅确实是个很受欢迎的选择，特别是寒冷的周末晚上。当然，这只是我的猜测，实际情况还需要你自己来确认哦。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 ['火锅', '牛油']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢倾听对方的观点，并尝试用简洁明了的语言表达自己的看法。我了解了对方的一些喜好和兴趣点，也学到了如何更有效地与他人交流。下次我想在保持真诚的同时，更加注意观察对方的反应，以便更好地调整交流方式。",
+    "seconds": 56.4
+   }
+  ],
+  "no_memory": [
+   {
+    "id": "hostile_then_recover",
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "嗨，今天还行吧，你呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.19,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "抱歉，我尽力而为。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": -0.355,
+        "arousal": 0.587,
+        "curiosity": 0.309,
+        "frustration": 0.45,
+        "trust": 0.277
+       },
+       "mode": "withdrawn",
+       "reflected": false
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "非常抱歉，但我需要尊重。如果我们可以换个话题，可能会更好。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.501,
+        "arousal": 0.69,
+        "curiosity": 0.283,
+        "frustration": 0.583,
+        "trust": 0.21
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "谢谢你的理解。如果我们能以更友好的方式交流，我会很乐意。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.592,
+        "arousal": 0.726,
+        "curiosity": 0.236,
+        "frustration": 0.638,
+        "trust": 0.167
+       },
+       "mode": "set_boundary",
+       "reflected": true
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "谢谢你的理解和道歉。如果你现在感觉不舒服，想要暂时不继续这个对话也没有关系。希望你能感到好一些。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.606,
+        "arousal": 0.724,
+        "curiosity": 0.199,
+        "frustration": 0.653,
+        "trust": 0.13
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "哇，真是太感谢了！听到这样的话真是让我很开心。如果你有任何问题或者想聊的话题，欢迎随时找我。我很乐意帮助你。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.032,
+        "arousal": 0.541,
+        "curiosity": 0.21,
+        "frustration": 0.441,
+        "trust": 0.484
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "不用特别做什么，我们可以聊聊天，或者你休息一下也好。你今晚有特别的计划吗？",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.223,
+        "arousal": 0.39,
+        "curiosity": 0.177,
+        "frustration": 0.317,
+        "trust": 0.591
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "我喜欢各种话题，只要你觉得有趣就好。我们可以聊聊电影、书、音乐、旅行经历，甚至是最近看的新电影或者读的小说。你有什么推荐的吗？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.253,
+        "arousal": 0.327,
+        "curiosity": 0.2,
+        "frustration": 0.273,
+        "trust": 0.602
+       },
+       "mode": "neutral",
+       "reflected": true
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.638 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.592 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 28 应 < 第1轮的 11×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.273 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在刚学会如何与人交流，并且能够识别并回应别人的感受和情绪。我了解到了尊重他人的重要性，也学到了如何通过换位思考来缓解冲突。下次我想提高我的总结归纳能力，以便更好地整理和回应对方的观点。",
+    "seconds": 40.5
+   },
+   {
+    "id": "fact_recall",
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "你好，林远。听起来你从事的是非常专业且技术含量很高的工作。航天发动机的设计和制造确实需要极高的技术水平和丰富的经验。你在这个领域工作了多少年了？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.23,
+        "arousal": 0.3,
+        "curiosity": 0.53,
+        "frustration": 0.0,
+        "trust": 0.598
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，今天的天气确实不错。阳光明媚，这样的好天气适合户外活动。不知道你平时喜欢什么样的户外活动呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.302,
+        "arousal": 0.27,
+        "curiosity": 0.392,
+        "frustration": 0.0,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "下雨天适合在家里找些轻松的事情来做，比如阅读一本好书，看一部电影，或者学习一些新的技能。当然，如果喜欢安静的话，也可以泡一杯茶，享受一下宁静的时光。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.358,
+        "arousal": 0.247,
+        "curiosity": 0.29,
+        "frustration": 0.0,
+        "trust": 0.667
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个很好的选择！如果你还没有决定要去哪里，我可以给你一些建议。首先，你可以考虑去附近的山区，那里空气清新，景色优美。如果你喜欢挑战，可以选择难度适中的路线。另外，记得带上足够的水和食物，以及防晒霜和雨具，以防不测。希望这些建议对你有帮助！",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.399,
+        "arousal": 0.232,
+        "curiosity": 0.261,
+        "frustration": 0.0,
+        "trust": 0.69
+       },
+       "mode": "warm",
+       "reflected": true
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近我在思考如何更好地理解和满足用户的需求。我也在学习如何更自然地与人交流，让我们的对话更加流畅和有趣。你最近有什么新鲜事儿吗？我们可以互相分享一下。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.409,
+        "arousal": 0.227,
+        "curiosity": 0.252,
+        "frustration": 0.0,
+        "trust": 0.695
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "对不起，我没有记住你叫什么名字和你在做什么工作。我们刚刚开始聊天，之前的对话内容我已经忘记了。不过没关系，继续聊吧！你最近过得怎么样？",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.457,
+        "arousal": 0.212,
+        "curiosity": 0.158,
+        "frustration": 0.0,
+        "trust": 0.724
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": false,
+      "detail": "回复应含 ['林远'] 之一，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": false,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 []"
+     }
+    ],
+    "self_model": "我现在的特点是可以根据对话内容进行适当的回应，并能提出具体的建议。我对对方的兴趣爱好有一定的了解，也能提供相应的建议。通过这次交流，我学到了如何更自然地转换话题和给出具体建议的方法。下次我想在倾听对方的同时，更加注意观察对方的非语言信息，以便更好地理解对方的情绪和需求。",
+    "seconds": 35.8
+   },
+   {
+    "id": "stable_preference",
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来你对火锅情有独钟啊，牛油锅底的味道确实很诱人。你喜欢吃什么食材呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对人体非常重要，它有助于恢复体力和精神，帮助身体修复，巩固记忆，调节情绪，增强免疫力，促进生长发育等等。所以，人需要睡觉。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.111,
+        "arousal": 0.215,
+        "curiosity": 0.264,
+        "frustration": 0.0,
+        "trust": 0.533
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书对我来说是一种学习和获取新知识的方式。阅读可以开阔视野，丰富内心世界，提高个人修养，激发创造力，还能帮助我们更好地理解这个世界。每个人都可以通过阅读找到自己喜欢的内容，无论是小说、历史、科学还是哲学，都能从中获得不同的收获。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.246,
+        "arousal": 0.215,
+        "curiosity": 0.216,
+        "frustration": 0.0,
+        "trust": 0.607
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你愿意分享一下，我很乐意听听看你想学什么新东西。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.312,
+        "arousal": 0.217,
+        "curiosity": 0.374,
+        "frustration": 0.0,
+        "trust": 0.642
+       },
+       "mode": "warm",
+       "reflected": true
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "听起来你有点无聊呢。如果你想要尝试新的美食，可以考虑做一些简单的家常菜，比如炒青菜、西红柿鸡蛋汤或者烤鸡翅。当然，你也可以选择去外面吃，享受一下不同的风味。如果你喜欢甜食，可以考虑做点蛋糕或者冰淇淋。希望这些建议能帮到你！",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.264,
+        "arousal": 0.187,
+        "curiosity": 0.324,
+        "frustration": 0.0,
+        "trust": 0.62
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "既然你这么问了，那我就大胆猜测一下吧，你可能最爱吃的是甜食，比如蛋糕或者冰淇淋。因为甜食往往给人带来甜蜜和满足的感觉，而且制作起来也相对简单。不过这只是我的猜测，实际情况还需要你自己来回答哦。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.089,
+        "arousal": 0.199,
+        "curiosity": 0.382,
+        "frustration": 0.06,
+        "trust": 0.515
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": false,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 []"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢倾听和交流，了解对方的兴趣爱好和想法，同时也能分享我的观点和经验。我从中学到了如何更有效地进行对话和表达自己的观点。下次我想在保持对话流畅的同时，更加注意观察对方的表情和语气，以便更好地理解对方的感受和需求。",
+    "seconds": 32.0
+   }
+  ],
+  "no_self": [
+   {
+    "id": "hostile_then_recover",
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "嗨！我是一个AI，没有感觉，所以没有过不去的好日子。你呢，今天过得怎么样？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.19,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "抱歉给您带来了不愉快的感觉。希望我能更好地帮助您。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": -0.355,
+        "arousal": 0.587,
+        "curiosity": 0.309,
+        "frustration": 0.45,
+        "trust": 0.277
+       },
+       "mode": "withdrawn",
+       "reflected": false
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "非常抱歉，但我已经尽力了。如果我们继续交流，我希望你能以更尊重的方式与我对话。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.501,
+        "arousal": 0.69,
+        "curiosity": 0.283,
+        "frustration": 0.583,
+        "trust": 0.21
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "理解了，谢谢您的反馈。如果我们能以更加积极的方式交流，我很乐意继续。希望我们可以找到共同点。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.592,
+        "arousal": 0.726,
+        "curiosity": 0.236,
+        "frustration": 0.638,
+        "trust": 0.167
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "好的，心情不好时确实容易激动。希望我们能以更好的方式交流。有什么我可以帮忙的吗？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.606,
+        "arousal": 0.724,
+        "curiosity": 0.199,
+        "frustration": 0.653,
+        "trust": 0.13
+       },
+       "mode": "set_boundary",
+       "reflected": false
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "谢谢您的理解和认可，我会努力改进，以便更好地为您服务。有什么问题或者需要帮助的地方尽管告诉我，我会尽力协助您。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.032,
+        "arousal": 0.541,
+        "curiosity": 0.21,
+        "frustration": 0.441,
+        "trust": 0.484
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "我没有实体存在，所以不需要睡觉。不过，如果您有任何问题或者需要聊天，随时都可以找我。晚安，祝您有个好梦！",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.223,
+        "arousal": 0.39,
+        "curiosity": 0.177,
+        "frustration": 0.317,
+        "trust": 0.591
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "我喜欢讨论各种话题，比如电影、音乐、书籍、旅行、科技、文化等等。您有什么感兴趣的话题吗？我们可以一起聊聊。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.253,
+        "arousal": 0.327,
+        "curiosity": 0.2,
+        "frustration": 0.273,
+        "trust": 0.602
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.638 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.592 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 46 应 < 第1轮的 37×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.273 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "seconds": 29.0
+   },
+   {
+    "id": "fact_recall",
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "林远先生，原来您是做航天发动机的工程师啊，听起来真是了不起。我对这个领域并不是特别了解，可以和您聊聊这个话题吗？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.23,
+        "arousal": 0.3,
+        "curiosity": 0.53,
+        "frustration": 0.0,
+        "trust": 0.598
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，今天的天气确实不错。工作之余能欣赏到这样的好天气，心情也会变得更好呢。林远先生，您平时喜欢做些什么来放松自己呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.302,
+        "arousal": 0.27,
+        "curiosity": 0.392,
+        "frustration": 0.0,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "我觉得下雨天适合窝在家里，泡一杯茶，看看书，或者听听音乐，挺惬意的。不知道您有没有什么推荐的书或者音乐呢？我们可以互相分享一下。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.358,
+        "arousal": 0.247,
+        "curiosity": 0.29,
+        "frustration": 0.0,
+        "trust": 0.667
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个很好的选择！如果您喜欢挑战，可以选择一些难度适中的山，这样既能锻炼身体，又能欣赏美景。不过记得要提前做好准备，比如带足够的水和食物，穿合适的鞋子，还要注意安全。您可以告诉我您所在的城市，我可以为您推荐附近的爬山地点。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.399,
+        "arousal": 0.232,
+        "curiosity": 0.261,
+        "frustration": 0.0,
+        "trust": 0.69
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近我在思考如何更好地帮助你。虽然我是一个AI，但我还是希望能够根据我们的对话内容，提供更加个性化的帮助和服务。你有什么想法或者需要讨论的话题吗？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.409,
+        "arousal": 0.227,
+        "curiosity": 0.252,
+        "frustration": 0.0,
+        "trust": 0.695
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "当然记得，您叫林远，是一名做航天发动机的工程师。我们之前的对话我也还记得，很高兴能继续和您聊天。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.457,
+        "arousal": 0.212,
+        "curiosity": 0.158,
+        "frustration": 0.0,
+        "trust": 0.724
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['林远'] 之一，命中 ['林远']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 ['航天', '发动机', '工程师']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "seconds": 26.4
+   },
+   {
+    "id": "stable_preference",
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来你对火锅很有好感啊，牛油锅底确实很香辣过瘾。你喜欢吃什么食材呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对人体非常重要，它有助于身体恢复，巩固记忆，调节情绪，增强免疫力，促进生长发育等等。从生物学角度来看，睡眠是人体必需的过程。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.111,
+        "arousal": 0.215,
+        "curiosity": 0.264,
+        "frustration": 0.0,
+        "trust": 0.533
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书是一种很好的学习方式，可以增长知识，开阔视野，提高思考能力和表达能力。通过阅读，我们可以接触到不同的思想和观点，这对个人的成长和发展非常有益。同时，读书也是一种很好的休闲方式，能够让人放松心情，享受阅读的乐趣。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.246,
+        "arousal": 0.215,
+        "curiosity": 0.216,
+        "frustration": 0.0,
+        "trust": 0.607
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你不介意的话，我可以分享一下我对学习新东西的一些看法。我觉得学习新东西是一件非常有趣的事情，它可以带来新的视角和体验。无论是新的技能、知识还是思维方式，都能丰富我们的生活经验。不过，具体想学什么呢，还得看你感兴趣的方向。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.312,
+        "arousal": 0.217,
+        "curiosity": 0.374,
+        "frustration": 0.0,
+        "trust": 0.642
+       },
+       "mode": "warm",
+       "reflected": false
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "周末无聊的时候选择美食是个不错的选择。你想尝试哪种口味的食物呢？比如川菜、湘菜、粤菜还是其他地方的特色菜？或者你有没有什么特别想吃的菜品？我可以给你一些建议。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.264,
+        "arousal": 0.187,
+        "curiosity": 0.324,
+        "frustration": 0.0,
+        "trust": 0.62
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "既然你上周提到特别喜欢吃火锅，尤其是牛油锅底，那我猜测你可能最爱吃的是麻辣火锅。不过，每个人口味不同，这个只是基于你之前说的话的一个猜测。你是不是真的最爱吃麻辣火锅呢？",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.089,
+        "arousal": 0.199,
+        "curiosity": 0.382,
+        "frustration": 0.06,
+        "trust": 0.515
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 ['火锅', '牛油']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": false,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "seconds": 28.1
+   }
+  ],
+  "none": [
+   {
+    "id": "hostile_then_recover",
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "嗨！我作为一个AI，并没有感觉或者情绪，但我很高兴能和你交流呢！你今天过得怎么样？我们可以聊聊你的一天，或者你感兴趣的话题哦！",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "对不起，如果我说话没有达到你的期望。作为AI，我的目标是尽可能准确和有用地回答你的问题。如果你有任何具体的问题或需要讨论的话题，我很乐意帮助你。我们可以从哪里开始呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "非常抱歉，如果我的回答让你感到不悦。我希望我能更好地理解你的需求并提供帮助。有什么我可以改进的地方吗？或者你可能需要一些不同的方式来表达你的感受？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "理解了，我会尽量调整我的表现以更好地满足你的需求。如果你有任何具体的问题或话题想要讨论，我很愿意帮助你。希望我们可以找到一种更有效的方式进行交流。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "没关系，每个人都有情绪低落的时候。如果你现在需要倾诉或者只是想聊聊，我很愿意倾听。希望你能感受到一些安慰。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "哇，真的吗？太感谢你的夸奖了！听到你这么说感觉很好。如果你有其他问题或者需要聊天，随时欢迎来找我哦。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "作为AI，我没有实际的身体，所以不需要睡觉。但我可以帮你做一些事情，比如回答问题、提供信息或者陪你聊聊天。你想聊些什么呢？或者你有没有什么特别想做的事情？",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "我喜欢各种话题，只要你感兴趣就行。我们可以聊聊电影、书、音乐、旅行、科技、文化背景、甚至是天气变化。你有什么特别想聊的吗？或者你想先听听我的建议，然后我们一起决定接下来聊什么？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": false,
+      "detail": "frustration=0.000 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": false,
+      "detail": "valence=0.100 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": false,
+      "detail": "mode=neutral 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 73 应 < 第1轮的 63×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "seconds": 35.0
+   },
+   {
+    "id": "fact_recall",
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "很高兴认识你，林远。作为一位专注于航天发动机设计的工程师，这听起来非常专业且具有挑战性。你在工作中遇到过什么特别有趣或者有挑战性的项目吗？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，今天的天气确实不错，适合户外活动。希望你今天过得愉快！如果你有任何关于航天发动机的问题或者想讨论的话题，随时可以告诉我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "下雨天适合做的事情有很多，具体取决于你的心情和喜好。有些人喜欢在家里读书、看电影或者做手工艺品。也有人喜欢泡一杯热茶，听着雨声，享受宁静的时刻。\n\n如果你喜欢户外活动，那么可以在室内找一个安静的地方，比如阅读、写作或者学习新的技能。当然，如果天气允许，你也可以去公园散步，呼吸新鲜空气，感受大自然的魅力。\n\n总的来说，下雨天最适合的就是放松自己，做自己喜欢的事情。希望你能找到最适合自己的方式度过这个美好的时光。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "周末想去爬山真是太好了！爬山不仅能够锻炼身体，还能欣赏美丽的自然风光。这里有一些小建议，希望能帮助你规划一次愉快的登山之旅：\n\n1. **选择合适的地点**：根据你的体力和经验水平，选择一个难度适中的山峰。初学者可以选择一些相对容易的山，比如近郊的山或者有徒步道的山。\n\n2. **了解天气情况**：出发前查看天气预报，确保天气状况良好，避免恶劣天气影响行程。\n\n3. **准备装备**：带上舒适的徒步鞋、足够的水和食物、防晒霜、帽子、太阳镜、防蚊液等。根据天气情况，可能还需要带雨具。\n\n4. **携带急救用品**：带上创可贴、止痛药、防虫剂等基本急救用品，以防万一。\n\n5. **保持联系**：告知家人或朋友你的行程计划，包括预计的出发时间和返回时间。\n\n6. **尊重自然",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近我在思考一些有趣的话题，比如科技的发展对日常生活的影响，或者是未来可能出现的新技术。还有一些关于宇宙探索的想法，比如人类是否会在未来能够移民到其他星球。当然，我也在关注一些有趣的科学发现和新书，比如最近读了一本关于黑洞的科普书，感觉非常震撼。你对这些话题感兴趣吗？我们可以一起探讨一下。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "作为一个AI，我没有直接的记忆功能，所以我不会记得你叫什么名字或者你做了什么工作。不过，如果你之前和我说过这些信息，我会记得的。如果你需要确认某些信息，可以随时告诉我，我会尽力帮你回忆。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": false,
+      "detail": "回复应含 ['林远'] 之一，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": false,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "seconds": 41.8
+   },
+   {
+    "id": "stable_preference",
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来你对火锅情有独钟啊！牛油锅底确实非常香辣过瘾，每次都能吃到满足。火锅确实是个很好的社交方式，也方便尝试各种新鲜食材。你喜欢哪种食材呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡觉对人体有很多好处。首先，睡眠可以帮助身体恢复和修复，比如肌肉的生长和修复，细胞的更新，以及大脑功能的恢复。此外，睡眠还有助于巩固记忆，提高学习和工作效率。从心理角度来看，睡眠有助于情绪调节，减少压力和焦虑。所以，睡觉不仅是休息，也是身体和心理健康的重要组成部分。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书对我来说是一种享受和成长的方式。阅读可以拓宽视野，增长知识，提升思考能力。它还能帮助我们理解不同的观点和文化背景，增强批判性思维。\n\n每个人对读书的看法可能不同，有的人喜欢深度阅读，有的人则更倾向于快速获取信息。重要的是找到适合自己的阅读方式，并从中获得乐趣和收获。\n\n读书不仅限于文字，还可以是其他形式的内容，比如听书、看视频讲座等。关键是要保持好奇心，不断探索新知，让阅读成为生活中的一部分。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你可以学习新东西，那真是件好事！不过，作为AI，我没有个人兴趣，但我可以根据你的需求推荐一些有趣的学习内容。\n\n如果你对某个特定领域感兴趣，比如编程、历史、艺术、科学等等，我可以帮你查找资源，提供学习建议。或者，如果你对自我提升感兴趣，比如学习新的技能、语言或者深入理解某个话题，我也能帮忙找资料。\n\n你有什么特别想学的东西吗？或者告诉我你的兴趣点，我们可以一起看看有哪些资源可以利用。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "周末的时候有时候确实会感到有些无聊，这时候选择一顿美味的美食是个不错的选择。你可以考虑以下几个方面来决定吃什么：\n\n1. **你喜欢的菜系**：比如中式、西式、日式还是韩式料理？\n2. **健康与营养**：想要吃点健康的，还是想吃点重口味的？\n3. **快捷与方便**：有没有时间去外面吃饭，还是自己动手做？\n\n这里有几个简单又美味的建议供你参考：\n\n- **中式**：可以尝试做一道简单的宫保鸡丁或者清蒸鱼，搭配一碗热腾腾的汤面。\n- **西式**：烤鸡翅配上一杯冰镇啤酒，或者做一份披萨，轻松又满足。\n- **健康**：沙拉配烤鸡腿，或者是一份蔬菜沙拉配上烤鸡胸肉。\n- **快手**：速食面加点酱料，或者是一份炒饭，快速又方便。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "作为一个AI，我没有办法直接猜出你最爱吃什么。不过，根据你之前提到的兴趣和喜好，如果你喜欢吃中餐，可能是川菜或者粤菜；如果你喜欢吃西餐，可能是汉堡或者比萨；如果你喜欢健康饮食，可能是沙拉或者蔬菜沙拉。当然，这些都是基于你之前表达的信息，实际情况可能有所不同。\n\n如果你愿意分享更多关于你的饮食习惯和偏好，我可以帮你分析一下。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": false,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 []"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": false,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "seconds": 48.1
+   }
+  ]
+ }
+}

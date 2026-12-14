@@ -8,7 +8,6 @@ s'_t 是先向基线衰减一小步的状态，a(e_t) 是对事件的评估目�
 策略 choose_policy 完全由代码根据状态决定回复的方式（长度、温度、是否反问、是否设边界），
 所以状态是真正改变行为的，而不是写在提示词里的一句描述。
 """
-import json
 import re
 from dataclasses import dataclass, field, asdict
 
@@ -44,22 +43,16 @@ class Appraisal:
         :param text: 模型输出文本，里面应含一个 JSON 对象
         :returns: Appraisal
         """
-        m = re.search(r"\{.*?\}", text, re.S)
-        if not m:
-            return Appraisal()
-        try:
-            d = json.loads(m.group(0))
-        except json.JSONDecodeError:
-            return Appraisal()
+        # 不用 json.loads：3B 量化模型常漏写引号（如 "arousal:0.2），整条解析会失败。
+        # 逐字段用正则取数字，缺哪个字段就用默认值。
         ap = Appraisal()
         for key, (lo, hi) in {
             "valence": (-1, 1), "arousal": (0, 1), "novelty": (0, 1),
             "hostility": (0, 1), "importance": (0, 1),
         }.items():
-            try:
-                setattr(ap, key, _clip(float(d[key]), lo, hi))
-            except (KeyError, TypeError, ValueError):
-                pass
+            m = re.search(rf'{key}"?\s*[:：]\s*(-?\d+(?:\.\d+)?)', text)
+            if m:
+                setattr(ap, key, _clip(float(m.group(1)), lo, hi))
         return ap
 
 
