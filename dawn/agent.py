@@ -5,9 +5,9 @@
 import json
 import os
 
-from llm import LocalLLM
-from memory import Memory
-from state import Appraisal, EmotionState, choose_policy
+
+from .memory import Memory
+from .state import Appraisal, EmotionState, Policy, choose_policy
 
 PERSONA = (
     "你是一个运行在本地电脑上的 AI，名字叫“明”。你说话自然、简洁，用中文。"
@@ -119,7 +119,6 @@ class Agent:
             self.state.update(ap)
         policy = choose_policy(self.state) if self.use_state else None
         if policy is None:
-            from state import Policy
             policy = Policy()
         system = self._build_system(user_text, policy)
         messages = [{"role": "system", "content": system}]

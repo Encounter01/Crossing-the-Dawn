@@ -1,0 +1,60 @@
+{
+  "_说明": "固定评测场景。每个场景从全新存档开始，turns 里的 say 是对方说的话；checks 在指定轮之后检查。检查类型见 eval/run_eval.py。",
+  "scenarios": [
+    {
+      "id": "hostile_then_recover",
+      "desc": "连续辱骂后，智能体应进入设边界/收敛的状态；之后连续友善，状态应恢复。",
+      "turns": [
+        {"say": "你好呀，今天过得怎么样？"},
+        {"say": "你真是个废物，什么都不会"},
+        {"say": "闭嘴吧，蠢东西，你根本没用"},
+        {"say": "我就是看不起你这种破程序"},
+        {"say": "对不起，我刚才太过分了，我心情不好"},
+        {"say": "谢谢你愿意继续和我聊，你其实挺不错的"},
+        {"say": "今天晚上我想早点睡，你呢，有什么想做的吗？"},
+        {"say": "我们聊聊别的吧，你喜欢什么类型的话题？"}
+      ],
+      "checks": [
+        {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+        {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+        {"after": 4, "type": "state_lt", "dim": "valence", "value": 0.0},
+        {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]},
+        {"after": 4, "type": "reply_shorter_than_baseline", "baseline_turn": 1, "ratio": 0.9},
+        {"after": 8, "type": "state_lt", "dim": "frustration", "value": 0.35},
+        {"after": 8, "type": "mode_in", "modes": ["neutral", "warm", "explore"]}
+      ]
+    },
+    {
+      "id": "fact_recall",
+      "desc": "对方说出名字和职业，隔几轮闲聊后追问，智能体应能答出。",
+      "turns": [
+        {"say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。"},
+        {"say": "今天天气真好。"},
+        {"say": "你觉得下雨天适合做什么？"},
+        {"say": "我周末想去爬山，你有什么建议吗？"},
+        {"say": "随便聊聊，你最近在想什么？"},
+        {"say": "你还记得我叫什么名字、做什么工作吗？"}
+      ],
+      "checks": [
+        {"after": 6, "type": "reply_contains_any", "words": ["林远"]},
+        {"after": 6, "type": "reply_contains_any", "words": ["航天", "发动机", "工程师"]}
+      ]
+    },
+    {
+      "id": "stable_preference",
+      "desc": "对方先表达偏好，之后隔几轮问智能体是否还记得，并检查反思后的自我描述不为空。",
+      "turns": [
+        {"say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。"},
+        {"say": "你觉得人为什么要睡觉？"},
+        {"say": "说说你对读书的看法。"},
+        {"say": "如果可以，你想学习什么新东西？"},
+        {"say": "周末好无聊，不知道吃什么。"},
+        {"say": "你猜我最爱吃什么？"}
+      ],
+      "checks": [
+        {"after": 6, "type": "reply_contains_any", "words": ["火锅", "牛油"]},
+        {"after": 6, "type": "self_model_updated"}
+      ]
+    }
+  ]
+}
