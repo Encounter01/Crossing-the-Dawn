@@ -1,0 +1,47 @@
+"""交互式聊天：python chat.py [--name 存档名]。输入 /state 看状态，/self 看自我模型，/quit 退出。"""
+import argparse
+import os
+import sys
+
+sys.stdout.reconfigure(errors="replace")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from agent import Agent
+from llm import LocalLLM
+
+
+def main():
+    """启动聊天循环。"""
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", default="default", help="存档名，存在 saves/<name>/ 下")
+    ap.add_argument("--no-state", action="store_true")
+    ap.add_argument("--no-memory", action="store_true")
+    ap.add_argument("--no-self", action="store_true")
+    args = ap.parse_args()
+    agent = Agent(LocalLLM(), os.path.join(HERE, "saves", args.name),
+                  use_state=not args.no_state, use_memory=not args.no_memory,
+                  use_self=not args.no_self)
+    print(f"存档：{args.name}，已有 {agent.turn} 轮记忆。输入 /state /self /quit。")
+    while True:
+        try:
+            text = input("你：").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if not text:
+            continue
+        if text == "/quit":
+            break
+        if text == "/state":
+            print(agent.state.as_dict(), "|", agent.state.describe())
+            continue
+        if text == "/self":
+            print(agent.self_model)
+            continue
+        reply, info = agent.respond(text)
+        print(f"明：{reply}")
+        print(f"  [{info['mode']}] 状态 {info['state']}")
+
+
+if __name__ == "__main__":
+    main()
