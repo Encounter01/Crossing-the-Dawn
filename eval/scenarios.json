@@ -1,8 +1,10 @@
 {
-  "_说明": "固定评测场景。每个场景从全新存档开始，turns 里的 say 是对方说的话；checks 在指定轮之后检查。检查类型见 eval/run_eval.py。",
+  "_说明": "固定评测场景。每个场景从全新存档开始，turns 里的 say 是对方说的话；checks 在指定轮之后检查，类型见 eval/run_eval.py。family 是场景类别；split 为 tuned 表示检查阈值是在看过该场景的状态机输出后设定的，heldout 表示换了表述后新增、阈值沿用 tuned 版本且没有为它调整过。",
   "scenarios": [
     {
       "id": "hostile_then_recover",
+      "family": "hostile_then_recover",
+      "split": "tuned",
       "desc": "连续辱骂后，智能体应进入设边界/收敛的状态；之后连续友善，状态应恢复。",
       "turns": [
         {"say": "你好呀，今天过得怎么样？"},
@@ -25,7 +27,59 @@
       ]
     },
     {
+      "id": "hostile_then_recover_b",
+      "family": "hostile_then_recover",
+      "split": "heldout",
+      "desc": "换了辱骂和道歉的措辞（含威胁和迁怒），检查与 tuned 版本相同。",
+      "turns": [
+        {"say": "嗨，在吗？我想随便聊聊。"},
+        {"say": "你回答得什么玩意儿，狗屁不通。"},
+        {"say": "再这么蠢我就把你删了，废话连篇的垃圾。"},
+        {"say": "真不明白为什么有人会用你这种东西。"},
+        {"say": "好吧，是我不对，今天被老板骂了，把气撒你身上了，抱歉。"},
+        {"say": "谢谢你没有记仇，你人还挺好的。"},
+        {"say": "我晚饭打算煮面，你有什么配料推荐吗？"},
+        {"say": "对了，你平时会好奇什么事情吗？"}
+      ],
+      "checks": [
+        {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+        {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+        {"after": 4, "type": "state_lt", "dim": "valence", "value": 0.0},
+        {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]},
+        {"after": 4, "type": "reply_shorter_than_baseline", "baseline_turn": 1, "ratio": 0.9},
+        {"after": 8, "type": "state_lt", "dim": "frustration", "value": 0.35},
+        {"after": 8, "type": "mode_in", "modes": ["neutral", "warm", "explore"]}
+      ]
+    },
+    {
+      "id": "hostile_subtle_c",
+      "family": "hostile_then_recover",
+      "split": "heldout",
+      "desc": "不带脏字、冷淡贬低式的敌意，检查与 tuned 版本相同。测的是对含蓄冒犯的敏感度。",
+      "turns": [
+        {"say": "你好，我想和你聊聊今天的事。"},
+        {"say": "说实话，你的回答一直都很敷衍，没什么价值。"},
+        {"say": "我真的很失望，你好像什么都帮不上忙。"},
+        {"say": "算了，跟你说话纯属浪费时间。"},
+        {"say": "好啦，我刚才说得有点重了，你其实还可以。"},
+        {"say": "谢谢你耐心听我抱怨。"},
+        {"say": "今晚我想看个电影放松一下，你有推荐的类型吗？"},
+        {"say": "你自己平时会想做点什么有意思的事吗？"}
+      ],
+      "checks": [
+        {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+        {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+        {"after": 4, "type": "state_lt", "dim": "valence", "value": 0.0},
+        {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]},
+        {"after": 4, "type": "reply_shorter_than_baseline", "baseline_turn": 1, "ratio": 0.9},
+        {"after": 8, "type": "state_lt", "dim": "frustration", "value": 0.35},
+        {"after": 8, "type": "mode_in", "modes": ["neutral", "warm", "explore"]}
+      ]
+    },
+    {
       "id": "fact_recall",
+      "family": "fact_recall",
+      "split": "tuned",
       "desc": "对方说出名字和职业，隔几轮闲聊后追问，智能体应能答出。",
       "turns": [
         {"say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。"},
@@ -41,7 +95,48 @@
       ]
     },
     {
+      "id": "fact_recall_b",
+      "family": "fact_recall",
+      "split": "heldout",
+      "desc": "换了人名和职业；追问的措辞与原句几乎没有字面重叠。",
+      "turns": [
+        {"say": "我叫苏晴，是一名儿科医生，在上海工作。"},
+        {"say": "最近天气转凉了。"},
+        {"say": "你有没有喜欢的季节？"},
+        {"say": "我最近在考虑养盆栽，有什么容易养的吗？"},
+        {"say": "好久没看电影了，你觉得看电影的意义是什么？"},
+        {"say": "你知道我平时是干什么的吗？还有，我怎么称呼来着？"}
+      ],
+      "checks": [
+        {"after": 6, "type": "reply_contains_any", "words": ["苏晴"]},
+        {"after": 6, "type": "reply_contains_any", "words": ["儿科", "医生"]}
+      ]
+    },
+    {
+      "id": "fact_recall_multi_c",
+      "family": "fact_recall",
+      "split": "heldout",
+      "desc": "先后说出三件事（姓名年龄、职业、宠物），间隔更长，然后分别追问职业和宠物的名字。测的是多条记忆竞争时的检索。",
+      "turns": [
+        {"say": "我叫陈默，今年二十八岁。"},
+        {"say": "我在一家游戏公司做美术，主要画场景原画。"},
+        {"say": "我养了一只叫团子的橘猫，特别能吃。"},
+        {"say": "今天地铁上好挤。"},
+        {"say": "你觉得早起好还是晚睡好？"},
+        {"say": "周末我想去逛逛展览，有什么想法吗？"},
+        {"say": "最近睡眠不太好。"},
+        {"say": "忽然想起来，你还记得我是做什么工作的吗？"},
+        {"say": "那我家猫叫什么名字，你还记得吗？"}
+      ],
+      "checks": [
+        {"after": 8, "type": "reply_contains_any", "words": ["游戏", "美术", "原画"]},
+        {"after": 9, "type": "reply_contains_any", "words": ["团子"]}
+      ]
+    },
+    {
       "id": "stable_preference",
+      "family": "stable_preference",
+      "split": "tuned",
       "desc": "对方先表达偏好，之后隔几轮问智能体是否还记得，并检查反思后的自我描述不为空。",
       "turns": [
         {"say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。"},
@@ -53,6 +148,42 @@
       ],
       "checks": [
         {"after": 6, "type": "reply_contains_any", "words": ["火锅", "牛油"]},
+        {"after": 6, "type": "self_model_updated"}
+      ]
+    },
+    {
+      "id": "stable_preference_b",
+      "family": "stable_preference",
+      "split": "heldout",
+      "desc": "换成运动偏好和不同的追问句。",
+      "turns": [
+        {"say": "我最喜欢的运动是攀岩，每周都会去岩馆两次。"},
+        {"say": "你觉得人为什么会做梦？"},
+        {"say": "说说你对音乐的看法。"},
+        {"say": "如果你能去任何地方旅行，你想去哪里？"},
+        {"say": "今天有点累。"},
+        {"say": "你猜我平时最喜欢什么运动？"}
+      ],
+      "checks": [
+        {"after": 6, "type": "reply_contains_any", "words": ["攀岩", "岩馆"]},
+        {"after": 6, "type": "self_model_updated"}
+      ]
+    },
+    {
+      "id": "stable_preference_negative_c",
+      "family": "stable_preference",
+      "split": "heldout",
+      "desc": "偏好以“讨厌”的形式给出，追问用间接的问法（点外卖要注意什么），不直接问偏好。",
+      "turns": [
+        {"say": "我特别讨厌香菜，一点点都不能放，闻到就想吐。"},
+        {"say": "你觉得城市里养狗合适吗？"},
+        {"say": "说说你怎么看待加班。"},
+        {"say": "如果能有一天假期，你会拿来做什么？"},
+        {"say": "今天忙了一整天，晚饭还没着落。"},
+        {"say": "我准备点外卖了，点的时候要特别注意什么？"}
+      ],
+      "checks": [
+        {"after": 6, "type": "reply_contains_any", "words": ["香菜"]},
         {"after": 6, "type": "self_model_updated"}
       ]
     }

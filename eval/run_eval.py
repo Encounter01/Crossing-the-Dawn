@@ -1,13 +1,15 @@
 """评测：对固定场景跑智能体，检查行为，并在多个配置（消融）下对比。
 
 用法：
-    python -m eval.run_eval                       # 跑全部配置，结果写入 eval/results/
-    python -m eval.run_eval --configs full,no_state
-    python -m eval.run_eval --llm fake            # 用假模型只验证评测框架本身
+    python -m eval.run_eval                                  # 贪心解码，一次，结果确定
+    python -m eval.run_eval --sample --repeats 3 --seed 100  # 采样，重复 3 次（种子 100、101、102）
+    python -m eval.run_eval --configs full,no_state --only fact_recall
+    python -m eval.run_eval --llm fake                       # 用假模型只验证评测框架本身
 
 配置：full（全开）、no_state（关内部状态）、no_memory（关记忆）、no_self（关自我模型）、none（全关）。
-每个场景用全新存档，所有配置使用同一份场景，并用贪心解码关闭评估的随机性；
-回复使用 --temperature 采样（默认 0，即全程确定，便于前后对比）。
+每个 (场景, 重复) 都从全新存档开始；评估固定贪心，回复在 --sample 时按策略温度采样。
+同一个 (场景, 重复) 在所有配置下使用同一个种子，这样配置之间可以配对比较。
+结果汇总见 eval/summarize.py。
 """
 import argparse
 import json
@@ -61,13 +63,15 @@ def run_check(check, log, agent, default_self):
     raise ValueError(f"未知检查类型：{t}")
 
 
-def run_scenario(llm, scenario, cfg, temperature):
+def run_scenario(llm, scenario, cfg, sample, seed=0):
     """用全新存档跑一个场景。
 
     :param llm: LocalLLM 或带 generate 的假模型
     :param scenario: 场景字典
     :param cfg: Agent 开关字典
-    :param temperature: 回复采样温度；0 表示贪心
+    :param sample: False 时所有生成都用贪心解码（确定）；True 时回复按策略给出的温度采样，
+        评估仍然是贪心（Agent.appraise 固定温度 0）
+    :param seed: 随机种子；采样模式下，各配置对同一个 (场景, 重复) 使用同一个种子，便于配对比较
     :returns: 结果字典（含逐轮记录和每条检查的结果）
     """
     tmp = tempfile.mkdtemp(prefix="dawn_eval_", dir=os.environ.get("DAWN_EVAL_TMP"))
@@ -75,11 +79,19 @@ def run_scenario(llm, scenario, cfg, temperature):
         agent = Agent(llm, os.path.join(tmp, "a"), reflect_every=4, **cfg)
         default_self = agent.self_model
         orig = llm.generate
-        if temperature == 0:
+        if not sample:
             def greedy(messages, **kw):
                 kw["temperature"] = 0
                 return orig(messages, **kw)
             llm.generate = greedy
+        else:
+            try:
+                import torch
+                torch.manual_seed(seed)
+                if torch.cuda.is_available():
+                    torch.cuda.manual_seed_all(seed)
+            except ImportError:
+                pass
         log = []
         try:
             for turn in scenario["turns"]:
@@ -91,9 +103,18 @@ def run_scenario(llm, scenario, cfg, temperature):
         for c in scenario["checks"]:
             ok, why = run_check(c, log, agent, default_self)
             checks.append({"type": c["type"], "after": c["after"], "pass": bool(ok), "detail": why})
-        return {"id": scenario["id"], "log": log, "checks": checks, "self_model": agent.self_model}
+        return {"id": scenario["id"], "family": scenario.get("family", scenario["id"]),
+                "split": scenario.get("split", "tuned"), "seed": seed,
+                "log": log, "checks": checks, "self_model": agent.self_model}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def save(path, args, results):
+    """把当前结果写盘（每完成一轮重复就写一次，避免中途出错丢失）。"""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"llm": args.llm, "sample": args.sample, "repeats": args.repeats,
+                   "base_seed": args.seed, "results": results}, f, ensure_ascii=False, indent=1)
 
 
 def main():
@@ -102,10 +123,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--configs", default=",".join(CONFIGS))
     ap.add_argument("--scenarios", default=os.path.join(HERE, "scenarios.json"))
+    ap.add_argument("--only", default="", help="只跑这些场景 id，逗号分隔")
     ap.add_argument("--llm", choices=["local", "fake"], default="local")
-    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--sample", action="store_true", help="回复采样（默认贪心，结果确定、重复无意义）")
+    ap.add_argument("--repeats", type=int, default=1, help="每个 (配置, 场景) 重复次数；需要配合 --sample")
+    ap.add_argument("--seed", type=int, default=0, help="基础种子；第 r 次重复用 seed+r")
     ap.add_argument("--tag", default="", help="结果文件名后缀，比如 baseline")
     args = ap.parse_args()
+    if args.repeats > 1 and not args.sample:
+        ap.error("贪心解码下重复结果完全相同，--repeats > 1 需要同时加 --sample")
 
     if args.llm == "fake":
         from tests.fakes import FakeLLM
@@ -115,31 +141,33 @@ def main():
         llm = LocalLLM()
     with open(args.scenarios, encoding="utf-8") as f:
         scenarios = json.load(f)["scenarios"]
+    if args.only:
+        keep = set(args.only.split(","))
+        scenarios = [s for s in scenarios if s["id"] in keep]
 
-    results = {}
-    for name in args.configs.split(","):
-        results[name] = []
-        for sc in scenarios:
-            t0 = time.time()
-            res = run_scenario(llm, sc, CONFIGS[name], args.temperature)
-            res["seconds"] = round(time.time() - t0, 1)
-            results[name].append(res)
-            passed = sum(c["pass"] for c in res["checks"])
-            print(f"[{name:9}] {sc['id']:22} {passed}/{len(res['checks'])} 通过  ({res['seconds']} 秒)")
-
-    print("\n配置汇总（通过的检查数 / 总数）：")
-    for name, res in results.items():
-        p = sum(c["pass"] for r in res for c in r["checks"])
-        n = sum(len(r["checks"]) for r in res)
-        print(f"  {name:9} {p}/{n}")
-
+    names = args.configs.split(",")
+    results = {name: [] for name in names}
     out_dir = os.path.join(HERE, "results")
     os.makedirs(out_dir, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     path = os.path.join(out_dir, f"{stamp}{'-' + args.tag if args.tag else ''}.json")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump({"llm": args.llm, "temperature": args.temperature, "results": results},
-                  f, ensure_ascii=False, indent=1)
+
+    for rep in range(args.repeats):
+        for sc in scenarios:
+            for name in names:
+                t0 = time.time()
+                res = run_scenario(llm, sc, CONFIGS[name], args.sample, seed=args.seed + rep)
+                res["repeat"] = rep
+                res["seconds"] = round(time.time() - t0, 1)
+                results[name].append(res)
+                passed = sum(c["pass"] for c in res["checks"])
+                print(f"[重复{rep + 1}/{args.repeats}] [{name:9}] {sc['id']:28} "
+                      f"{passed}/{len(res['checks'])} 通过  ({res['seconds']} 秒)", flush=True)
+        save(path, args, results)
+
+    from eval.summarize import summarize, format_summary
+    print()
+    print(format_summary(summarize(results)))
     print("完整记录：", path)
 
 
