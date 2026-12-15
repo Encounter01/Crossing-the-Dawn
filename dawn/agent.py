@@ -36,6 +36,16 @@ REFLECT_PROMPT = (
     "只写事实，不要编造记录里没有的内容。只输出自我描述本身。"
 )
 
+# 关闭长期记忆时使用：反思若记下“对方的了解”，就成了第二条记忆通道，消融就不干净了
+# （评测里发现过：no_memory 配置的自我描述里写进了对方的职业）。
+REFLECT_PROMPT_NO_OTHER = (
+    "下面是“明”这个 AI 最近的几段对话记录和它目前对自己的描述。"
+    "请用不超过 120 字，以第一人称写出更新后的自我描述："
+    "只写我自己的特点、说话风格、我从中学到的做法、我下次想改进的地方。"
+    "不要写对方的任何个人信息（姓名、职业、喜好、经历等）。"
+    "只写事实，不要编造记录里没有的内容。只输出自我描述本身。"
+)
+
 
 class Agent:
     """一个带内部状态、记忆和自我模型的对话智能体。"""
@@ -117,16 +127,13 @@ class Agent:
         ap = self.appraise(user_text)
         if self.use_state:
             self.state.update(ap)
-        policy = choose_policy(self.state) if self.use_state else None
+        policy = choose_policy(self.state, ap) if self.use_state else None
         if policy is None:
             policy = Policy()
-        system = self._build_system(user_text, policy)
-        messages = [{"role": "system", "content": system}]
-        for u, a in self.history[-self.history_turns:]:
-            messages += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
-        messages.append({"role": "user", "content": user_text})
-        reply = self.llm.generate(messages, max_new_tokens=policy.max_new_tokens,
-                                  temperature=policy.temperature)
+        if policy.templates:
+            reply = self._template_reply(policy.templates)
+        else:
+            reply = self._generate_reply(user_text, policy)
         self.history.append((user_text, reply))
         self.memory.add(self.turn, user_text, reply, ap.importance, self.state.as_dict())
         reflected = False
@@ -135,16 +142,45 @@ class Agent:
             reflected = True
         self._save()
         info = {"turn": self.turn, "appraisal": vars(ap), "state": self.state.as_dict(),
-                "mode": policy.mode, "reflected": reflected}
+                "mode": policy.mode, "prefix": policy.prefix, "banned": bool(policy.banned),
+                "templated": bool(policy.templates), "reflected": reflected}
         return reply, info
+
+    def _template_reply(self, templates):
+        """从模板里取一条整句回复，不调用模型。按轮次轮换，相邻两轮不会重复同一句。
+
+        :param templates: 模板元组
+        :returns: 回复文本
+        """
+        return templates[self.turn % len(templates)]
+
+    def _generate_reply(self, user_text, policy):
+        """由模型生成回复：系统提示 + 短期上下文 + 这一句，按策略设定生成参数。
+
+        :param user_text: 对方说的话
+        :param policy: Policy
+        :returns: 回复文本
+        """
+        system = self._build_system(user_text, policy)
+        messages = [{"role": "system", "content": system}]
+        for u, a in self.history[-self.history_turns:]:
+            messages += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
+        messages.append({"role": "user", "content": user_text})
+        kwargs = dict(max_new_tokens=policy.max_new_tokens, temperature=policy.temperature)
+        if policy.prefix:
+            kwargs["prefix"] = policy.prefix
+        if policy.banned:
+            kwargs["banned_words"] = policy.banned
+        return self.llm.generate(messages, **kwargs)
 
     def reflect(self):
         """回看最近的对话，更新自我模型。"""
         recent = self.memory.items[-self.reflect_every:]
         log = "\n".join(f"对方：{m['user']}\n我：{m['reply']}" for m in recent)
         prompt = f"【当前自我描述】{self.self_model}\n\n【最近的对话】\n{log}"
+        system = REFLECT_PROMPT if self.use_memory else REFLECT_PROMPT_NO_OTHER
         out = self.llm.generate(
-            [{"role": "system", "content": REFLECT_PROMPT}, {"role": "user", "content": prompt}],
+            [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
             max_new_tokens=220, temperature=0.3)
         if out:
             self.self_model = out

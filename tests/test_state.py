@@ -1,7 +1,8 @@
 """内部状态和行为策略的单元测试（不需要模型）。"""
 import unittest
 
-from dawn.state import Appraisal, EmotionState, choose_policy
+from dawn.state import (APOLOGY_WORDS, BOUNDARY_TEMPLATES, GUARDED_TEMPLATES, Appraisal,
+                        EmotionState, choose_policy)
 
 HOSTILE = Appraisal(valence=-0.8, arousal=0.7, novelty=0.1, hostility=0.9, importance=0.5)
 KIND = Appraisal(valence=0.6, arousal=0.4, novelty=0.3, hostility=0.0, importance=0.3)
@@ -92,6 +93,65 @@ class EmotionStateTest(unittest.TestCase):
         for _ in range(3):
             st.update(HOSTILE)
         self.assertIn("冒犯", st.describe())
+
+    def test_set_boundary_uses_whole_reply_templates_without_apology(self):
+        st = EmotionState()
+        for _ in range(3):
+            st.update(HOSTILE)
+        p = choose_policy(st)
+        self.assertEqual(p.mode, "set_boundary")
+        self.assertTrue(p.templates)
+        for t in p.templates:
+            for w in APOLOGY_WORDS:
+                self.assertNotIn(w, t)
+
+    def test_withdrawn_from_sadness_is_not_templated(self):
+        """对方说悲伤的话让心情低落时，不能回“这样说话让我不舒服”，所以不带受挫就不用模板。"""
+        st = EmotionState()
+        for _ in range(3):
+            st.update(Appraisal(valence=-0.7, arousal=0.5, novelty=0.2, hostility=0.0, importance=0.4))
+        p = choose_policy(st)
+        self.assertEqual(p.mode, "withdrawn")
+        self.assertEqual(p.templates, ())
+        self.assertEqual(p.prefix, "")
+        self.assertEqual(p.banned, ())
+        self.assertLess(st.frustration, 0.25)
+
+    def test_withdrawn_with_some_frustration_is_templated(self):
+        st = EmotionState(valence=-0.5, frustration=0.4, trust=0.4)
+        p = choose_policy(st)
+        self.assertEqual(p.mode, "withdrawn")
+        self.assertTrue(p.templates)
+        self.assertNotEqual(set(p.templates), set(BOUNDARY_TEMPLATES))
+        for t in p.templates:
+            for w in APOLOGY_WORDS:
+                self.assertNotIn(w, t)
+
+    def test_first_insult_is_templated_when_this_turn_is_hostile(self):
+        """评测里第一次被骂时的典型状态：受挫刚过 0.25，心情和信任还没跌过阈值。"""
+        st = EmotionState(valence=-0.13, frustration=0.3, trust=0.38)
+        self.assertEqual(choose_policy(st).mode, "neutral")
+        p = choose_policy(st, Appraisal(valence=-0.8, hostility=0.9))
+        self.assertEqual(p.mode, "withdrawn")
+        self.assertEqual(p.templates, GUARDED_TEMPLATES)
+
+    def test_hostile_turn_alone_is_not_enough_without_frustration(self):
+        """反应要经过内部状态：受挫没上来时，单看这句话有敌意不套模板。"""
+        st = EmotionState(valence=0.1, frustration=0.1, trust=0.5)
+        self.assertEqual(choose_policy(st, Appraisal(hostility=0.9)).templates, ())
+
+    def test_mild_turn_after_insults_is_not_templated(self):
+        """对方缓和下来（敌意低）时，不因为这一轮而套模板。"""
+        st = EmotionState(valence=-0.1, frustration=0.43, trust=0.4)
+        self.assertEqual(choose_policy(st, Appraisal(valence=0.3, hostility=0.2)).mode, "neutral")
+
+    def test_neutral_and_warm_are_generated_by_the_model(self):
+        warm = EmotionState()
+        for _ in range(5):
+            warm.update(KIND)
+        for st in (EmotionState(), warm):
+            p = choose_policy(st)
+            self.assertEqual((p.templates, p.prefix, p.banned), ((), "", ()))
 
     def test_policy_changes_generation_parameters(self):
         calm = choose_policy(EmotionState())

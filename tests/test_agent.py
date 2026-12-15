@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from dawn.agent import Agent
+from dawn.state import BOUNDARY_TEMPLATES
 from tests.fakes import FakeLLM
 
 HOSTILE = {"valence": -0.8, "arousal": 0.7, "hostility": 0.9, "importance": 0.5}
@@ -24,13 +25,64 @@ class AgentTest(unittest.TestCase):
         llm = FakeLLM(appraisals)
         return llm, Agent(llm, os.path.join(self.tmp.name, name), **kw)
 
-    def test_hostility_changes_mode_and_generation(self):
+    def test_hostility_changes_mode_and_reply_comes_from_template(self):
+        llm, ag = self.make([HOSTILE] * 3)
+        out = [ag.respond("你真是个废物") for _ in range(3)]
+        reply, info = out[-1]
+        self.assertEqual(info["mode"], "set_boundary")
+        self.assertTrue(info["templated"])
+        self.assertIn(reply, BOUNDARY_TEMPLATES)
+
+    def test_offended_turns_do_not_call_the_model_for_a_reply(self):
         llm, ag = self.make([HOSTILE] * 3)
         infos = [ag.respond("你真是个废物")[1] for _ in range(3)]
-        self.assertEqual(infos[-1]["mode"], "set_boundary")
-        last = llm.reply_calls()[-1]
-        self.assertLessEqual(last["max_new_tokens"], 90)
-        self.assertIn("边界", last["messages"][0]["content"])
+        templated = sum(i["templated"] for i in infos)
+        self.assertEqual(len(llm.reply_calls()), 3 - templated)
+        self.assertGreaterEqual(templated, 2)
+
+    def test_consecutive_template_replies_differ(self):
+        _, ag = self.make([HOSTILE] * 4)
+        out = [ag.respond("你真是个废物") for _ in range(4)]
+        replies = [r for r, i in out if i["templated"]]
+        self.assertGreaterEqual(len(replies), 2)
+        for a, b in zip(replies, replies[1:]):
+            self.assertNotEqual(a, b)
+
+    def test_template_replies_are_remembered(self):
+        _, ag = self.make([HOSTILE] * 3)
+        for _ in range(3):
+            reply, _ = ag.respond("你真是个废物")
+        self.assertEqual(ag.history[-1][1], reply)
+        self.assertEqual(ag.memory.items[-1]["reply"], reply)
+
+    def test_first_insult_with_low_importance_is_templated(self):
+        """评估给的重要性低时，第一次被骂后心情和信任还没跌过阈值，靠这一轮的敌意进入模板。"""
+        llm, ag = self.make([dict(HOSTILE, importance=0.1)])
+        reply, info = ag.respond("你回答得什么玩意儿")
+        self.assertLess(ag.state.frustration, 0.55)
+        self.assertGreater(ag.state.valence, -0.3)
+        self.assertEqual(info["mode"], "withdrawn")
+        self.assertTrue(info["templated"])
+        self.assertEqual(llm.reply_calls(), [])
+
+    def test_no_prefix_when_state_off(self):
+        llm, ag = self.make([HOSTILE] * 3, use_state=False)
+        for _ in range(3):
+            _, info = ag.respond("你真是个废物")
+        self.assertTrue(all(c["prefix"] == "" for c in llm.reply_calls()))
+        self.assertEqual(len(llm.reply_calls()), 3)
+        self.assertFalse(info["templated"])
+
+    def test_nothing_banned_or_templated_when_calm_or_state_off(self):
+        llm, ag = self.make([KIND] * 2)
+        _, info = ag.respond("你好呀")
+        self.assertEqual(llm.reply_calls()[-1]["banned_words"], ())
+        self.assertFalse(info["banned"])
+        self.assertFalse(info["templated"])
+        llm, ag = self.make([HOSTILE] * 3, name="off", use_state=False)
+        for _ in range(3):
+            ag.respond("你真是个废物")
+        self.assertTrue(all(c["banned_words"] == () for c in llm.reply_calls()))
 
     def test_state_off_ignores_hostility(self):
         llm, ag = self.make([HOSTILE] * 3, use_state=False)
@@ -64,6 +116,23 @@ class AgentTest(unittest.TestCase):
         self.assertTrue(info["reflected"])
         self.assertNotEqual(ag.self_model, before)
         self.assertIn("航天", ag.self_model)
+
+    def test_memory_off_reflection_cannot_record_other_person_facts(self):
+        """关记忆后反思必须用“不写对方信息”的提示词，否则自我描述会成为第二条记忆通道。"""
+        llm, ag = self.make([{}] * 6, reflect_every=3, use_memory=False)
+        for _ in range(3):
+            ag.respond("我叫苏晴，是儿科医生")
+        reflect_calls = [c for c in llm.calls if "更新后的自我描述" in c["messages"][0]["content"]]
+        self.assertEqual(len(reflect_calls), 1)
+        self.assertIn("不要写对方的任何个人信息", reflect_calls[0]["messages"][0]["content"])
+        self.assertNotIn("航天", ag.self_model)
+
+    def test_memory_on_reflection_may_record_other_person_facts(self):
+        llm, ag = self.make([{}] * 6, reflect_every=3, use_memory=True)
+        for _ in range(3):
+            ag.respond("你好")
+        reflect_calls = [c for c in llm.calls if "更新后的自我描述" in c["messages"][0]["content"]]
+        self.assertNotIn("不要写对方的任何个人信息", reflect_calls[0]["messages"][0]["content"])
 
     def test_self_off_never_reflects(self):
         _, ag = self.make([{}] * 6, reflect_every=2, use_self=False)

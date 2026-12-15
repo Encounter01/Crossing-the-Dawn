@@ -13,12 +13,15 @@
 
 ```
 dawn/            智能体主体
-  state.py         五维内部状态、状态更新公式、状态 → 行为策略
+  state.py         五维内部状态、状态更新公式、状态 → 行为策略（被冒犯时整条回复用模板）
   memory.py        情景记忆：检索（相关度+重要性+新近度）与落盘
   agent.py         对话流程：评估 → 更新状态 → 选策略 → 检索记忆 → 回复 → 记忆 → 定期反思
-  llm.py           本地 Qwen2.5-3B-Instruct（4 位量化）封装
+  llm.py           本地 Qwen2.5-3B-Instruct（4 位量化）封装；支持固定开头和生成时屏蔽指定词
+  banwords.py      按字节匹配的屏蔽词索引（词被切成多个 token 时也能挡住）
   chat.py          交互式聊天入口
 eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关记忆 / 关自我模型 / 全关）
+  score_blind.py   人工盲读的统计（符号检验）；盲读文件和结论在 eval/results/blind_reading*
+  judge.py         LLM 措辞评判器，校准后不可靠，已弃用，保留作记录
 tests/           不依赖模型的单元测试（用假模型）
 experiments/     已完成的独立实验（归档，不再修改）
   neuron-experts/  神经元专家 vs 稠密 vs 逐层局部训练的小规模对照

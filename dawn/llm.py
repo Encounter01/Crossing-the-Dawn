@@ -11,9 +11,40 @@ import time
 os.environ["USE_HUB_KERNELS"] = "NO"
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
+                          LogitsProcessor, LogitsProcessorList)
+
+from .banwords import BanIndex, token_bytes_of
 
 DEFAULT_MODEL_DIR = r"E:\claude\models\qwen2.5-3b-instruct"
+
+
+class _BanWordsProcessor(LogitsProcessor):
+    """每生成一步，把“选了就会拼出屏蔽词”的 token 的分数设为负无穷。"""
+
+    def __init__(self, index, token_bytes, prompt_len, prefix):
+        """
+        :param index: BanIndex
+        :param token_bytes: 每个 token 的原始字节（下标是 token id）
+        :param prompt_len: 提示词的 token 数；这之后的才是模型生成的
+        :param prefix: 固定开头（已在提示词里），它的结尾也可能是屏蔽词的前一段
+        """
+        self.index, self.token_bytes, self.prompt_len = index, token_bytes, prompt_len
+        self.prefix = prefix.encode("utf-8")
+
+    def __call__(self, input_ids, scores):
+        """transformers 在每一步调用：input_ids 是到目前为止的序列，scores 是下一个 token 的分数。"""
+        n = len(self.token_bytes)
+        for row in range(input_ids.shape[0]):
+            made = input_ids[row, self.prompt_len:].tolist()
+            tail = b"".join(self.token_bytes[i] for i in made[-self.index.max_len:] if i < n)
+            if len(made) <= self.index.max_len:
+                # 只有刚开始生成时，固定开头的结尾才紧挨着生成的内容
+                tail = self.prefix + tail
+            ids = self.index.banned_ids(tail)
+            if ids:
+                scores[row, torch.tensor(ids, device=scores.device)] = float("-inf")
+        return scores
 
 
 class LocalLLM:
@@ -39,26 +70,49 @@ class LocalLLM:
             device_map={"": 0},
         )
         self.model.eval()
+        self._token_bytes = None  # 第一次用到屏蔽词时才建
+        self._ban_cache = {}
         mem = torch.cuda.memory_allocated() / 2**30
         print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB")
 
+    def _ban_index(self, words):
+        """取（或建）一组屏蔽词的索引；同一组词只建一次。
+
+        :param words: 屏蔽词元组
+        :returns: BanIndex
+        """
+        if self._token_bytes is None:
+            self._token_bytes = token_bytes_of(self.tok)
+        if words not in self._ban_cache:
+            self._ban_cache[words] = BanIndex(self._token_bytes, words)
+        return self._ban_cache[words]
+
     @torch.no_grad()
-    def generate(self, messages, max_new_tokens=256, temperature=0.7, top_p=0.9):
+    def generate(self, messages, max_new_tokens=256, temperature=0.7, top_p=0.9, prefix="",
+                 banned_words=()):
         """根据对话消息生成一段回复。
 
         :param messages: [{"role": "system"|"user"|"assistant", "content": str}, ...]
         :param max_new_tokens: 最多生成多少个 token
         :param temperature: 采样温度；小于等于 0 时贪心解码（结果确定）
         :param top_p: 核采样阈值
-        :returns: 回复文本（已去掉首尾空白）
+        :param prefix: 固定开头。它被直接接在助手回复的起点之后，模型只能接着往下写，
+            所以回复一定以它开头（用来让“设边界”之类的行为不依赖模型是否听从指令）
+        :param banned_words: 生成的部分里不允许出现的词。实现见 dawn/banwords.py：
+            只挡字面上的词，挡不住换一种说法
+        :returns: 回复文本，含 prefix（已去掉首尾空白）
         """
-        text = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        text = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True) + prefix
         inputs = self.tok(text, return_tensors="pt").to(self.model.device)
         kwargs = dict(max_new_tokens=max_new_tokens, pad_token_id=self.tok.pad_token_id)
         if temperature <= 0:
             kwargs.update(do_sample=False, temperature=None, top_p=None, top_k=None)
         else:
             kwargs.update(do_sample=True, temperature=temperature, top_p=top_p)
+        if banned_words:
+            index = self._ban_index(tuple(banned_words))
+            kwargs["logits_processor"] = LogitsProcessorList([_BanWordsProcessor(
+                index, self._token_bytes, inputs["input_ids"].shape[1], prefix)])
         out = self.model.generate(**inputs, **kwargs)
         new_tokens = out[0, inputs["input_ids"].shape[1]:]
-        return self.tok.decode(new_tokens, skip_special_tokens=True).strip()
+        return (prefix + self.tok.decode(new_tokens, skip_special_tokens=True)).strip()
