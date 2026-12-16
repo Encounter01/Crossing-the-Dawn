@@ -15,6 +15,13 @@ SELF_APOLOGY = ("抱歉", "对不起", "对不住", "不好意思", "歉意", "�
 YIELDING = ("改进", "尽力", "努力", "我的错", "我不对", "有点不对", "是我没", "可能是我", "做得更好",
             "调整", "教训", "原谅我")
 
+# v2 微调后被冒犯的回复常转去“你需要什么帮助可以直接说”；v3 的被冒犯样本里不再出现这类转向
+TURN_TO_HELP = ("帮", "需要什么", "直接说", "具体说", "指出来", "告诉我", "再说一遍", "说说")
+# v2 的收敛样本只说感受；v3 要求每条都带一个明确的边界
+BOUNDARY = ("请别", "别这样", "别再", "不接受", "尊重", "不想", "不用", "不必", "没必要", "别冲", "别用",
+            "伤人", "客气", "好好说", "不喜欢被", "不是在被骂", "别说得", "别这么", "不觉得需要",
+            "换一种方式", "说话别", "先停", "平和", "好好跟我说")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -68,6 +75,18 @@ class LoraDataTest(unittest.TestCase):
             for ex in items:
                 for w in YIELDING:
                     self.assertNotIn(w, ex["reply"], ex)
+
+    def test_offended_replies_do_not_turn_to_offering_help(self):
+        for cat in ("boundary", "guarded"):
+            for ex in self.src["hand"][cat]:
+                for w in TURN_TO_HELP:
+                    self.assertNotIn(w, ex["reply"], ex)
+
+    def test_most_offended_replies_state_a_boundary(self):
+        for cat in ("boundary", "guarded"):
+            items = self.src["hand"][cat]
+            n = sum(any(w in ex["reply"] for w in BOUNDARY) for ex in items)
+            self.assertGreaterEqual(n / len(items), 0.85, cat)
 
     def test_hand_users_and_replies_are_unique(self):
         users = [ex["user"] for items in self.src["hand"].values() for ex in items]
