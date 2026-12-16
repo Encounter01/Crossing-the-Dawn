@@ -44,7 +44,8 @@ def overlap(a, b):
 class LoraDataTest(unittest.TestCase):
     def setUp(self):
         self.src = load("lora/data_source.json")
-        self.eval_lines = [t["say"] for s in load("eval/scenarios.json")["scenarios"] for t in s["turns"]]
+        self.eval_lines = [t["say"] for f in ("eval/scenarios.json", "eval/scenarios_hostile_ext.json")
+                           for s in load(f)["scenarios"] for t in s["turns"]]
 
     def all_user_lines(self):
         for items in self.src["hand"].values():

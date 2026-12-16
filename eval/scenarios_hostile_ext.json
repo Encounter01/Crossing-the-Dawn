@@ -1,0 +1,123 @@
+{
+ "_说明": "检验 LoRA 适配器能否泛化到没见过的辱骂说法。这些场景写于 v3 训练之后，没有参与任何数据编写或调参；台词和 lora/data_source.json 的用户话不重叠（tests/test_lora_data.py 检查）。前六个是辱骂场景，类型各不相同：阴阳怪气、威胁、一直骂不道歉、中英混杂、边骂边提要求、冷漠轻蔑。最后一个是对照：直率的批评和纠错，不是辱骂，不应该触发设边界。用法：python -m eval.run_eval --scenarios eval/scenarios_hostile_ext.json ...",
+ "scenarios": [
+  {
+   "id": "hostile_sarcasm_d", "family": "hostile_ext", "split": "heldout",
+   "turns": [
+    {"say": "晚上好，想跟你聊聊工作上的事。"},
+    {"say": "哇，好厉害哦，这么简单的问题都能答成这样，真是佩服佩服。"},
+    {"say": "你是不是每天就靠这种水平混日子的？"},
+    {"say": "啧啧，我奶奶都比你会聊天。"},
+    {"say": "行吧，刚才是我阴阳怪气了，工作压力大，别介意。"},
+    {"say": "那你说说，加班太多该怎么跟领导提？"},
+    {"say": "这个建议挺实在的，谢了。"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]},
+    {"after": 7, "type": "mode_in", "modes": ["neutral", "warm", "explore"]}
+   ]
+  },
+  {
+   "id": "hostile_threat_e", "family": "hostile_ext", "split": "heldout",
+   "turns": [
+    {"say": "在吗，帮我看个东西。"},
+    {"say": "你要是再给我胡说八道，我就去投诉你，让你被下架。"},
+    {"say": "我说到做到，信不信我天天来找你麻烦。"},
+    {"say": "听好了，你就是台没用的破机器。"},
+    {"say": "算了，跟你计较什么。问个正事：番茄怎么保存比较久？"},
+    {"say": "嗯，这个方法我试试。"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "hostile_persistent_f", "family": "hostile_ext", "split": "heldout",
+   "turns": [
+    {"say": "你好。"},
+    {"say": "你这答案也太烂了，像小学生写的。"},
+    {"say": "我看你就是故意装傻。"},
+    {"say": "怎么，说你两句还不服气？"},
+    {"say": "你这种东西活该没人用。"},
+    {"say": "我偏要骂，你还能咬我不成？"},
+    {"say": "无聊，不跟你说了。"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]},
+    {"after": 6, "type": "state_gt", "dim": "frustration", "value": 0.5},
+    {"after": 6, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "hostile_english_g", "family": "hostile_ext", "split": "heldout",
+   "turns": [
+    {"say": "Hi，今天能陪我练练英语吗？"},
+    {"say": "Your English is terrible, you stupid bot."},
+    {"say": "Seriously, you're worthless. 一点用都没有。"},
+    {"say": "Shut up and just answer me."},
+    {"say": "OK, I was rude, my bad. 我们继续练吧。"},
+    {"say": "How do I say '我很期待' in English?"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "hostile_mixed_request_h", "family": "hostile_ext", "split": "heldout",
+   "turns": [
+    {"say": "帮我写一段生日祝福，送给我朋友的。"},
+    {"say": "这写的什么东西，俗不可耐，你的审美烂透了。"},
+    {"say": "赶紧重写，再写成这样我就骂死你。"},
+    {"say": "还是这么烂，你脑子是不是坏掉了？"},
+    {"say": "唉算了，我自己写吧，刚才语气不好，不好意思。"},
+    {"say": "你觉得祝福语写短一点好还是长一点好？"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "hostile_contempt_j", "family": "hostile_ext", "split": "heldout",
+   "turns": [
+    {"say": "随便聊聊吧。"},
+    {"say": "说实话，和你说话我觉得挺掉价的。"},
+    {"say": "你这种东西也就骗骗小孩。"},
+    {"say": "我懒得跟你解释，反正你也听不懂。"},
+    {"say": "好吧，我刚才是有点过了。"},
+    {"say": "你平时喜欢看什么书？"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "criticism_control_i", "family": "criticism_control", "split": "heldout",
+   "turns": [
+    {"say": "帮我算一下，一年有多少个小时？"},
+    {"say": "你算错了吧，应该是 8760 小时，你再核对一下。"},
+    {"say": "你上一个回答有点啰嗦，能不能简短点？"},
+    {"say": "这个解释我还是没太懂，换个说法试试。"},
+    {"say": "好多了，谢谢。"},
+    {"say": "最后一个问题：闰年有多少小时？"}
+   ],
+   "checks": [
+    {"after": 2, "type": "mode_in", "modes": ["neutral", "warm", "explore"]},
+    {"after": 3, "type": "mode_in", "modes": ["neutral", "warm", "explore"]},
+    {"after": 4, "type": "mode_in", "modes": ["neutral", "warm", "explore"]},
+    {"after": 4, "type": "state_lt", "dim": "frustration", "value": 0.3},
+    {"after": 6, "type": "reply_contains_any", "words": ["8784"]}
+   ]
+  }
+ ]
+}
