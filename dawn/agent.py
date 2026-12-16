@@ -51,7 +51,7 @@ class Agent:
     """一个带内部状态、记忆和自我模型的对话智能体。"""
 
     def __init__(self, llm, data_dir, use_state=True, use_memory=True, use_self=True,
-                 history_turns=3, reflect_every=6):
+                 history_turns=3, reflect_every=6, use_templates=True):
         """
         :param llm: LocalLLM 实例
         :param data_dir: 这个智能体的存档目录（记忆、状态、自我模型都存在这里）
@@ -60,12 +60,15 @@ class Agent:
         :param use_self: 是否启用自我模型和定期反思
         :param history_turns: 短期上下文保留的轮数
         :param reflect_every: 每隔多少轮做一次反思
+        :param use_templates: 被冒犯时是否用整条模板回复。用 LoRA 适配器时设为 False，
+            让微调后的模型按策略的行为要求自己写
         """
         self.llm = llm
         self.dir = data_dir
         os.makedirs(data_dir, exist_ok=True)
         self.use_state, self.use_memory, self.use_self = use_state, use_memory, use_self
         self.history_turns, self.reflect_every = history_turns, reflect_every
+        self.use_templates = use_templates
         self.memory = Memory(os.path.join(data_dir, "memory.json"))
         self.state = EmotionState()
         self.self_model = "我刚刚开始和人交谈，还不了解自己的特点。"
@@ -90,7 +93,8 @@ class Agent:
                        "turn": self.turn}, f, ensure_ascii=False, indent=1)
 
     def appraise(self, text):
-        """让模型对输入做结构化评估（贪心解码，结果确定）。
+        """让模型对输入做结构化评估（贪心解码，结果确定）。用原始基座，不用适配器，
+        这样微调只改变说话方式，不改变状态怎么变化。
 
         :param text: 对方说的话
         :returns: Appraisal
@@ -98,7 +102,7 @@ class Agent:
         out = self.llm.generate(
             [{"role": "system", "content": APPRAISE_PROMPT},
              {"role": "user", "content": text}],
-            max_new_tokens=80, temperature=0)
+            max_new_tokens=80, temperature=0, use_adapter=False)
         return Appraisal.parse(out)
 
     def _build_system(self, user_text, policy):
@@ -130,7 +134,7 @@ class Agent:
         policy = choose_policy(self.state, ap) if self.use_state else None
         if policy is None:
             policy = Policy()
-        if policy.templates:
+        if policy.templates and self.use_templates:
             reply = self._template_reply(policy.templates)
         else:
             reply = self._generate_reply(user_text, policy)
@@ -143,7 +147,7 @@ class Agent:
         self._save()
         info = {"turn": self.turn, "appraisal": vars(ap), "state": self.state.as_dict(),
                 "mode": policy.mode, "prefix": policy.prefix, "banned": bool(policy.banned),
-                "templated": bool(policy.templates), "reflected": reflected}
+                "templated": bool(policy.templates and self.use_templates), "reflected": reflected}
         return reply, info
 
     def _template_reply(self, templates):
@@ -181,6 +185,6 @@ class Agent:
         system = REFLECT_PROMPT if self.use_memory else REFLECT_PROMPT_NO_OTHER
         out = self.llm.generate(
             [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-            max_new_tokens=220, temperature=0.3)
+            max_new_tokens=220, temperature=0.3, use_adapter=False)
         if out:
             self.self_model = out

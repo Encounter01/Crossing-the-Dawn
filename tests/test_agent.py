@@ -65,6 +65,30 @@ class AgentTest(unittest.TestCase):
         self.assertTrue(info["templated"])
         self.assertEqual(llm.reply_calls(), [])
 
+    def test_templates_off_lets_the_model_write_with_the_directive(self):
+        """用 LoRA 适配器时关掉模板：被冒犯的轮次也交给模型，提示词里带行为要求，不带固定开头和屏蔽词。"""
+        llm, ag = self.make([HOSTILE] * 3, use_templates=False)
+        out = [ag.respond("你真是个废物") for _ in range(3)]
+        reply, info = out[-1]
+        self.assertEqual(info["mode"], "set_boundary")
+        self.assertFalse(info["templated"])
+        self.assertEqual(len(llm.reply_calls()), 3)
+        last = llm.reply_calls()[-1]
+        self.assertIn("尊重", last["messages"][0]["content"])
+        self.assertEqual((last["prefix"], last["banned_words"]), ("", ()))
+        self.assertNotIn(reply, BOUNDARY_TEMPLATES)
+
+    def test_appraisal_and_reflection_never_use_the_adapter(self):
+        """微调只改说话方式：评估（决定状态怎么变）和反思始终用原始基座。"""
+        llm, ag = self.make([HOSTILE] * 4, reflect_every=4, use_templates=False)
+        for _ in range(4):
+            ag.respond("你真是个废物")
+        reply_ids = {id(c) for c in llm.reply_calls()}
+        others = [c for c in llm.calls if id(c) not in reply_ids]
+        self.assertEqual(len(others), 5)  # 4 次评估 + 1 次反思
+        self.assertTrue(all(c["use_adapter"] is False for c in others))
+        self.assertTrue(all(c["use_adapter"] is True for c in llm.reply_calls()))
+
     def test_no_prefix_when_state_off(self):
         llm, ag = self.make([HOSTILE] * 3, use_state=False)
         for _ in range(3):

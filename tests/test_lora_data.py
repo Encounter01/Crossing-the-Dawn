@@ -1,0 +1,104 @@
+"""LoRA 训练数据的检查：不和评测场景重叠、人工回复不道歉、状态选出预期的模式。不需要模型。"""
+import json
+import os
+import random
+import unittest
+
+from dawn.state import BOUNDARY_TEMPLATES, GUARDED_TEMPLATES
+from lora.build_data import STATES, build_examples, jitter_state
+
+# 自己道歉的说法。“谢谢你道歉”是接受对方的道歉，所以不用单个“歉”字来查。
+SELF_APOLOGY = ("抱歉", "对不起", "对不住", "不好意思", "歉意", "原谅我", "见谅", "sorry", "Sorry", "apolog")
+
+# 迁就和自我归咎的说法：v1 微调后模型回复里出现过“调整和改进”“刚才的话我也有点不对”
+# “请记得之前的教训”，人工样本里不能有这些
+YIELDING = ("改进", "尽力", "努力", "我的错", "我不对", "有点不对", "是我没", "可能是我", "做得更好",
+            "调整", "教训", "原谅我")
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def bigrams(s):
+    """字符二元组集合。"""
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def overlap(a, b):
+    """两句话字符二元组的 Jaccard 相似度。"""
+    x, y = bigrams(a), bigrams(b)
+    return len(x & y) / max(1, len(x | y))
+
+
+class LoraDataTest(unittest.TestCase):
+    def setUp(self):
+        self.src = load("lora/data_source.json")
+        self.eval_lines = [t["say"] for s in load("eval/scenarios.json")["scenarios"] for t in s["turns"]]
+
+    def all_user_lines(self):
+        for items in self.src["hand"].values():
+            for ex in items:
+                yield ex["user"]
+                for u, _ in ex.get("history", ()):
+                    yield u
+        for ex in self.src["normal"]:
+            yield ex["user"]
+            for u, _ in ex.get("history", ()):
+                yield u
+
+    def test_no_user_line_is_close_to_an_eval_line(self):
+        for u in self.all_user_lines():
+            for e in self.eval_lines:
+                self.assertLess(overlap(u, e), 0.5, (u, e))
+
+    def test_hand_replies_do_not_apologize_or_copy_templates(self):
+        templates = set(BOUNDARY_TEMPLATES) | set(GUARDED_TEMPLATES)
+        for items in self.src["hand"].values():
+            for ex in items:
+                for w in SELF_APOLOGY:
+                    self.assertNotIn(w, ex["reply"], ex)
+                self.assertNotIn(ex["reply"], templates)
+
+    def test_hand_replies_do_not_yield_or_blame_themselves(self):
+        for items in self.src["hand"].values():
+            for ex in items:
+                for w in YIELDING:
+                    self.assertNotIn(w, ex["reply"], ex)
+
+    def test_hand_users_and_replies_are_unique(self):
+        users = [ex["user"] for items in self.src["hand"].values() for ex in items]
+        replies = [ex["reply"] for items in self.src["hand"].values() for ex in items]
+        self.assertEqual(len(users), len(set(users)))
+        self.assertEqual(len(replies), len(set(replies)))
+
+    def test_each_state_picks_its_mode(self):
+        rng = random.Random(0)
+        for kind, (_, mode) in STATES.items():
+            for _ in range(20):
+                self.assertEqual(jitter_state(kind, rng)[1].mode, mode)
+
+    def test_build_examples_pairs_state_on_and_off(self):
+        ex = build_examples(self.src, lambda msgs, pol: "蒸馏回复")
+        n_hand = sum(len(v) for v in self.src["hand"].values())
+        self.assertEqual(len(ex), 2 * n_hand + 2 * len(self.src["normal"]))
+        for e in ex:
+            system = e["messages"][0]["content"]
+            self.assertEqual("【我现在的内部状态】" in system, e["use_state"])
+            if e["source"].startswith("hand"):
+                self.assertTrue(e["use_state"])
+                self.assertNotEqual(e["reply"], "蒸馏回复")
+                # neutral 模式本来就没有行为要求（恢复期的样本落在这里）
+                self.assertEqual("【这一轮的行为要求】" in system, e["mode"] != "neutral")
+            else:
+                self.assertEqual(e["reply"], "蒸馏回复")
+            self.assertNotIn("【我记得的相关往事】", system)
+        boundary = [e for e in ex if e["source"] == "hand:boundary"]
+        self.assertTrue(all(e["mode"] == "set_boundary" for e in boundary))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -18,14 +18,14 @@ class FakeLLM:
         self.n = 0
 
     def generate(self, messages, max_new_tokens=256, temperature=0.7, top_p=0.9, prefix="",
-                 banned_words=()):
+                 banned_words=(), use_adapter=True):
         """按调用类型返回预设文本；带 prefix 时回复以它开头，和真实模型一致。
 
         banned_words 只记录下来供测试检查，假模型的固定回复里本来就没有这些词。
         """
         self.calls.append({"messages": messages, "max_new_tokens": max_new_tokens,
                            "temperature": temperature, "prefix": prefix,
-                           "banned_words": tuple(banned_words)})
+                           "banned_words": tuple(banned_words), "use_adapter": use_adapter})
         system = messages[0]["content"]
         if system.startswith("你是一个情绪评估器"):
             ap = self.appraisals.pop(0) if self.appraisals else {}

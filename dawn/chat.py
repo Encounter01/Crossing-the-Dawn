@@ -17,10 +17,11 @@ def main():
     ap.add_argument("--no-state", action="store_true", help="关闭内部状态")
     ap.add_argument("--no-memory", action="store_true", help="关闭长期记忆")
     ap.add_argument("--no-self", action="store_true", help="关闭自我模型与反思")
+    ap.add_argument("--adapter", default="", help="LoRA 适配器目录；用它时被冒犯不再套模板，由微调后的模型自己写")
     args = ap.parse_args()
-    agent = Agent(LocalLLM(), os.path.join(ROOT, "saves", args.name),
+    agent = Agent(LocalLLM(adapter_dir=args.adapter or None), os.path.join(ROOT, "saves", args.name),
                   use_state=not args.no_state, use_memory=not args.no_memory,
-                  use_self=not args.no_self)
+                  use_self=not args.no_self, use_templates=not args.adapter)
     print(f"存档：{args.name}，已有 {agent.turn} 轮记忆。输入 /state /self /quit。")
     while True:
         try:

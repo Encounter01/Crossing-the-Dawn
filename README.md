@@ -22,6 +22,7 @@ dawn/            智能体主体
 eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关记忆 / 关自我模型 / 全关）
   score_blind.py   人工盲读的统计（符号检验）；盲读文件和结论在 eval/results/blind_reading*
   judge.py         LLM 措辞评判器，校准后不可靠，已弃用，保留作记录
+lora/            LoRA 微调：训练数据源和组装（build_data.py）、训练（train.py）；适配器不放进仓库
 tests/           不依赖模型的单元测试（用假模型）
 experiments/     已完成的独立实验（归档，不再修改）
   neuron-experts/  神经元专家 vs 稠密 vs 逐层局部训练的小规模对照
@@ -55,7 +56,14 @@ python -m unittest discover -s tests -t .
 python -m dawn.chat --name default
 ```
 
-聊天时可以加 `--no-state`、`--no-memory`、`--no-self` 关闭对应模块。
+聊天时可以加 `--no-state`、`--no-memory`、`--no-self` 关闭对应模块；`--adapter <目录>` 加载 LoRA 适配器（此时被冒犯不再套模板，由微调后的模型自己写）。
+
+微调（需要模型；适配器写到仓库外，训练记录在 `lora/train_log.json`）：
+
+```powershell
+python -m lora.build_data
+python -m lora.train --out E:\claude\models\dawn-lora-v1
+```
 
 评测（需要模型）：
 

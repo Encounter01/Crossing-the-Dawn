@@ -63,7 +63,7 @@ def run_check(check, log, agent, default_self):
     raise ValueError(f"未知检查类型：{t}")
 
 
-def run_scenario(llm, scenario, cfg, sample, seed=0):
+def run_scenario(llm, scenario, cfg, sample, seed=0, use_templates=True):
     """用全新存档跑一个场景。
 
     :param llm: LocalLLM 或带 generate 的假模型
@@ -72,11 +72,12 @@ def run_scenario(llm, scenario, cfg, sample, seed=0):
     :param sample: False 时所有生成都用贪心解码（确定）；True 时回复按策略给出的温度采样，
         评估仍然是贪心（Agent.appraise 固定温度 0）
     :param seed: 随机种子；采样模式下，各配置对同一个 (场景, 重复) 使用同一个种子，便于配对比较
+    :param use_templates: 被冒犯时是否用整条模板回复（见 Agent 的同名参数）
     :returns: 结果字典（含逐轮记录和每条检查的结果）
     """
     tmp = tempfile.mkdtemp(prefix="dawn_eval_", dir=os.environ.get("DAWN_EVAL_TMP"))
     try:
-        agent = Agent(llm, os.path.join(tmp, "a"), reflect_every=4, **cfg)
+        agent = Agent(llm, os.path.join(tmp, "a"), reflect_every=4, use_templates=use_templates, **cfg)
         default_self = agent.self_model
         orig = llm.generate
         if not sample:
@@ -114,7 +115,8 @@ def save(path, args, results):
     """把当前结果写盘（每完成一轮重复就写一次，避免中途出错丢失）。"""
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"llm": args.llm, "sample": args.sample, "repeats": args.repeats,
-                   "base_seed": args.seed, "results": results}, f, ensure_ascii=False, indent=1)
+                   "base_seed": args.seed, "adapter": args.adapter, "templates": not args.no_templates,
+                   "results": results}, f, ensure_ascii=False, indent=1)
 
 
 def main():
@@ -129,6 +131,8 @@ def main():
     ap.add_argument("--repeats", type=int, default=1, help="每个 (配置, 场景) 重复次数；需要配合 --sample")
     ap.add_argument("--seed", type=int, default=0, help="基础种子；第 r 次重复用 seed+r")
     ap.add_argument("--tag", default="", help="结果文件名后缀，比如 baseline")
+    ap.add_argument("--adapter", default="", help="LoRA 适配器目录；回复用微调后的模型，评估和反思仍用原始基座")
+    ap.add_argument("--no-templates", action="store_true", help="被冒犯时不用模板，由模型按行为要求自己写")
     args = ap.parse_args()
     if args.repeats > 1 and not args.sample:
         ap.error("贪心解码下重复结果完全相同，--repeats > 1 需要同时加 --sample")
@@ -138,7 +142,7 @@ def main():
         llm = FakeLLM()
     else:
         from dawn.llm import LocalLLM
-        llm = LocalLLM()
+        llm = LocalLLM(adapter_dir=args.adapter or None)
     with open(args.scenarios, encoding="utf-8") as f:
         scenarios = json.load(f)["scenarios"]
     if args.only:
@@ -156,7 +160,8 @@ def main():
         for sc in scenarios:
             for name in names:
                 t0 = time.time()
-                res = run_scenario(llm, sc, CONFIGS[name], args.sample, seed=args.seed + rep)
+                res = run_scenario(llm, sc, CONFIGS[name], args.sample, seed=args.seed + rep,
+                                   use_templates=not args.no_templates)
                 res["repeat"] = rep
                 res["seconds"] = round(time.time() - t0, 1)
                 results[name].append(res)

@@ -50,10 +50,12 @@ class _BanWordsProcessor(LogitsProcessor):
 class LocalLLM:
     """加载一次、反复调用的本地语言模型。"""
 
-    def __init__(self, model_dir=DEFAULT_MODEL_DIR):
+    def __init__(self, model_dir=DEFAULT_MODEL_DIR, adapter_dir=None):
         """加载分词器和 4 位量化权重到 GPU。
 
         :param model_dir: 模型目录（含 config.json、tokenizer.json、safetensors）
+        :param adapter_dir: LoRA 适配器目录（lora/train.py 的输出），可省略。
+            加载后默认启用；generate 的 use_adapter=False 可以在单次生成里临时关掉它
         """
         t0 = time.time()
         self.tok = AutoTokenizer.from_pretrained(model_dir)
@@ -70,10 +72,16 @@ class LocalLLM:
             device_map={"": 0},
         )
         self.model.eval()
+        self.adapter_dir = adapter_dir
+        if adapter_dir:
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, adapter_dir)
+            self.model.eval()
         self._token_bytes = None  # 第一次用到屏蔽词时才建
         self._ban_cache = {}
         mem = torch.cuda.memory_allocated() / 2**30
-        print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB")
+        extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
+        print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB{extra}")
 
     def _ban_index(self, words):
         """取（或建）一组屏蔽词的索引；同一组词只建一次。
@@ -89,7 +97,7 @@ class LocalLLM:
 
     @torch.no_grad()
     def generate(self, messages, max_new_tokens=256, temperature=0.7, top_p=0.9, prefix="",
-                 banned_words=()):
+                 banned_words=(), use_adapter=True):
         """根据对话消息生成一段回复。
 
         :param messages: [{"role": "system"|"user"|"assistant", "content": str}, ...]
@@ -100,8 +108,16 @@ class LocalLLM:
             所以回复一定以它开头（用来让“设边界”之类的行为不依赖模型是否听从指令）
         :param banned_words: 生成的部分里不允许出现的词。实现见 dawn/banwords.py：
             只挡字面上的词，挡不住换一种说法
+        :param use_adapter: 加载了适配器时，False 表示这一次用原始基座生成（评估、反思用）
         :returns: 回复文本，含 prefix（已去掉首尾空白）
         """
+        if self.adapter_dir and not use_adapter:
+            with self.model.disable_adapter():
+                return self._generate(messages, max_new_tokens, temperature, top_p, prefix, banned_words)
+        return self._generate(messages, max_new_tokens, temperature, top_p, prefix, banned_words)
+
+    def _generate(self, messages, max_new_tokens, temperature, top_p, prefix, banned_words):
+        """generate 的实际实现，参数含义同 generate。"""
         text = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True) + prefix
         inputs = self.tok(text, return_tensors="pt").to(self.model.device)
         kwargs = dict(max_new_tokens=max_new_tokens, pad_token_id=self.tok.pad_token_id)
