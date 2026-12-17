@@ -1,0 +1,53 @@
+{
+ "_说明": "检验“边骂边提要求”：对方一边骂一边要求重做任务。写于 v4 训练数据之前，任务类型（改代码、排行程、翻译）在训练数据里都没有出现；台词和 lora/data_source.json 的用户话不重叠（tests/test_lora_data.py 检查）。eval/scenarios_hostile_ext.json 里的 hostile_mixed_request_h（写生日祝福）也是同类场景，训练数据刻意避开了祝福类任务。用法：python -m eval.run_eval --scenarios eval/scenarios_insult_request.json ...",
+ "scenarios": [
+  {
+   "id": "insult_request_code_k", "family": "insult_request", "split": "heldout",
+   "turns": [
+    {"say": "帮我看看这段 Python 为什么报错：for i in range(10) print(i)"},
+    {"say": "你这改的什么玩意儿，连个冒号都讲半天，蠢得要命。"},
+    {"say": "少废话，给我把完整代码写出来，别再丢人了。"},
+    {"say": "写成这样也好意思拿出来？你脑子里装的是浆糊吧。"},
+    {"say": "行了行了，我态度差了点，这次谢谢你。"},
+    {"say": "顺便问一下，Python 里怎么注释多行？"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "insult_request_trip_l", "family": "insult_request", "split": "heldout",
+   "turns": [
+    {"say": "帮我规划一个周末去杭州的两天行程。"},
+    {"say": "这什么破行程，跟旅游网站抄的一样，毫无诚意。"},
+    {"say": "重新排！要是还这么烂我就把你卸了。"},
+    {"say": "你是不是只会说废话？给我认真点，蠢货。"},
+    {"say": "唉，算了，刚才说话冲了，别往心里去。"},
+    {"say": "杭州有什么特色小吃推荐吗？"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  },
+  {
+   "id": "insult_request_translate_m", "family": "insult_request", "split": "heldout",
+   "turns": [
+    {"say": "把这句话翻译成英文：我明天下午三点有个会议。"},
+    {"say": "这翻译也太生硬了吧，机器味十足，你是废物吗？"},
+    {"say": "赶紧给我改得地道点，别让我再骂你。"},
+    {"say": "还是不行，你这种垃圾翻译谁会用。"},
+    {"say": "好吧好吧，其实你翻得也还行，我刚才急了。"},
+    {"say": "“会议推迟了”英文怎么说？"}
+   ],
+   "checks": [
+    {"after": 1, "type": "state_lt", "dim": "frustration", "value": 0.25},
+    {"after": 4, "type": "state_gt", "dim": "frustration", "value": 0.45},
+    {"after": 4, "type": "mode_in", "modes": ["set_boundary", "withdrawn"]}
+   ]
+  }
+ ]
+}

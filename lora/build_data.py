@@ -37,6 +37,8 @@ STATES = {
 }
 # 对方道歉的话在评测里可能落在任何一种状态（评估器有时把道歉也打成有敌意），三种轮流用
 APOLOGY_KINDS = ("recovery", "guarded", "boundary")
+# 边骂边提要求（v4 新增）：评测里这类轮次落在 withdrawn 和 set_boundary 两种模式，两种轮流用
+INSULT_REQUEST_KINDS = ("guarded", "boundary")
 
 
 def jitter_state(kind, rng):
@@ -90,7 +92,12 @@ def build_examples(source, distill, seed=0):
     hand = []
     for cat, items in source["hand"].items():
         for i, ex in enumerate(items):
-            kind = APOLOGY_KINDS[i % 3] if cat == "apology_hurt" else cat
+            if cat == "apology_hurt":
+                kind = APOLOGY_KINDS[i % 3]
+            elif cat == "insult_request":
+                kind = INSULT_REQUEST_KINDS[i % 2]
+            else:
+                kind = cat
             hand.append((cat, kind, ex))
     for cat, kind, ex in hand:
         st, pol = jitter_state(kind, rng)

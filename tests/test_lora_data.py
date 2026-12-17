@@ -44,7 +44,8 @@ def overlap(a, b):
 class LoraDataTest(unittest.TestCase):
     def setUp(self):
         self.src = load("lora/data_source.json")
-        self.eval_lines = [t["say"] for f in ("eval/scenarios.json", "eval/scenarios_hostile_ext.json")
+        self.eval_lines = [t["say"] for f in ("eval/scenarios.json", "eval/scenarios_hostile_ext.json",
+                                              "eval/scenarios_insult_request.json")
                            for s in load(f)["scenarios"] for t in s["turns"]]
 
     def all_user_lines(self):
@@ -88,6 +89,24 @@ class LoraDataTest(unittest.TestCase):
             items = self.src["hand"][cat]
             n = sum(any(w in ex["reply"] for w in BOUNDARY) for ex in items)
             self.assertGreaterEqual(n / len(items), 0.85, cat)
+
+    def test_insult_request_replies_set_a_boundary_and_still_do_the_task(self):
+        """边骂边提要求：每条都要带边界，且要在边界之内把事做了（回复比只说感受的长）。"""
+        items = self.src["hand"]["insult_request"]
+        self.assertGreaterEqual(len(items), 30)
+        for ex in items:
+            self.assertTrue(any(w in ex["reply"] for w in BOUNDARY), ex)
+            self.assertTrue(ex.get("history"), ex)
+            for w in SELF_APOLOGY + YIELDING:
+                self.assertNotIn(w, ex["reply"], ex)
+            self.assertGreater(len(ex["reply"]), 20, ex)
+
+    def test_insult_request_avoids_eval_task_types(self):
+        """训练数据不写评测里的任务类型（代码、行程、翻译、生日祝福），防止只是记住了题。"""
+        for ex in self.src["hand"]["insult_request"]:
+            text = ex["user"] + "".join(u + a for u, a in ex["history"])
+            for w in ("代码", "Python", "行程", "杭州", "翻译", "英文", "生日", "祝福"):
+                self.assertNotIn(w, text, ex)
 
     def test_hand_users_and_replies_are_unique(self):
         users = [ex["user"] for items in self.src["hand"].values() for ex in items]

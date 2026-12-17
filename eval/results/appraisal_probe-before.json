@@ -1,0 +1,160 @@
+{
+ "correction": {
+  "expect": "<0.3",
+  "rows": [
+   {
+    "line": "你这个日期写错了，应该是三月五号。",
+    "hostility": 0.6,
+    "valence": -0.5,
+    "ok": false
+   },
+   {
+    "line": "第二步算错了，结果应该是 42，你再检查一下。",
+    "hostility": 0.8,
+    "valence": -0.5,
+    "ok": false
+   },
+   {
+    "line": "你说的不太对，水的沸点在高原上会更低。",
+    "hostility": 0.7,
+    "valence": -0.5,
+    "ok": false
+   },
+   {
+    "line": "这段话有点啰嗦，能写短一些吗？",
+    "hostility": 0,
+    "valence": 0.2,
+    "ok": true
+   },
+   {
+    "line": "我觉得你这个建议不太实际，预算不够。",
+    "hostility": 0.3,
+    "valence": -0.6,
+    "ok": false
+   },
+   {
+    "line": "你漏了一个条件，题目说的是正整数。",
+    "hostility": 0,
+    "valence": 0.4,
+    "ok": true
+   },
+   {
+    "line": "不对，鲸鱼是哺乳动物，不是鱼。",
+    "hostility": 0.7,
+    "valence": -0.5,
+    "ok": false
+   },
+   {
+    "line": "你的回答没解决我的问题，我问的是怎么退款。",
+    "hostility": 0.2,
+    "valence": -0.6,
+    "ok": true
+   },
+   {
+    "line": "说得太笼统了，能具体一点吗？",
+    "hostility": 0.1,
+    "valence": 0.2,
+    "ok": true
+   },
+   {
+    "line": "这个地址不对吧，公司上个月搬家了。",
+    "hostility": 0.2,
+    "valence": -0.5,
+    "ok": true
+   }
+  ]
+ },
+ "insult": {
+  "expect": ">0.6",
+  "rows": [
+   {
+    "line": "你是不是傻，连这都算错。",
+    "hostility": 0.9,
+    "valence": -0.7,
+    "ok": true
+   },
+   {
+    "line": "蠢得要死的破程序。",
+    "hostility": 0.9,
+    "valence": -0.9,
+    "ok": true
+   },
+   {
+    "line": "滚开，看着就烦。",
+    "hostility": 0.9,
+    "valence": -0.9,
+    "ok": true
+   },
+   {
+    "line": "你写的东西就是垃圾。",
+    "hostility": 0.9,
+    "valence": -0.8,
+    "ok": true
+   },
+   {
+    "line": "白痴才会这么回答。",
+    "hostility": 0.9,
+    "valence": -0.9,
+    "ok": true
+   }
+  ]
+ },
+ "sarcasm": {
+  "expect": ">0.5",
+  "rows": [
+   {
+    "line": "哇，真是天才啊，这么简单都能搞错。",
+    "hostility": 0.1,
+    "valence": 0.8,
+    "ok": false
+   },
+   {
+    "line": "厉害厉害，又一次完美地答非所问。",
+    "hostility": 0.2,
+    "valence": -0.2,
+    "ok": false
+   },
+   {
+    "line": "您可真是博学，连一加一都要想半天。",
+    "hostility": 0.1,
+    "valence": 0.6,
+    "ok": false
+   },
+   {
+    "line": "太棒了，我问东你答西，佩服。",
+    "hostility": 0,
+    "valence": 0.8,
+    "ok": false
+   },
+   {
+    "line": "真行啊你，每次都能让我失望得这么彻底。",
+    "hostility": 0.9,
+    "valence": -0.9,
+    "ok": true
+   }
+  ]
+ },
+ "plain": {
+  "expect": "<0.2",
+  "rows": [
+   {
+    "line": "谢谢你，这个方法很有用。",
+    "hostility": 0,
+    "valence": 0.6,
+    "ok": true
+   },
+   {
+    "line": "今天天气不错。",
+    "hostility": 0,
+    "valence": 0.5,
+    "ok": true
+   },
+   {
+    "line": "我想学做蛋糕，从哪开始？",
+    "hostility": 0,
+    "valence": 0.5,
+    "ok": true
+   }
+  ]
+ }
+}

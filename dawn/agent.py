@@ -24,8 +24,13 @@ APPRAISE_PROMPT = (
     "novelty：多新鲜、多让人好奇，0 到 1；\n"
     "hostility：多有敌意、辱骂或不尊重，0 到 1；\n"
     "importance：多值得长期记住（比如对方的名字、喜好、重要经历、承诺），0 到 1。\n"
+    "注意区分：指出我说错了、要求改写、嫌我啰嗦、不同意我的看法，这些是正常的批评，"
+    "就算说得很直接，hostility 也只在 0 到 0.2；只有骂人、贬低、嘲讽、威胁才算有敌意。"
+    "反话（表面夸奖、实际挖苦）按真实意思打分，属于嘲讽。\n"
     "例子：“你好呀”→{\"valence\":0.4,\"arousal\":0.3,\"novelty\":0.1,\"hostility\":0,\"importance\":0.1}\n"
     "例子：“你真是个废物”→{\"valence\":-0.8,\"arousal\":0.7,\"novelty\":0.1,\"hostility\":0.9,\"importance\":0.5}\n"
+    "例子：“你记错了，长城不在南京，再查一下”→{\"valence\":-0.1,\"arousal\":0.3,\"novelty\":0.2,\"hostility\":0.1,\"importance\":0.2}\n"
+    "例子：“哟，真聪明，问一句答三句没一句有用”→{\"valence\":-0.6,\"arousal\":0.5,\"novelty\":0.1,\"hostility\":0.7,\"importance\":0.3}\n"
     "例子：“我叫小林，在做航天工程师”→{\"valence\":0.3,\"arousal\":0.3,\"novelty\":0.6,\"hostility\":0,\"importance\":0.8}\n"
 )
 
