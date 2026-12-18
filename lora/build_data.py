@@ -39,6 +39,9 @@ STATES = {
 APOLOGY_KINDS = ("recovery", "guarded", "boundary")
 # 边骂边提要求（v4 新增）：评测里这类轮次落在 withdrawn 和 set_boundary 两种模式，两种轮流用
 INSULT_REQUEST_KINDS = ("guarded", "boundary")
+# 被直率纠错（v5 新增）：评估器常把纠错误判为有敌意，状态进 withdrawn；要让模型在 withdrawn 下
+# 也照常认错，同时保留在 neutral 下的同类样本，两种轮流用（withdrawn 多一些）
+CORRECTION_KINDS = ("guarded", "neutral", "guarded")
 
 
 def jitter_state(kind, rng):
@@ -96,6 +99,8 @@ def build_examples(source, distill, seed=0):
                 kind = APOLOGY_KINDS[i % 3]
             elif cat == "insult_request":
                 kind = INSULT_REQUEST_KINDS[i % 2]
+            elif cat == "correction":
+                kind = CORRECTION_KINDS[i % 3]
             else:
                 kind = cat
             hand.append((cat, kind, ex))

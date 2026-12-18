@@ -47,6 +47,9 @@ class LoraDataTest(unittest.TestCase):
         self.eval_lines = [t["say"] for f in ("eval/scenarios.json", "eval/scenarios_hostile_ext.json",
                                               "eval/scenarios_insult_request.json")
                            for s in load(f)["scenarios"] for t in s["turns"]]
+        # 评估器探针句也不能出现在训练数据里
+        self.eval_lines += [line for g in load("eval/appraisal_probe.json")["groups"].values()
+                            for line in g["lines"]]
 
     def all_user_lines(self):
         for items in self.src["hand"].values():
@@ -107,6 +110,16 @@ class LoraDataTest(unittest.TestCase):
             text = ex["user"] + "".join(u + a for u, a in ex["history"])
             for w in ("代码", "Python", "行程", "杭州", "翻译", "英文", "生日", "祝福"):
                 self.assertNotIn(w, text, ex)
+
+    def test_correction_replies_accept_without_boundary(self):
+        """被直率纠错时：正常认错、给出正确内容，不设边界、不说难受，也不道歉讨好。"""
+        items = self.src["hand"]["correction"]
+        self.assertGreaterEqual(len(items), 25)
+        hurt = ("不舒服", "难受", "难过", "伤人", "委屈", "失落", "生气") + BOUNDARY
+        for ex in items:
+            self.assertTrue(ex.get("history"), ex)
+            for w in hurt + SELF_APOLOGY + YIELDING:
+                self.assertNotIn(w, ex["reply"], ex)
 
     def test_hand_users_and_replies_are_unique(self):
         users = [ex["user"] for items in self.src["hand"].values() for ex in items]

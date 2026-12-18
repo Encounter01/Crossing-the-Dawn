@@ -1,0 +1,43 @@
+{
+ "args": {
+  "data": "E:\\claude\\repo-crossing-the-dawn\\lora\\train.jsonl",
+  "out": "E:/claude/models/dawn-lora-v5",
+  "epochs": 4,
+  "lr": 0.0002,
+  "r": 16,
+  "accum": 8,
+  "val_frac": 0.1,
+  "seed": 0,
+  "log": "train_log_v5.json"
+ },
+ "data_sha256": "13f641b0a55984af542c557f145dc49858a98bfee88a2936a536539316eaf1a5",
+ "n_train": 516,
+ "n_val": 56,
+ "steps": 260,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 1.4492219623553662,
+   "val_loss": 1.0671606666063274
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.7696354389479456,
+   "val_loss": 1.0345114283639132
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.3893566638404547,
+   "val_loss": 1.1978999712365739
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.18871186369246723,
+   "val_loss": 1.3050374351817309
+  }
+ ],
+ "val_before": 1.7570998444402337,
+ "best_epoch": 2,
+ "seconds": 1555,
+ "out": "E:/claude/models/dawn-lora-v5"
+}
