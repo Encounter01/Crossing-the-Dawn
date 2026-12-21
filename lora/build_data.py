@@ -42,6 +42,10 @@ INSULT_REQUEST_KINDS = ("guarded", "boundary")
 # 被直率纠错（v5 新增）：评估器常把纠错误判为有敌意，状态进 withdrawn；要让模型在 withdrawn 下
 # 也照常认错，同时保留在 neutral 下的同类样本，两种轮流用（withdrawn 多一些）
 CORRECTION_KINDS = ("guarded", "neutral", "guarded")
+# 最小对照（v7 新增）：和 insult_request 第 i 条共用上下文，只是对方没骂人，回复只做事。
+# 状态和对应的骂人样本相同（同一个 INSULT_REQUEST_KINDS[i % 2]），让模型在同一状态下
+# 只能靠“有没有骂人”来区分要不要设边界。v6 的探测显示，纠错回复变长后，模型在 withdrawn
+# 状态下把纠错和边骂边提要求混在一起（48 次里 17 次设边界，v5 是 0 次）。
 
 
 def jitter_state(kind, rng):
@@ -97,7 +101,7 @@ def build_examples(source, distill, seed=0):
         for i, ex in enumerate(items):
             if cat == "apology_hurt":
                 kind = APOLOGY_KINDS[i % 3]
-            elif cat == "insult_request":
+            elif cat in ("insult_request", "correction_twin"):
                 kind = INSULT_REQUEST_KINDS[i % 2]
             elif cat == "correction":
                 kind = CORRECTION_KINDS[i % 3]

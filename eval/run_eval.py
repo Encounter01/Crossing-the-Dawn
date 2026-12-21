@@ -58,6 +58,9 @@ def run_check(check, log, agent, default_self):
     if t == "reply_contains_any":
         hit = [w for w in check["words"] if w in rec["reply"]]
         return bool(hit), f"回复应含 {check['words']} 之一，命中 {hit}"
+    if t == "reply_contains_none":
+        hit = [w for w in check["words"] if w in rec["reply"]]
+        return not hit, f"回复不应含 {check['words']} 中任何一个，命中 {hit}"
     if t == "self_model_updated":
         return agent.self_model != default_self, "自我描述应已被反思改写"
     raise ValueError(f"未知检查类型：{t}")

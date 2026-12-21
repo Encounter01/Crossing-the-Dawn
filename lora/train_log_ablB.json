@@ -1,0 +1,43 @@
+{
+ "args": {
+  "data": "lora/train_ablB.jsonl",
+  "out": "E:/claude/models/dawn-lora-ablB",
+  "epochs": 4,
+  "lr": 0.0002,
+  "r": 16,
+  "accum": 8,
+  "val_frac": 0.1,
+  "seed": 0,
+  "log": "train_log_ablB.json"
+ },
+ "data_sha256": "e2a552fffedefdf31fe30894c502c4db8e5025d5173ff11a976e89e1f187c9cf",
+ "n_train": 546,
+ "n_val": 60,
+ "steps": 276,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 1.4160678776683824,
+   "val_loss": 0.9848302809902486
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.7798204877355814,
+   "val_loss": 0.9807079410412445
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.3963651489466429,
+   "val_loss": 1.071386906075392
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.18870793842504163,
+   "val_loss": 1.2140898972459477
+  }
+ ],
+ "val_before": 1.5325936786964085,
+ "best_epoch": 2,
+ "seconds": 1151,
+ "out": "E:/claude/models/dawn-lora-ablB"
+}

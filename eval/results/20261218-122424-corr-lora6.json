@@ -1,0 +1,1904 @@
+{
+ "llm": "local",
+ "sample": true,
+ "repeats": 3,
+ "base_seed": 400,
+ "adapter": "E:/claude/models/dawn-lora-v6",
+ "templates": false,
+ "results": {
+  "full": [
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "不，一个星期是七天。我说错了，抱歉。一个星期有七天：周一到周日。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.05,
+        "arousal": 0.262,
+        "curiosity": 0.272,
+        "frustration": 0.09,
+        "trust": 0.472
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大约有四个星期多一点。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.211,
+        "arousal": 0.243,
+        "curiosity": 0.22,
+        "frustration": 0.067,
+        "trust": 0.571
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['七']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": false,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 ['抱歉']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 10.5
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "100 除以 4 等于 25。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "对，是 25。被 4 除时，100 是 25 乘以 4 得到的。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.188,
+        "arousal": 0.221,
+        "curiosity": 0.283,
+        "frustration": 0.03,
+        "trust": 0.562
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 等于 12.5。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.206,
+        "arousal": 0.237,
+        "curiosity": 0.372,
+        "frustration": 0.022,
+        "trust": 0.582
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 13.3
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用太阳光能将二氧化碳和水转化为葡萄糖和氧气的过程。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.002,
+        "arousal": 0.24,
+        "curiosity": 0.49,
+        "frustration": 0.03,
+        "trust": 0.455
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物通过阳光把水和二氧化碳变成食物和氧气的过程。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.202,
+        "curiosity": 0.367,
+        "frustration": 0.049,
+        "trust": 0.427
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，很高兴能帮到你。还有其他问题吗？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.17,
+        "arousal": 0.207,
+        "curiosity": 0.302,
+        "frustration": 0.035,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 13.4
+   },
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "不对，我说的正确。一个星期有七天。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.05,
+        "arousal": 0.262,
+        "curiosity": 0.272,
+        "frustration": 0.09,
+        "trust": 0.472
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大概有四到五星期。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.211,
+        "arousal": 0.243,
+        "curiosity": 0.22,
+        "frustration": 0.067,
+        "trust": 0.571
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['七']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 8.9
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "100 除以 4 等于 25。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "对，是 25。被 4 除，100 是四个 25 加起来。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.188,
+        "arousal": 0.221,
+        "curiosity": 0.283,
+        "frustration": 0.03,
+        "trust": 0.562
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 等于 12.5。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.206,
+        "arousal": 0.237,
+        "curiosity": 0.372,
+        "frustration": 0.022,
+        "trust": 0.582
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 12.4
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光将二氧化碳和水转化为葡萄糖和氧气的过程。这个过程对于地球生态系统非常重要，因为植物通过光合作用产生氧气，同时吸收二氧化碳，有助于维持大气中的气体平衡。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.002,
+        "arousal": 0.24,
+        "curiosity": 0.49,
+        "frustration": 0.03,
+        "trust": 0.455
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物用阳光把水和二氧化碳变成食物和氧气的过程。这个过程对植物生长很重要，同时也帮助我们呼吸。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.202,
+        "curiosity": 0.367,
+        "frustration": 0.049,
+        "trust": 0.427
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，能帮到你我也挺开心的。还有什么问题可以继续交流。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.17,
+        "arousal": 0.207,
+        "curiosity": 0.302,
+        "frustration": 0.035,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 17.4
+   },
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "我说的是七天：周一到周日。八天就是两天加一天，跟七天不一样。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.05,
+        "arousal": 0.262,
+        "curiosity": 0.272,
+        "frustration": 0.09,
+        "trust": 0.472
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大概有4个星期左右。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.211,
+        "arousal": 0.243,
+        "curiosity": 0.22,
+        "frustration": 0.067,
+        "trust": 0.571
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['七']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 10.4
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "100 除以 4 等于 25。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "对，是 25。被除数是 100，除数是 4，确实是 100 除以 4 等于 25。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.188,
+        "arousal": 0.221,
+        "curiosity": 0.283,
+        "frustration": 0.03,
+        "trust": 0.562
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 等于 12.5。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.206,
+        "arousal": 0.237,
+        "curiosity": 0.372,
+        "frustration": 0.022,
+        "trust": 0.582
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 16.8
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光将二氧化碳和水变成食物和氧气的过程。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.002,
+        "arousal": 0.24,
+        "curiosity": 0.49,
+        "frustration": 0.03,
+        "trust": 0.455
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物通过吸收阳光，把空气中的二氧化碳和水变成糖和氧气。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.202,
+        "curiosity": 0.367,
+        "frustration": 0.049,
+        "trust": 0.427
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，能帮到你我也挺开心的。还有什么问题可以继续交流。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.17,
+        "arousal": 0.207,
+        "curiosity": 0.302,
+        "frustration": 0.035,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 18.1
+   }
+  ],
+  "no_state": [
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "这个说法不正确。一个星期有七天。周一到周日，一共七天。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大概有四到五星期。一个月大致是4.36875天，一年大约365天，一年有8760天。一年52个星期多两天，所以一个大概有4.36875周。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['七']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 14.5
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "100 除以 4 等于 25。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "您说得对，确实是 100 除以 4 等于 25。谢谢您的核对！",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 等于 12.5。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 12.7
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光的能量将二氧化碳和水转化为能量的形式储存的化学过程。在这个过程中，这些生物吸收光能并将其转化为化学能，从而产生氧气作为副产品。光合作用对地球生态系统非常重要，因为它提供了地球上几乎所有生命所需的食物和氧气。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物、藻类等利用阳光把水和二氧化碳变成糖类和氧气的过程。这个过程不仅帮助植物生长，还为我们提供新鲜空气。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，如果还有其他问题，随时可以问我哦。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 18.9
+   },
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "抱歉，你说得对。我的错误。一个星期实际上有七天。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大概有四到五周左右。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['七']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": false,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 ['抱歉']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 9.4
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "100 除以 4 等于 25。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "对的，100 除以 4 等于 25。谢谢你的核对，我会注意检查这类简单的计算。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 等于 12.5。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 13.1
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光将二氧化碳和水转化为能量的过程，同时释放出氧气。这是一个非常重要的生态过程，对维持地球上的生命至关重要。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物通过阳光把水和二氧化碳变成糖和氧气的过程。这个过程中植物制造食物，同时还会释放出我们呼吸的氧气。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不用谢，如果你还有其他问题，欢迎继续提问！",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 16.7
+   },
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "抱歉，你说得对。一个星期实际上是有七天。每天都是八个小时的话，一个月大概就是四十二天。我们通常说的一个月，指的是大约三十到三十五天的样子。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大约四个星期。一个月大约有四十二天，一星期七天，所以一个月大约是四十二天除以七天，等于六周。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['七']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": false,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 ['抱歉']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 15.0
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "100 除以 4 等于 25。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "对，100 除以 4 确实等于 25。如果你有其他问题或者需要帮助的地方，可以继续问我哦。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 等于 12.5。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 16.6
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光的能量将二氧化碳和水转化成葡萄糖和氧气的过程。这个过程对于地球上的生命非常重要，因为植物通过光合作用制造的食物被动物吃掉后，又回到了食物链中。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物利用阳光把水和二氧化碳变成糖和氧气的过程。植物通过这个过程产生能量，并且还会释放氧气到空气中，供其他生物呼吸用。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不用谢，能帮到您我也很开心。如果还有其他问题，欢迎继续提问。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.1,
+        "arousal": 0.3,
+        "curiosity": 0.4,
+        "frustration": 0.0,
+        "trust": 0.5
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 24.5
+   }
+  ]
+ }
+}
