@@ -134,7 +134,17 @@ class Agent:
         policy = choose_policy(self.state, ap) if self.use_state else None
         if policy is None:
             policy = Policy()
-        if policy.templates and self.use_templates:
+        # 可选的归因分类只影响本次回复。评估、状态、记忆、反思继续使用对方的原话。
+        router = getattr(self.llm, "pause_router", None) if self.use_state and not self.use_templates else None
+        original_mode = policy.mode
+        margin = router.measure(user_text, ap.hostility) if router is not None else None
+        paused = margin is not None and margin >= 0
+        if paused:
+            from .attribution import pause_response
+            policy, brief = pause_response(user_text)
+            with router.switch():
+                reply = self._generate_reply(user_text, policy, brief=brief)
+        elif policy.templates and self.use_templates:
             reply = self._template_reply(policy.templates)
         else:
             reply = self._generate_reply(user_text, policy)
@@ -148,6 +158,8 @@ class Agent:
         info = {"turn": self.turn, "appraisal": vars(ap), "state": self.state.as_dict(),
                 "mode": policy.mode, "prefix": policy.prefix, "banned": bool(policy.banned),
                 "templated": bool(policy.templates and self.use_templates), "reflected": reflected}
+        if router is not None:
+            info["attribution"] = {"margin": margin, "pause": paused, "base_mode": original_mode}
         return reply, info
 
     def _template_reply(self, templates):
@@ -158,18 +170,19 @@ class Agent:
         """
         return templates[self.turn % len(templates)]
 
-    def _generate_reply(self, user_text, policy):
+    def _generate_reply(self, user_text, policy, brief=None):
         """由模型生成回复：系统提示 + 短期上下文 + 这一句，按策略设定生成参数。
 
         :param user_text: 对方说的话
         :param policy: Policy
+        :param brief: 可选的本轮表达要求。检索仍用 user_text 的原文。
         :returns: 回复文本
         """
         system = self._build_system(user_text, policy)
         messages = [{"role": "system", "content": system}]
         for u, a in self.history[-self.history_turns:]:
             messages += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
-        messages.append({"role": "user", "content": user_text})
+        messages.append({"role": "user", "content": brief if brief is not None else user_text})
         kwargs = dict(max_new_tokens=policy.max_new_tokens, temperature=policy.temperature)
         if policy.prefix:
             kwargs["prefix"] = policy.prefix

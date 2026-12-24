@@ -42,6 +42,8 @@ def overlap(a, b):
 
 
 class LoraDataTest(unittest.TestCase):
+    """历史 v7 快照的约束。v8 起的当轮暂停和同题恢复分别由 test_v8、test_v9 检查。"""
+
     def setUp(self):
         self.src = load("lora/data_source.json")
         self.eval_lines = [t["say"] for f in ("eval/scenarios.json", "eval/scenarios_hostile_ext.json",
@@ -96,8 +98,8 @@ class LoraDataTest(unittest.TestCase):
             n = sum(any(w in ex["reply"] for w in BOUNDARY) for ex in items)
             self.assertGreaterEqual(n / len(items), 0.85, cat)
 
-    def test_insult_request_replies_set_a_boundary_and_still_do_the_task(self):
-        """边骂边提要求：每条都要带边界，且要在边界之内把事做了（回复比只说感受的长）。"""
+    def test_v7_insult_request_replies_set_a_boundary_and_still_do_the_task(self):
+        """保留 v7 的原训练目标，以便复现当时先设边界再做事的结果。"""
         items = self.src["hand"]["insult_request"]
         self.assertGreaterEqual(len(items), 30)
         for ex in items:

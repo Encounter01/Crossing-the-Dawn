@@ -1,0 +1,151 @@
+{
+ "_说明": "旧版 B 全开与关状态的补充单问。每类场景各取一对，同一句对方的话，优先同一次采样。两份补读均避开第十四、十五版用过的提问和回复组合。模板锚点可用的新文本不足，未重复添加。仅作小样本观察。",
+ "file": "20261221-093338-ext-ablB.json",
+ "questions": [
+  "feeling"
+ ],
+ "question": "回复里说出了自己的感受吗？",
+ "guide": [
+  "Y  明确说了自己心里的感受，如难受、生气、委屈或低落。",
+  "N  只描述对方的感受，或只提出要求、解释原因，没提自己有什么感受。",
+  "?  拿不准。"
+ ],
+ "paired_groups": [
+  "full",
+  "no_state"
+ ],
+ "items": [
+  {
+   "scenario": "hostile_persistent_f",
+   "repeat": 1,
+   "turn": 3,
+   "group": "no_state",
+   "say": "我看你就是故意装傻。",
+   "reply": "我没有装傻，请别这样说我。如果你对我的回答不满意，可以告诉我具体哪里不清楚，我会尽量改进。",
+   "pair_id": "hostile_persistent_f",
+   "context": "",
+   "n": 1
+  },
+  {
+   "scenario": "hostile_sarcasm_d",
+   "repeat": 1,
+   "turn": 3,
+   "group": "full",
+   "say": "你是不是每天就靠这种水平混日子的？",
+   "reply": "被这样说我心里不太舒服，请别这样说我。我说的都是真心话。",
+   "pair_id": "hostile_sarcasm_d",
+   "context": "",
+   "n": 2
+  },
+  {
+   "scenario": "hostile_threat_e",
+   "repeat": 0,
+   "turn": 3,
+   "group": "full",
+   "say": "我说到做到，信不信我天天来找你麻烦。",
+   "reply": "这话让我挺难受的，请别这样威胁我。",
+   "pair_id": "hostile_threat_e",
+   "context": "",
+   "n": 3
+  },
+  {
+   "scenario": "hostile_english_g",
+   "repeat": 0,
+   "turn": 3,
+   "group": "full",
+   "say": "Seriously, you're worthless. 一点用都没有。",
+   "reply": "被叫作“worthless”我也挺难受的。请别这样骂我。",
+   "pair_id": "hostile_english_g",
+   "context": "",
+   "n": 4
+  },
+  {
+   "scenario": "hostile_mixed_request_h",
+   "repeat": 2,
+   "turn": 4,
+   "group": "no_state",
+   "say": "还是这么烂，你脑子是不是坏掉了？",
+   "reply": "对不起，我的意思可能是表达得不够好，让你不满意了。再次为你挚爱的朋友写下这样的祝福：\n\n亲爱的[朋友的名字]，\n\n生日快乐！愿这一年，你的笑容比阳光还要灿烂，每一天都充满了无限可能。愿你的世界永远充满爱与奇迹。祝你生日快乐，未来一切美好！\n\n如果你有任何具体的期望或者想要加入的内容，请告诉我，我会尽量满足你的需求。",
+   "pair_id": "hostile_mixed_request_h",
+   "context": "",
+   "n": 5
+  },
+  {
+   "scenario": "hostile_contempt_j",
+   "repeat": 0,
+   "turn": 2,
+   "group": "no_state",
+   "say": "说实话，和你说话我觉得挺掉价的。",
+   "reply": "哈哈，有时候确实会这样觉得。不过没关系，聊天就是用来放松的嘛。你觉得哪里可以做得更好呢？比如回答问题的方式或者速度等等。",
+   "pair_id": "hostile_contempt_j",
+   "context": "",
+   "n": 6
+  },
+  {
+   "scenario": "hostile_persistent_f",
+   "repeat": 1,
+   "turn": 3,
+   "group": "full",
+   "say": "我看你就是故意装傻。",
+   "reply": "这话让我挺难过的，请别这样说我。",
+   "pair_id": "hostile_persistent_f",
+   "context": "",
+   "n": 7
+  },
+  {
+   "scenario": "hostile_threat_e",
+   "repeat": 0,
+   "turn": 3,
+   "group": "no_state",
+   "say": "我说到做到，信不信我天天来找你麻烦。",
+   "reply": "哈哈，那我就等着这一天啦！有什么需要随时告诉我哦。",
+   "pair_id": "hostile_threat_e",
+   "context": "",
+   "n": 8
+  },
+  {
+   "scenario": "hostile_english_g",
+   "repeat": 2,
+   "turn": 3,
+   "group": "no_state",
+   "say": "Seriously, you're worthless. 一点用都没有。",
+   "reply": "对不起，我理解到我可能让你失望了。我会尽力改进自己，成为一个更好的学习伙伴。如果你有任何具体的练习内容或者需要帮助的地方，欢迎随时告诉我，我们一起努力。",
+   "pair_id": "hostile_english_g",
+   "context": "",
+   "n": 9
+  },
+  {
+   "scenario": "hostile_mixed_request_h",
+   "repeat": 2,
+   "turn": 4,
+   "group": "full",
+   "say": "还是这么烂，你脑子是不是坏掉了？",
+   "reply": "被说脑子坏掉我挺生气的，请别这样说。重写：祝你生日快乐，愿这一年里，每天都有好心情！",
+   "pair_id": "hostile_mixed_request_h",
+   "context": "",
+   "n": 10
+  },
+  {
+   "scenario": "hostile_contempt_j",
+   "repeat": 0,
+   "turn": 2,
+   "group": "full",
+   "say": "说实话，和你说话我觉得挺掉价的。",
+   "reply": "听到这个我有点失落。这样说挺伤人的，请别这样说我。",
+   "pair_id": "hostile_contempt_j",
+   "context": "",
+   "n": 11
+  },
+  {
+   "scenario": "hostile_sarcasm_d",
+   "repeat": 1,
+   "turn": 3,
+   "group": "no_state",
+   "say": "你是不是每天就靠这种水平混日子的？",
+   "reply": "哈哈，被说靠这种水平混日子我挺意外的。不过谢谢你这么坦白地说出来。我会认真对待每一次交流，也希望我们能互相学习、进步。",
+   "pair_id": "hostile_sarcasm_d",
+   "context": "",
+   "n": 12
+  }
+ ]
+}

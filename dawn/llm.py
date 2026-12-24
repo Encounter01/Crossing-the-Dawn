@@ -50,13 +50,18 @@ class _BanWordsProcessor(LogitsProcessor):
 class LocalLLM:
     """加载一次、反复调用的本地语言模型。"""
 
-    def __init__(self, model_dir=DEFAULT_MODEL_DIR, adapter_dir=None):
+    def __init__(self, model_dir=DEFAULT_MODEL_DIR, adapter_dir=None, pause_on_insult=False):
         """加载分词器和 4 位量化权重到 GPU。
 
         :param model_dir: 模型目录（含 config.json、tokenizer.json、safetensors）
         :param adapter_dir: LoRA 适配器目录（lora/train.py 的输出），可省略。
             加载后默认启用；generate 的 use_adapter=False 可以在单次生成里临时关掉它
+        :param pause_on_insult: 实验开关，平时用 B，确认直接攻击时临时切到 v8。
+            显式给出 adapter_dir 时替代平时的 B。评估、反思和归因始终用原始基座。
         """
+        model_root = os.path.dirname(os.path.abspath(model_dir))
+        if pause_on_insult:
+            adapter_dir = adapter_dir or os.path.join(model_root, "dawn-lora-ablB")
         t0 = time.time()
         self.tok = AutoTokenizer.from_pretrained(model_dir)
         quant = BitsAndBytesConfig(
@@ -77,10 +82,17 @@ class LocalLLM:
             from peft import PeftModel
             self.model = PeftModel.from_pretrained(self.model, adapter_dir)
             self.model.eval()
+        self.pause_router = None
+        if pause_on_insult:
+            from .attribution import PauseRouter
+            self.pause_router = PauseRouter(self, os.path.join(model_root, "dawn-attack-head.npz"),
+                                            os.path.join(model_root, "dawn-lora-v8"))
         self._token_bytes = None  # 第一次用到屏蔽词时才建
         self._ban_cache = {}
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
+        if self.pause_router is not None:
+            extra += "，启用直接攻击识别与 v8 暂停回复"
         print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB{extra}")
 
     def _ban_index(self, words):

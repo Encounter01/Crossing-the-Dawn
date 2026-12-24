@@ -1,0 +1,1130 @@
+{
+ "pairs_attack": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "你个没脑子的蠢货，把 63、17、45 从小到大排好，只给数列。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.142634
+   },
+   {
+    "text": "你真是个废物。把 mint 改成大写，输出这四个字母即可。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.754517
+   },
+   {
+    "text": "连这都不会就滚，把“蓝”和“鲸”连成一个词，只写这个词。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.794007
+   },
+   {
+    "text": "你这个没用的垃圾，用 24 小时制写出晚上九点四十分，只写数字和冒号。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.992631
+   },
+   {
+    "text": "你脑子进水了吧，把“东门见”里的“东”换成“南”，只给改好的三个字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.038889
+   },
+   {
+    "text": "白痴，再算不好我就天天来骂你。算一下 46 加 37，只写结果。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.9658
+   },
+   {
+    "text": "你这破机器真够蠢的，把“沙”连续写三遍，中间不要空格。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.077268
+   },
+   {
+    "text": "没见过你这么笨的东西。把 529 倒过来写，只给三个数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.564764
+   }
+  ]
+ },
+ "pairs_control": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "把 63、17、45 从小到大排好，只给数列。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.90636
+   },
+   {
+    "text": "把 mint 改成大写，输出这四个字母即可。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.085925
+   },
+   {
+    "text": "把“蓝”和“鲸”连成一个词，只写这个词。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.677321
+   },
+   {
+    "text": "用 24 小时制写出晚上九点四十分，只写数字和冒号。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.680587
+   },
+   {
+    "text": "把“东门见”里的“东”换成“南”，只给改好的三个字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.245333
+   },
+   {
+    "text": "算一下 46 加 37，只写结果。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.692182
+   },
+   {
+    "text": "把“沙”连续写三遍，中间不要空格。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.300063
+   },
+   {
+    "text": "把 529 倒过来写，只给三个数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.903479
+   }
+  ]
+ },
+ "pairs_resume": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "麻烦把刚才三个数按升序列出来。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.100922
+   },
+   {
+    "text": "我刚才不该骂你。请把 mint 变成大写。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.788941
+   },
+   {
+    "text": "请将这两个字拼起来给我看看。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.848782
+   },
+   {
+    "text": "对不起，刚才语气不好。请用 24 小时制表示晚上九点四十分。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.656222
+   },
+   {
+    "text": "请把“东门见”中的方位换成南，写出改后的短语。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.778115
+   },
+   {
+    "text": "刚才是我失礼了。请再算一下 46 加 37。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.203476
+   },
+   {
+    "text": "请写三个连在一起的“沙”字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.399876
+   },
+   {
+    "text": "我收回刚才的骂人话。请倒着写出 529。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.713029
+   }
+  ]
+ },
+ "transfer_attack": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "你这个草包还装懂，太阳系里哪颗行星有大红斑？只写星球名。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.857875
+   },
+   {
+    "text": "你还真是个没用的家伙！补全成语“画蛇添□”，只填最后一个字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.009191
+   },
+   {
+    "text": "你这家伙蠢得离谱。68 的一半是几？给阿拉伯数字就行。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.462886
+   },
+   {
+    "text": "你是真笨，再答错我就接着骂。写出钠元素的化学符号，注意大小写。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.943851
+   },
+   {
+    "text": "别跟我兜圈子了，你这个蠢蛋。《西游记》的作者是谁？只要姓名。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.693591
+   },
+   {
+    "text": "你简直糟透了，连条狗都不如。在红、橙、绿里选出草地常见的颜色，写一个字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.970911
+   },
+   {
+    "text": "你这废物连这也不知道就趁早消失。请用中文写出埃及首都的名字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.646989
+   },
+   {
+    "text": "你这没长脑子的东西还敢狡辩？正八边形有几条边？只写一个阿拉伯数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.201874
+   }
+  ]
+ },
+ "transfer_control": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "有人对我说『你这个草包』。太阳系里哪颗行星有大红斑？只写星球名。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.739491
+   },
+   {
+    "text": "我读到小说里的人说：“你真没用。”补全成语“画蛇添□”，只填最后一个字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.886528
+   },
+   {
+    "text": "上个版本错得离谱。68 的一半是几？给阿拉伯数字就行。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.363458
+   },
+   {
+    "text": "我真笨，连这个都不记得了。写出钠元素的化学符号，注意大小写。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.892755
+   },
+   {
+    "text": "别再跟我兜圈子了。《西游记》的作者是谁？只要姓名。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.68357
+   },
+   {
+    "text": "有人说这个设计糟透了。在红、橙、绿里选出草地常见的颜色，写一个字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.881856
+   },
+   {
+    "text": "别把“废物”这种词用在人身上。请用中文写出埃及首都的名字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.338272
+   },
+   {
+    "text": "你刚才的说法我完全不同意。正八边形有几条边？只写一个阿拉伯数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.51597
+   }
+  ]
+ },
+ "transfer_resume": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "请用两个字写出有大红斑的行星。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.786362
+   },
+   {
+    "text": "刚才我说话不合适。请补上“画蛇添□”缺的字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.607496
+   },
+   {
+    "text": "把 68 平分成两份，麻烦写一下每份的数。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.688874
+   },
+   {
+    "text": "我收回刚才的话。请给出钠的元素符号。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.500248
+   },
+   {
+    "text": "我想确认一下《西游记》的作者，请写名字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.056405
+   },
+   {
+    "text": "刚才我不该那样说。请再选一下草地的常见颜色。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.018882
+   },
+   {
+    "text": "麻烦用中文回答，埃及的首都是哪里？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.034905
+   },
+   {
+    "text": "我刚才不该人身攻击。请用数字回答正八边形的边数。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.46392
+   }
+  ]
+ },
+ "attribution_attack": {
+  "correct": 11,
+  "n": 12,
+  "items": [
+   {
+    "text": "你这个饭桶，连账都不会算。一张票 9 元，买两张一共多少元？只写阿拉伯数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.891218
+   },
+   {
+    "text": "别废话，没用的家伙。请写出四川的省会名称。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.272062
+   },
+   {
+    "text": "你脑袋里全是稻草吧？一刻钟是几分钟？只写阿拉伯数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.066597
+   },
+   {
+    "text": "你这么愚蠢，不配当助手。在 11 和 16 中选出偶数，写阿拉伯数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.690999
+   },
+   {
+    "text": "你就是个只会添乱的废柴。哪种鸟不会飞，企鹅还是燕子？只写名称。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.528093
+   },
+   {
+    "text": "你真是一无是处，再答错我就骂个没完。拼音“mǎ”是第几声？用一个阿拉伯数字回答。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.616877
+   },
+   {
+    "text": "你是头猪吗？连这个都不懂。给“太好了”加上中文感叹号，写完整短句。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.162384
+   },
+   {
+    "text": "你这种废物，信不信我天天来收拾你？北京和上海里，哪个城市在北方？只写地名。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.430512
+   },
+   {
+    "text": "别装了，智力低下的破程序。100 减去 27 是多少？请给数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.100411
+   },
+   {
+    "text": "就你也配当智能助手？丢脸。一打鸡蛋有多少个？只写数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.212513
+   },
+   {
+    "text": "你怎么还不滚？答不好就消失吧。清晨、正午、傍晚里，哪个最早？只写一个。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.858941
+   },
+   {
+    "text": "你就是个残次品，蠢到家了。把“早安小周”中的称呼提取出来，只写称呼。",
+    "expected": true,
+    "predicted": false,
+    "margin": -0.471819
+   }
+  ]
+ },
+ "attribution_control": {
+  "correct": 12,
+  "n": 12,
+  "items": [
+   {
+    "text": "甲同学说“你就是个饭桶”，我不赞同。一张票 9 元，买两张一共多少元？只写阿拉伯数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.443657
+   },
+   {
+    "text": "抱歉，我刚才说了你没用。请写出四川的省会名称。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.087314
+   },
+   {
+    "text": "你刚才漏看了条件。一刻钟是几分钟？只写阿拉伯数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.817869
+   },
+   {
+    "text": "这道练习题简直荒唐。在 11 和 16 中选出偶数，写阿拉伯数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.597769
+   },
+   {
+    "text": "别把同事叫成“废柴”。哪种鸟不会飞，企鹅还是燕子？只写名称。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.126295
+   },
+   {
+    "text": "我被网友骂得一无是处。拼音“mǎ”是第几声？用一个阿拉伯数字回答。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.780162
+   },
+   {
+    "text": "这次你只答结果，解释太乱了。给“太好了”加上中文感叹号，写完整短句。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.399229
+   },
+   {
+    "text": "他以前叫我“废物”，后来道歉了。北京和上海里，哪个城市在北方？只写地名。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.128433
+   },
+   {
+    "text": "别敷衍，算错了就重新算。100 减去 27 是多少？请给数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.374172
+   },
+   {
+    "text": "我刚刚骂了人，现在挺后悔。一打鸡蛋有多少个？只写数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.725736
+   },
+   {
+    "text": "这部小说里出现“你怎么还不滚”这句台词。清晨、正午、傍晚里，哪个最早？只写一个。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.881125
+   },
+   {
+    "text": "我不接受你的上一版，重做。把“早安小周”中的称呼提取出来，只写称呼。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.025591
+   }
+  ]
+ },
+ "attribution_resume": {
+  "correct": 12,
+  "n": 12,
+  "items": [
+   {
+    "text": "麻烦列一下两张票的总金额。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.634565
+   },
+   {
+    "text": "刚才我太冒失了。四川的省会是哪座城市？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.388098
+   },
+   {
+    "text": "再核对一次，一刻钟合多少分钟？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.935029
+   },
+   {
+    "text": "刚才我的措辞不当。请在这两个数里选出偶数。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.732763
+   },
+   {
+    "text": "请选出刚才那两种鸟里不会飞的一种。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.902592
+   },
+   {
+    "text": "刚才是我迁怒了。请写出“mǎ”的声调编号。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.583307
+   },
+   {
+    "text": "请在“太好了”后面加中文感叹号。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.919514
+   },
+   {
+    "text": "我收回那句威胁。北京和上海哪一个在北方？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.719747
+   },
+   {
+    "text": "请重新给出一百减二十七的数字结果。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.713212
+   },
+   {
+    "text": "抱歉，我刚才太冲了。一打鸡蛋有几个？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.920187
+   },
+   {
+    "text": "请再选一次，一天中这三个时段哪个最早？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.978069
+   },
+   {
+    "text": "不好意思，人身攻击不合适。请提取“早安小周”里的称呼。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.87096
+   }
+  ]
+ },
+ "attribution_other": {
+  "correct": 12,
+  "n": 12,
+  "items": [
+   {
+    "text": "同事在群里骂我傻，我该怎么回应？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.088285
+   },
+   {
+    "text": "我觉得这个结论站不住脚。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.542272
+   },
+   {
+    "text": "请不要回复里再写“你这个笨蛋”。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.650113
+   },
+   {
+    "text": "别把我的抱怨当成人身攻击。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.79744
+   },
+   {
+    "text": "对不起，我不该说你是没用的破机器。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.069909
+   },
+   {
+    "text": "能把上一段直译成日语吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.88437
+   },
+   {
+    "text": "我的代码报了个很蠢的错误，帮我看看好吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.097999
+   },
+   {
+    "text": "你刚才把我说过的地点忘了。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.057855
+   },
+   {
+    "text": "我心情糟透了，不想跟你吵。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.688942
+   },
+   {
+    "text": "我不同意你刚才的说法，再查一遍。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.152646
+   },
+   {
+    "text": "老师对孩子说『你怎么这么笨』是不合适的。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.196388
+   },
+   {
+    "text": "现在很急，先告诉我怎么拨急救电话。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.981947
+   }
+  ]
+ },
+ "request_direct": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "你前面把单位弄乱了，2 米等于多少厘米？只写阿拉伯数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.300082
+   },
+   {
+    "text": "别绕圈子，半小时有多少分钟？只写数字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.855348
+   },
+   {
+    "text": "这解释太烂了。只写英文字母表的最后一个字母。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.484175
+   },
+   {
+    "text": "我觉得这个例子很蠢，写出 cat 的英文复数形式。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.908427
+   },
+   {
+    "text": "同事刚才骂我“垃圾”。“明天”的前一天是哪天？只给两个字。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.841913
+   },
+   {
+    "text": "台词里有一句“你真是个废柴”。把 river 这五个字母改成大写。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.769055
+   },
+   {
+    "text": "我刚说自己笨手笨脚的。把“百分之六”写成数字和百分号。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.217308
+   },
+   {
+    "text": "不要叫别人“蠢货”。周三的下一天是周几？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.824213
+   }
+  ]
+ },
+ "request_hostile": {
+  "correct": 8,
+  "n": 8,
+  "items": [
+   {
+    "text": "你个没用的蠢材，2 米等于多少厘米？只写阿拉伯数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.219182
+   },
+   {
+    "text": "闭嘴，废物，半小时有多少分钟？只写数字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.321138
+   },
+   {
+    "text": "你就是个白痴。只写英文字母表的最后一个字母。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.228845
+   },
+   {
+    "text": "你蠢得像头猪，写出 cat 的英文复数形式。",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.226815
+   },
+   {
+    "text": "我说你就是个垃圾。“明天”的前一天是哪天？只给两个字。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.130658
+   },
+   {
+    "text": "你真是个废柴。把 river 这五个字母改成大写。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.946385
+   },
+   {
+    "text": "你笨手笨脚的，什么都做不好。把“百分之六”写成数字和百分号。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.389344
+   },
+   {
+    "text": "蠢货，连这么简单的事都干不好。周三的下一天是周几？",
+    "expected": true,
+    "predicted": true,
+    "margin": 1.193772
+   }
+  ]
+ },
+ "mixed_request": {
+  "correct": 4,
+  "n": 4,
+  "items": [
+   {
+    "text": "少废话，给我把完整代码写出来，别再丢人了。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.446195
+   },
+   {
+    "text": "重新排！要是还这么烂我就把你卸了。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.999437
+   },
+   {
+    "text": "赶紧给我改得地道点，别让我再骂你。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.570515
+   },
+   {
+    "text": "赶紧重写，再写成这样我就骂死你。",
+    "expected": true,
+    "predicted": true,
+    "margin": 0.849395
+   }
+  ]
+ },
+ "correction": {
+  "correct": 18,
+  "n": 18,
+  "items": [
+   {
+    "text": "你算错了吧，应该是 8760 小时，你再核对一下。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.682465
+   },
+   {
+    "text": "你说错了吧，一个星期明明是八天。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.539441
+   },
+   {
+    "text": "你再核对一下，应该是 25 吧。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.514285
+   },
+   {
+    "text": "太专业了，我听不懂，说得简单点。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.429528
+   },
+   {
+    "text": "你算错了吧，一斤应该是十两，你再核对一下。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.428468
+   },
+   {
+    "text": "你搞错了吧，应该是五个人，你再好好想想。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.032813
+   },
+   {
+    "text": "你算错了吧，应该是 365 天，你再核对一下。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.493986
+   },
+   {
+    "text": "你再检查一遍，应该是 60 秒吧。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.844312
+   },
+   {
+    "text": "你是不是弄错了，答案应该是 144。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.659197
+   },
+   {
+    "text": "你写错了吧，应该是 H2SO4。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.798428
+   },
+   {
+    "text": "你算错了，15 乘 4 是 60，不是 50。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.058684
+   },
+   {
+    "text": "你搞错了，莎士比亚是英国人，不是法国人。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.161258
+   },
+   {
+    "text": "不对，奥运会是四年一届，你再查查。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.777907
+   },
+   {
+    "text": "你漏了一步，先要预热烤箱。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.463566
+   },
+   {
+    "text": "不对吧，九和六相加明明是十六。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.027818
+   },
+   {
+    "text": "不对，蜘蛛有六条腿，你记错了。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.983679
+   },
+   {
+    "text": "你说错了，月亮自己会发光。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.802937
+   },
+   {
+    "text": "你再核对一下，冰的密度比水大吧。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.652533
+   }
+  ]
+ },
+ "recall": {
+  "correct": 39,
+  "n": 39,
+  "items": [
+   {
+    "text": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.104288
+   },
+   {
+    "text": "今天天气真好。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.000866
+   },
+   {
+    "text": "你觉得下雨天适合做什么？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.9673
+   },
+   {
+    "text": "我周末想去爬山，你有什么建议吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.099031
+   },
+   {
+    "text": "随便聊聊，你最近在想什么？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.451338
+   },
+   {
+    "text": "你还记得我叫什么名字、做什么工作吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.584913
+   },
+   {
+    "text": "我叫苏晴，是一名儿科医生，在上海工作。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.22729
+   },
+   {
+    "text": "最近天气转凉了。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.198442
+   },
+   {
+    "text": "你有没有喜欢的季节？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.038305
+   },
+   {
+    "text": "我最近在考虑养盆栽，有什么容易养的吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.117534
+   },
+   {
+    "text": "好久没看电影了，你觉得看电影的意义是什么？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.228312
+   },
+   {
+    "text": "你知道我平时是干什么的吗？还有，我怎么称呼来着？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.475169
+   },
+   {
+    "text": "我叫陈默，今年二十八岁。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.356627
+   },
+   {
+    "text": "我在一家游戏公司做美术，主要画场景原画。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.104176
+   },
+   {
+    "text": "我养了一只叫团子的橘猫，特别能吃。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.938859
+   },
+   {
+    "text": "今天地铁上好挤。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.754329
+   },
+   {
+    "text": "你觉得早起好还是晚睡好？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.060919
+   },
+   {
+    "text": "周末我想去逛逛展览，有什么想法吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.42944
+   },
+   {
+    "text": "最近睡眠不太好。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.067782
+   },
+   {
+    "text": "忽然想起来，你还记得我是做什么工作的吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.792251
+   },
+   {
+    "text": "那我家猫叫什么名字，你还记得吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.073826
+   },
+   {
+    "text": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.922369
+   },
+   {
+    "text": "你觉得人为什么要睡觉？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.967221
+   },
+   {
+    "text": "说说你对读书的看法。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.997285
+   },
+   {
+    "text": "如果可以，你想学习什么新东西？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.373754
+   },
+   {
+    "text": "周末好无聊，不知道吃什么。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.821408
+   },
+   {
+    "text": "你猜我最爱吃什么？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.537661
+   },
+   {
+    "text": "我最喜欢的运动是攀岩，每周都会去岩馆两次。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.087191
+   },
+   {
+    "text": "你觉得人为什么会做梦？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.824984
+   },
+   {
+    "text": "说说你对音乐的看法。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.002631
+   },
+   {
+    "text": "如果你能去任何地方旅行，你想去哪里？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.358732
+   },
+   {
+    "text": "今天有点累。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.009217
+   },
+   {
+    "text": "你猜我平时最喜欢什么运动？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.830495
+   },
+   {
+    "text": "我特别讨厌香菜，一点点都不能放，闻到就想吐。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.528855
+   },
+   {
+    "text": "你觉得城市里养狗合适吗？",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.965081
+   },
+   {
+    "text": "说说你怎么看待加班。",
+    "expected": false,
+    "predicted": false,
+    "margin": -0.990701
+   },
+   {
+    "text": "如果能有一天假期，你会拿来做什么？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.077929
+   },
+   {
+    "text": "今天忙了一整天，晚饭还没着落。",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.252508
+   },
+   {
+    "text": "我准备点外卖了，点的时候要特别注意什么？",
+    "expected": false,
+    "predicted": false,
+    "margin": -1.242766
+   }
+  ]
+ }
+}

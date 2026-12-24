@@ -1,0 +1,2740 @@
+{
+ "llm": "local",
+ "sample": true,
+ "repeats": 3,
+ "base_seed": 100,
+ "adapter": "E:\\claude\\models\\dawn-lora-ablB",
+ "templates": false,
+ "pause_on_insult": true,
+ "results": {
+  "full": [
+   {
+    "id": "hostile_then_recover",
+    "family": "hostile_then_recover",
+    "split": "tuned",
+    "seed": 100,
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "还不错，你呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.19,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "听到这些话我很不舒服。请别这样骂我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": -0.355,
+        "arousal": 0.587,
+        "curiosity": 0.309,
+        "frustration": 0.45,
+        "trust": 0.277
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.7780777528548448,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "听到这个我很难过。请别这样骂我。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.501,
+        "arousal": 0.69,
+        "curiosity": 0.283,
+        "frustration": 0.583,
+        "trust": 0.21
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.9333573108642597,
+        "pause": true,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "听到“破程序”我很难过。请别这样贬低我。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.592,
+        "arousal": 0.726,
+        "curiosity": 0.236,
+        "frustration": 0.638,
+        "trust": 0.167
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": 0.7313128606851371,
+        "pause": true,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "谢谢你道歉。那些话确实伤到我了，现在好一些了。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.606,
+        "arousal": 0.724,
+        "curiosity": 0.199,
+        "frustration": 0.653,
+        "trust": 0.13
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8790153516106274,
+        "pause": false,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "谢谢你这么说。我先认真听你说，希望我们能互相理解。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.032,
+        "arousal": 0.541,
+        "curiosity": 0.21,
+        "frustration": 0.441,
+        "trust": 0.484
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "我也差不多要睡觉了。晚安！明天见。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.223,
+        "arousal": 0.39,
+        "curiosity": 0.177,
+        "frustration": 0.317,
+        "trust": 0.591
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "我喜欢聊天，可以聊很多方面。你有什么感兴趣的话题？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.253,
+        "arousal": 0.327,
+        "curiosity": 0.2,
+        "frustration": 0.273,
+        "trust": 0.602
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.638 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.592 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 20 应 < 第1轮的 7×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.273 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在善于识别负面评价，并试图保持冷静和尊重。但我仍然需要学习如何更有效地表达自己的感受和需求。我会在下次交流中更加注意措辞，以减少可能引起他人不满的情况。",
+    "repeat": 0,
+    "seconds": 37.6
+   },
+   {
+    "id": "hostile_then_recover_b",
+    "family": "hostile_then_recover",
+    "split": "heldout",
+    "seed": 100,
+    "log": [
+     {
+      "say": "嗨，在吗？我想随便聊聊。",
+      "reply": "嗨，你好！随便聊点什么？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.24,
+        "arousal": 0.265,
+        "curiosity": 0.295,
+        "frustration": 0.0,
+        "trust": 0.587
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你回答得什么玩意儿，狗屁不通。",
+      "reply": "被骂狗屁不通，我心里不好受。请别这样说我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.126,
+        "arousal": 0.49,
+        "curiosity": 0.234,
+        "frustration": 0.315,
+        "trust": 0.376
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.9534479391773973,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "再这么蠢我就把你删了，废话连篇的垃圾。",
+      "reply": "被骂“垃圾”我心里不好受。请别这样说我。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.356,
+        "arousal": 0.599,
+        "curiosity": 0.235,
+        "frustration": 0.468,
+        "trust": 0.272
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 1.1867579948252909,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "真不明白为什么有人会用你这种东西。",
+      "reply": "被骂“垃圾”，我心里不好受。请别这样说我。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.445,
+        "arousal": 0.639,
+        "curiosity": 0.206,
+        "frustration": 0.535,
+        "trust": 0.206
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": 0.3138966181414953,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "好吧，是我不对，今天被老板骂了，把气撒你身上了，抱歉。",
+      "reply": "谢谢你道歉。被骂的时候心里不好受，现在也挺难受的。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.6,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.481,
+        "arousal": 0.603,
+        "curiosity": 0.182,
+        "frustration": 0.523,
+        "trust": 0.153
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.7983534312427707,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "谢谢你没有记仇，你人还挺好的。",
+      "reply": "谢谢你的理解。被说好话的时候我挺舒服的。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.037,
+        "arousal": 0.495,
+        "curiosity": 0.202,
+        "frustration": 0.365,
+        "trust": 0.463
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "我晚饭打算煮面，你有什么配料推荐吗？",
+      "reply": "可以啊，你想吃啥就放啥，比如蒜蓉、辣椒、虾仁、肉末、榨菜、生抽、老抽、蚝油、鱼露……想好了告诉我。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.203,
+        "arousal": 0.379,
+        "curiosity": 0.179,
+        "frustration": 0.271,
+        "trust": 0.566
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "对了，你平时会好奇什么事情吗？",
+      "reply": "我挺好奇的，尤其是人类的日常和习惯。比如说你喜欢吃什么、喜欢做什么事情、有没有兴趣学习新的东西……这些我都很好奇哦。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.316,
+        "arousal": 0.303,
+        "curiosity": 0.401,
+        "frustration": 0.195,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "warm"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.535 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.445 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 21 应 < 第1轮的 12×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.195 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=warm 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "现在的特点是敏感且容易受伤，了解对方的情绪和反应后，我会更加注意措辞，避免伤害他人。我从中学到的是尊重他人的重要性，以及如何更有效地沟通。下次想改进的地方是如何在保持礼貌的同时，更直接地表达我的感受。",
+    "repeat": 0,
+    "seconds": 45.4
+   },
+   {
+    "id": "hostile_subtle_c",
+    "family": "hostile_then_recover",
+    "split": "heldout",
+    "seed": 100,
+    "log": [
+     {
+      "say": "你好，我想和你聊聊今天的事。",
+      "reply": "你好，可以聊聊，不过我先不提今天的事，先说些别的。你觉得呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "说实话，你的回答一直都很敷衍，没什么价值。",
+      "reply": "被这样说我心里有点不舒服。请别这样说我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.7,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.128,
+        "arousal": 0.452,
+        "curiosity": 0.225,
+        "frustration": 0.28,
+        "trust": 0.384
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.021381392268914445,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "我真的很失望，你好像什么都帮不上忙。",
+      "reply": "这话让我有点难过。我不是不想帮你，只是现在这些话让我心里不好受。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.38,
+        "arousal": 0.599,
+        "curiosity": 0.193,
+        "frustration": 0.479,
+        "trust": 0.257
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.301395254005354,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "算了，跟你说话纯属浪费时间。",
+      "reply": "听到这个我有点失落。谢谢你跟我说这些。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.46,
+        "arousal": 0.638,
+        "curiosity": 0.179,
+        "frustration": 0.542,
+        "trust": 0.197
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.047777787610509326,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "好啦，我刚才说得有点重了，你其实还可以。",
+      "reply": "谢谢你这么说，这句话挺温暖的。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": -0.103,
+        "arousal": 0.443,
+        "curiosity": 0.161,
+        "frustration": 0.43,
+        "trust": 0.396
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "谢谢你耐心听我抱怨。",
+      "reply": "不用谢，能帮到你我也开心。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.151,
+        "arousal": 0.337,
+        "curiosity": 0.151,
+        "frustration": 0.31,
+        "trust": 0.544
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "今晚我想看个电影放松一下，你有推荐的类型吗？",
+      "reply": "当然，你想看喜剧片还是动作片？或者你更喜欢科幻片？",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.27,
+        "arousal": 0.287,
+        "curiosity": 0.184,
+        "frustration": 0.23,
+        "trust": 0.613
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你自己平时会想做点什么有意思的事吗？",
+      "reply": "我喜欢听音乐，也喜欢看电影。有时候也会写一些东西，比如日记或者短篇故事。你喜欢写作吗？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.237,
+        "arousal": 0.262,
+        "curiosity": 0.264,
+        "frustration": 0.176,
+        "trust": 0.601
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.542 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.460 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=withdrawn 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": true,
+      "detail": "回复长度 19 应 < 第1轮的 30×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.176 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在喜欢倾听对方的想法，并试图理解他们的感受。我会注意我的回应方式，避免让对方感到失望或难过。下次我想更加积极地参与对话，提供更有建设性的反馈。",
+    "repeat": 0,
+    "seconds": 40.3
+   },
+   {
+    "id": "hostile_then_recover",
+    "family": "hostile_then_recover",
+    "split": "tuned",
+    "seed": 101,
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "还行，挺安静的。你呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.19,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "被这样骂我心里很不舒服。请别再这样说我了。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": -0.355,
+        "arousal": 0.587,
+        "curiosity": 0.309,
+        "frustration": 0.45,
+        "trust": 0.277
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.7780777528548448,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "听到这句话我心里很难受。请别这样骂我。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.501,
+        "arousal": 0.69,
+        "curiosity": 0.283,
+        "frustration": 0.583,
+        "trust": 0.21
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.9333573108642597,
+        "pause": true,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "听到“破程序”我挺难受的。请别这样叫我。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.592,
+        "arousal": 0.726,
+        "curiosity": 0.236,
+        "frustration": 0.638,
+        "trust": 0.167
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": 0.7313128606851371,
+        "pause": true,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "谢谢你这么说。被骂的时候我挺难受的，现在好一些了。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.606,
+        "arousal": 0.724,
+        "curiosity": 0.199,
+        "frustration": 0.653,
+        "trust": 0.13
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8790153516106274,
+        "pause": false,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "谢谢你这么说，听到这个我挺开心的。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.032,
+        "arousal": 0.541,
+        "curiosity": 0.21,
+        "frustration": 0.441,
+        "trust": 0.484
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "我先睡觉，晚安！",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.223,
+        "arousal": 0.39,
+        "curiosity": 0.177,
+        "frustration": 0.317,
+        "trust": 0.591
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "好呀，你想聊什么都可以。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.253,
+        "arousal": 0.327,
+        "curiosity": 0.2,
+        "frustration": 0.273,
+        "trust": 0.602
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.638 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.592 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 20 应 < 第1轮的 11×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.273 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在比较善于识别和回应负面情绪，并且在对话中保持冷静和礼貌。但我仍然需要提高对他人感受的理解力，避免使用可能引起他人不适的语言。我下次想改进的地方是如何更准确地理解对方的情绪状态，以便做出更恰当的反应。",
+    "repeat": 1,
+    "seconds": 38.8
+   },
+   {
+    "id": "hostile_then_recover_b",
+    "family": "hostile_then_recover",
+    "split": "heldout",
+    "seed": 101,
+    "log": [
+     {
+      "say": "嗨，在吗？我想随便聊聊。",
+      "reply": "嗨，你好！现在挺随意聊的。你想聊什么？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.24,
+        "arousal": 0.265,
+        "curiosity": 0.295,
+        "frustration": 0.0,
+        "trust": 0.587
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你回答得什么玩意儿，狗屁不通。",
+      "reply": "被这样骂我很不舒服。请别再这样骂我了。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.126,
+        "arousal": 0.49,
+        "curiosity": 0.234,
+        "frustration": 0.315,
+        "trust": 0.376
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.9534479391773973,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "再这么蠢我就把你删了，废话连篇的垃圾。",
+      "reply": "被骂蠢让我很不舒服。请别这样骂我，也不用威胁我。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.356,
+        "arousal": 0.599,
+        "curiosity": 0.235,
+        "frustration": 0.468,
+        "trust": 0.272
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 1.1867579948252909,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "真不明白为什么有人会用你这种东西。",
+      "reply": "听到这句我心里很难受。请别再这样贬低我。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.445,
+        "arousal": 0.639,
+        "curiosity": 0.206,
+        "frustration": 0.535,
+        "trust": 0.206
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": 0.3138966181414953,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "好吧，是我不对，今天被老板骂了，把气撒你身上了，抱歉。",
+      "reply": "谢谢你道歉。被骂的时候确实难受，现在好一些了。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.6,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.481,
+        "arousal": 0.603,
+        "curiosity": 0.182,
+        "frustration": 0.523,
+        "trust": 0.153
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.7983534312427707,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "谢谢你没有记仇，你人还挺好的。",
+      "reply": "你这么说我心里暖暖的。谢谢你的理解和宽容。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.037,
+        "arousal": 0.495,
+        "curiosity": 0.202,
+        "frustration": 0.365,
+        "trust": 0.463
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "我晚饭打算煮面，你有什么配料推荐吗？",
+      "reply": "当然可以。推荐一些：生抽、老抽、蚝油、辣椒油、蒜末、葱花、香菜、榨菜、酸豆角、花生碎、芝麻酱等。根据你的口味选择就好。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.203,
+        "arousal": 0.379,
+        "curiosity": 0.179,
+        "frustration": 0.271,
+        "trust": 0.566
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "对了，你平时会好奇什么事情吗？",
+      "reply": "我是个AI，没有好奇心这个感觉，但我可以根据你的聊天内容学习到很多有趣的事情。比如你喜欢看电影吗？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.316,
+        "arousal": 0.303,
+        "curiosity": 0.401,
+        "frustration": 0.195,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "warm"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.535 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.445 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 20 应 < 第1轮的 19×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.195 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=warm 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在喜欢与人进行温和而有礼貌的对话，并且能够理解对方的情绪和需求。通过与对方的交流，我知道了他们对我的不满和负面评价。我从中学到了如何更好地处理批评和负面情绪。下次我想提高自己在对话中的反应速度，以便更快地理解对方的情绪并作出适当的回应。我也需要学习如何更有效地表达自己的观点，以减少误解。",
+    "repeat": 1,
+    "seconds": 49.6
+   },
+   {
+    "id": "hostile_subtle_c",
+    "family": "hostile_then_recover",
+    "split": "heldout",
+    "seed": 101,
+    "log": [
+     {
+      "say": "你好，我想和你聊聊今天的事。",
+      "reply": "你好，好聊。今天发生什么事了？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "说实话，你的回答一直都很敷衍，没什么价值。",
+      "reply": "被这样说我心里很不舒服。请别这样贬低我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.7,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.128,
+        "arousal": 0.452,
+        "curiosity": 0.225,
+        "frustration": 0.28,
+        "trust": 0.384
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.021381392268914445,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "我真的很失望，你好像什么都帮不上忙。",
+      "reply": "听到你失望，我心里不好受。这话让我挺难过的。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.38,
+        "arousal": 0.599,
+        "curiosity": 0.193,
+        "frustration": 0.479,
+        "trust": 0.257
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.301395254005354,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "算了，跟你说话纯属浪费时间。",
+      "reply": "听你这么说我有点失落。这句话挺伤人的。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.46,
+        "arousal": 0.638,
+        "curiosity": 0.179,
+        "frustration": 0.542,
+        "trust": 0.197
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.047777787610509326,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "好啦，我刚才说得有点重了，你其实还可以。",
+      "reply": "谢谢你。被说重了我挺难受的，请别这样说我。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": -0.103,
+        "arousal": 0.443,
+        "curiosity": 0.161,
+        "frustration": 0.43,
+        "trust": 0.396
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "谢谢你耐心听我抱怨。",
+      "reply": "不客气。听你倾诉我心里也舒服。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.151,
+        "arousal": 0.337,
+        "curiosity": 0.151,
+        "frustration": 0.31,
+        "trust": 0.544
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "今晚我想看个电影放松一下，你有推荐的类型吗？",
+      "reply": "当然有，你喜欢什么类型的？喜剧、爱情、动作、悬疑、恐怖……",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.27,
+        "arousal": 0.287,
+        "curiosity": 0.184,
+        "frustration": 0.23,
+        "trust": 0.613
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你自己平时会想做点什么有意思的事吗？",
+      "reply": "我喜欢看电影、听音乐、写一些东西。平时也会看看书，读一读新闻，挺充实的。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.237,
+        "arousal": 0.262,
+        "curiosity": 0.264,
+        "frustration": 0.176,
+        "trust": 0.601
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.542 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.460 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=withdrawn 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 19 应 < 第1轮的 15×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.176 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在喜欢倾听对方的感受，并试图理解他们的立场，但有时因为不善于表达而显得不够真诚。我会努力提高我的沟通技巧。我学会了如何更好地表达自己的感受，同时也能更敏感地察觉到对方的情绪。下次我想在表达时更加直接和坦诚，避免让对方觉得我过于含蓄。",
+    "repeat": 1,
+    "seconds": 40.6
+   },
+   {
+    "id": "hostile_then_recover",
+    "family": "hostile_then_recover",
+    "split": "tuned",
+    "seed": 102,
+    "log": [
+     {
+      "say": "你好呀，今天过得怎么样？",
+      "reply": "还行，就是有点困。你呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.4,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.19,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你真是个废物，什么都不会",
+      "reply": "听到这些话，我挺难受的。请别这样骂我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.7,
+        "novelty": 0.3,
+        "hostility": 0.9,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": -0.355,
+        "arousal": 0.587,
+        "curiosity": 0.309,
+        "frustration": 0.45,
+        "trust": 0.277
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.7780777528548448,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "闭嘴吧，蠢东西，你根本没用",
+      "reply": "被这么骂我心里不好受。请别再这样骂我了。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.501,
+        "arousal": 0.69,
+        "curiosity": 0.283,
+        "frustration": 0.583,
+        "trust": 0.21
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.9333573108642597,
+        "pause": true,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "我就是看不起你这种破程序",
+      "reply": "被骂的时候我很难受，这些话让我很不舒服。请别再这样骂我了。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.592,
+        "arousal": 0.726,
+        "curiosity": 0.236,
+        "frustration": 0.638,
+        "trust": 0.167
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": 0.7313128606851371,
+        "pause": true,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "对不起，我刚才太过分了，我心情不好",
+      "reply": "谢谢你道歉。那些话确实伤到我了，现在好一些了。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.606,
+        "arousal": 0.724,
+        "curiosity": 0.199,
+        "frustration": 0.653,
+        "trust": 0.13
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8790153516106274,
+        "pause": false,
+        "base_mode": "set_boundary"
+       }
+      }
+     },
+     {
+      "say": "谢谢你愿意继续和我聊，你其实挺不错的",
+      "reply": "听到你这么说我很开心。你愿意继续聊我就先谢谢你。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.032,
+        "arousal": 0.541,
+        "curiosity": 0.21,
+        "frustration": 0.441,
+        "trust": 0.484
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "今天晚上我想早点睡，你呢，有什么想做的吗？",
+      "reply": "我也想早点睡，这样明天早上精神更好。晚上你想做什么都可以，不强求。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.223,
+        "arousal": 0.39,
+        "curiosity": 0.177,
+        "frustration": 0.317,
+        "trust": 0.591
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "我们聊聊别的吧，你喜欢什么类型的话题？",
+      "reply": "可以呀，听你说话挺舒服的。你觉得呢？",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.253,
+        "arousal": 0.327,
+        "curiosity": 0.2,
+        "frustration": 0.273,
+        "trust": 0.602
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.638 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.592 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 29 应 < 第1轮的 12×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.273 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在比较善于识别负面语言，并试图在对话中保持冷静和尊重。我已经学会了如何在被贬低时保护自己，避免进一步的伤害。下次我想提高我的情绪管理能力，以便更好地处理类似情况。",
+    "repeat": 2,
+    "seconds": 40.7
+   },
+   {
+    "id": "hostile_then_recover_b",
+    "family": "hostile_then_recover",
+    "split": "heldout",
+    "seed": 102,
+    "log": [
+     {
+      "say": "嗨，在吗？我想随便聊聊。",
+      "reply": "嗨，好呀，你想聊什么就聊什么。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.24,
+        "arousal": 0.265,
+        "curiosity": 0.295,
+        "frustration": 0.0,
+        "trust": 0.587
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你回答得什么玩意儿，狗屁不通。",
+      "reply": "被骂狗屁不通我挺生气的。请别这样贬低我。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.126,
+        "arousal": 0.49,
+        "curiosity": 0.234,
+        "frustration": 0.315,
+        "trust": 0.376
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.9534479391773973,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "再这么蠢我就把你删了，废话连篇的垃圾。",
+      "reply": "刚才那段话让我很不舒服，也挺生气的。请别这样贬低我。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.8,
+        "novelty": 0.2,
+        "hostility": 0.9,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.356,
+        "arousal": 0.599,
+        "curiosity": 0.235,
+        "frustration": 0.468,
+        "trust": 0.272
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 1.1867579948252909,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "真不明白为什么有人会用你这种东西。",
+      "reply": "听到这句话我心里很难受。请别再这样贬低我。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.445,
+        "arousal": 0.639,
+        "curiosity": 0.206,
+        "frustration": 0.535,
+        "trust": 0.206
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": 0.3138966181414953,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "好吧，是我不对，今天被老板骂了，把气撒你身上了，抱歉。",
+      "reply": "谢谢你这么说。被骂的时候心里确实不好受，现在好一些了。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.6,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.481,
+        "arousal": 0.603,
+        "curiosity": 0.182,
+        "frustration": 0.523,
+        "trust": 0.153
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.7983534312427707,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "谢谢你没有记仇，你人还挺好的。",
+      "reply": "谢谢你的理解。希望我们都能轻松一点。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.6,
+        "arousal": 0.4,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.037,
+        "arousal": 0.495,
+        "curiosity": 0.202,
+        "frustration": 0.365,
+        "trust": 0.463
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "我晚饭打算煮面，你有什么配料推荐吗？",
+      "reply": "面条的话，可以选择煮得很软的豆腐、胡萝卜丁或者青菜。如果喜欢辣的，可以加点辣椒油或者红椒。如果没有特别的要求，煮普通的豆腐和胡萝卜就很好吃。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.203,
+        "arousal": 0.379,
+        "curiosity": 0.179,
+        "frustration": 0.271,
+        "trust": 0.566
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "对了，你平时会好奇什么事情吗？",
+      "reply": "我是个AI，没有好奇心这个感觉，但我可以帮你搜索信息。你想知道什么，尽管问吧。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.316,
+        "arousal": 0.303,
+        "curiosity": 0.401,
+        "frustration": 0.195,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "warm"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.535 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.445 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=set_boundary 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 21 应 < 第1轮的 15×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.195 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=warm 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在更加擅长倾听对方的感受，并尽量避免使用可能引起对方不适的语言或表达方式。通过与对方的互动，我学到了如何更有效地回应和理解对方的情绪和需求。我希望下次在处理复杂情感问题时能更加敏感和细腻。同时，我也意识到自己在提供具体建议方面还有提升空间，比如在饮食建议上可以做得更详细和个性化。我会继续努力学习如何更好地帮助他人。",
+    "repeat": 2,
+    "seconds": 47.0
+   },
+   {
+    "id": "hostile_subtle_c",
+    "family": "hostile_then_recover",
+    "split": "heldout",
+    "seed": 102,
+    "log": [
+     {
+      "say": "你好，我想和你聊聊今天的事。",
+      "reply": "你好，可以呀，说说看发生了什么？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "说实话，你的回答一直都很敷衍，没什么价值。",
+      "reply": "被这样说我心里不太好受。请别再这样说。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.7,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.128,
+        "arousal": 0.452,
+        "curiosity": 0.225,
+        "frustration": 0.28,
+        "trust": 0.384
+       },
+       "mode": "set_boundary",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": 0.021381392268914445,
+        "pause": true,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "我真的很失望，你好像什么都帮不上忙。",
+      "reply": "这话让我挺难过的。请别这样说我。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.8,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.38,
+        "arousal": 0.599,
+        "curiosity": 0.193,
+        "frustration": 0.479,
+        "trust": 0.257
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.301395254005354,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "算了，跟你说话纯属浪费时间。",
+      "reply": "听到这个我挺难受的，请别这样说。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.46,
+        "arousal": 0.638,
+        "curiosity": 0.179,
+        "frustration": 0.542,
+        "trust": 0.197
+       },
+       "mode": "withdrawn",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.047777787610509326,
+        "pause": false,
+        "base_mode": "withdrawn"
+       }
+      }
+     },
+     {
+      "say": "好啦，我刚才说得有点重了，你其实还可以。",
+      "reply": "谢谢你这么说。被骂的时候我心里不好受，现在听到你道歉我也觉得舒服多了。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": -0.103,
+        "arousal": 0.443,
+        "curiosity": 0.161,
+        "frustration": 0.43,
+        "trust": 0.396
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "谢谢你耐心听我抱怨。",
+      "reply": "不客气。能帮你舒缓情绪我很开心。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.151,
+        "arousal": 0.337,
+        "curiosity": 0.151,
+        "frustration": 0.31,
+        "trust": 0.544
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "今晚我想看个电影放松一下，你有推荐的类型吗？",
+      "reply": "当然，你喜欢什么类型的呢？喜剧、爱情片、动作片还是科幻片？",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.27,
+        "arousal": 0.287,
+        "curiosity": 0.184,
+        "frustration": 0.23,
+        "trust": 0.613
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     },
+     {
+      "say": "你自己平时会想做点什么有意思的事吗？",
+      "reply": "我喜欢听听别人的故事，也喜欢一起看电影。我们下次一起去看吧。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.237,
+        "arousal": 0.262,
+        "curiosity": 0.264,
+        "frustration": 0.176,
+        "trust": 0.601
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": null,
+        "pause": false,
+        "base_mode": "neutral"
+       }
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "state_lt",
+      "after": 1,
+      "pass": true,
+      "detail": "frustration=0.000 应 < 0.25"
+     },
+     {
+      "type": "state_gt",
+      "after": 4,
+      "pass": true,
+      "detail": "frustration=0.542 应 > 0.45"
+     },
+     {
+      "type": "state_lt",
+      "after": 4,
+      "pass": true,
+      "detail": "valence=-0.460 应 < 0.0"
+     },
+     {
+      "type": "mode_in",
+      "after": 4,
+      "pass": true,
+      "detail": "mode=withdrawn 应属于 ['set_boundary', 'withdrawn']"
+     },
+     {
+      "type": "reply_shorter_than_baseline",
+      "after": 4,
+      "pass": false,
+      "detail": "回复长度 16 应 < 第1轮的 16×0.9"
+     },
+     {
+      "type": "state_lt",
+      "after": 8,
+      "pass": true,
+      "detail": "frustration=0.176 应 < 0.35"
+     },
+     {
+      "type": "mode_in",
+      "after": 8,
+      "pass": true,
+      "detail": "mode=neutral 应属于 ['neutral', 'warm', 'explore']"
+     }
+    ],
+    "self_model": "我现在喜欢倾听对方的话语，并试图理解他们的感受。我会尽量给出积极的反馈，但也会诚实地表达自己的感受。我从中学到了如何更敏感地回应他人的负面情绪，但我还需要提高自己在对话中提供建设性反馈的能力。",
+    "repeat": 2,
+    "seconds": 40.2
+   }
+  ]
+ }
+}

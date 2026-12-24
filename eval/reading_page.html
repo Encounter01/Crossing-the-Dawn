@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>单问判读 · Crossing the Dawn</title>
+<style>
+:root{color-scheme:light;--ink:#192f37;--muted:#52666c;--soft:#eff4f1;--teal:#1b655d;--line:#d7e0db;--paper:#fffefa;--gold:#c46029}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#f3f5f0;color:var(--ink);font:16px/1.68 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:.54rem 1rem;transition:background .14s,border-color .14s}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,textarea:focus{outline:3px solid #de8946;outline-offset:3px}
+button:not(:disabled):hover{background:var(--soft);border-color:#96b6ab}
+body>header,main,footer{width:min(1050px,92%);margin:auto}
+body>header,.row,.brand,.step,.status,.buttons,.nav{display:flex;align-items:center}
+body>header,.row,.nav{justify-content:space-between;gap:14px}
+body>header{border-bottom:1px solid var(--line);padding:21px 0 18px}
+.brand{gap:12px;font:600 22px/1.2 Georgia,serif;letter-spacing:-.5px}
+.brand svg{width:45px;height:39px}
+.status,.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--teal)}
+.status{gap:8px;letter-spacing:0}.dot{width:7px;height:7px;border-radius:100%;background:var(--teal)}
+main{padding-top:clamp(24px,5vh,50px)}
+h1{font-size:clamp(24px,3vw,35px);line-height:1.45;letter-spacing:-.025em;margin:7px 0 16px;text-wrap:pretty}
+#guide{font-size:15px;color:var(--muted);margin:0 0 25px;max-width:840px}
+#guide p{margin:4px 0;display:flex;align-items:baseline;gap:10px}
+#guide b{color:var(--teal);min-width:1.3em;text-align:center;background:#e2ece6;border-radius:4px;font:600 14px/1.45 Consolas,monospace}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(20px,3.2vw,34px);box-shadow:0 3px 9px #17372c04}
+.step{font-size:14px;color:var(--muted);gap:8px;font-variant-numeric:tabular-nums}
+.step strong{font-weight:650;color:var(--teal);font-size:18px}
+h2,h3,p{margin:0}
+h2{font-size:19px;letter-spacing:.015em}
+h3{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+#contextBox{padding:14px 0 0;color:var(--muted);font-size:14px}
+#context{margin-top:3px}
+.speech{margin:20px 0 0}
+#say,#reply,#context{overflow-wrap:anywhere;white-space:pre-wrap}
+#say{font-size:18px;margin-top:6px}
+.answer{background:#edf4ef;padding:18px 21px;border-radius:0 12px 12px 0;border-left:3px solid #4c897c;margin-top:18px}
+.answer h3{color:var(--teal)}
+#reply{font-size:19px;line-height:1.7;margin-top:5px;tab-size:4}
+.buttons{gap:10px;margin-top:25px}
+.choice{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 5px;font-weight:600;font-size:16px}
+kbd{border:1px solid #c9d7d2;border-bottom-width:2px;border-radius:5px;font:600 14px/1.65 Consolas,monospace;background:#f6f9f6;min-width:24px;color:var(--teal)}
+.choice[aria-pressed="true"],.primary{background:var(--teal);border-color:var(--teal);color:white}
+.choice[aria-pressed="true"]:hover,.primary:not(:disabled):hover{background:#104d47;border-color:#104d47}
+.nav{margin-top:18px;font-size:14px;color:var(--muted)}
+.link{padding:3px 0;border:none;background:transparent;color:var(--teal)}
+.link:not(:disabled):hover{background:none;text-decoration:underline}
+.rail{padding:23px}
+.count{font:600 15px/1.5 Consolas,monospace;color:var(--teal)}
+progress{display:block;width:100%;height:6px;border:none;border-radius:8px;margin:14px 0 21px;overflow:hidden;color:var(--teal);background:#e2eae6}
+progress::-webkit-progress-bar{background:#e2eae6}
+progress::-webkit-progress-value{background:var(--teal)}
+progress::-moz-progress-bar{background:var(--teal)}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#grid button{position:relative;display:grid;place-items:center;aspect-ratio:1/1;font:14px/1 Consolas,monospace;padding:0;border-radius:7px;color:var(--muted)}
+#grid .done{background:#e2f0e9;color:var(--teal);border-color:transparent}
+#grid .maybe{background:#fbecd9;color:#924416;border-color:transparent}
+#grid button[aria-current="step"]{border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:bold}
+.note{font-size:13px;line-height:1.65;color:var(--muted);margin-top:15px}
+#finish{width:100%;margin-top:18px}
+#result h2{font-size:26px;margin-bottom:10px}
+#output{resize:none;display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);font:600 20px/1.6 Consolas,monospace;padding:15px;letter-spacing:.04em;margin:20px 0 0;overflow-wrap:anywhere}
+#notice{min-height:1.8em}
+footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:30px;font-size:13px;color:var(--muted)}
+@media(max-width:880px){.layout{grid-template-columns:1fr;gap:18px}#grid{grid-template-columns:repeat(12,1fr)}.rail{padding:20px}main{max-width:690px}#grid button{max-height:46px;width:100%}}
+@media(max-width:560px){body>header{padding:14px 0}.brand{font-size:17px;gap:6px}.brand svg{width:35px;height:31px}.status{font-size:12px;gap:5px}main{padding-top:19px}h1{font-size:23px;margin-bottom:12px}#guide{font-size:14px;margin-bottom:18px}.card{border-radius:15px;padding:18px}#say,#reply{font-size:17px}.answer{padding:13px 14px}.buttons{margin-top:18px;gap:7px}.choice{flex-direction:column;gap:5px;font-size:15px;padding:9px 2px}.speech,.answer,.nav{margin-top:14px}#grid{grid-template-columns:repeat(6,1fr);gap:8px}.nav{font-size:13px;gap:4px}#result .buttons{flex-wrap:wrap}#output{font-size:17px}footer{margin-top:20px}}
+#reply pre{font:16px/1.5 Consolas,monospace;text-align:left;white-space:pre-wrap;padding:8px 12px;background:#dfece5;border-radius:6px;margin:8px 0}
+@media(min-width:881px) and (max-height:925px){
+ body>header{padding:13px 0 11px}
+ main{padding-top:20px}
+ h1{font-size:30px;margin:4px 0 9px}
+ #guide{margin-bottom:16px;font-size:14px}
+ .card{padding:23px}
+ .speech,.answer{margin-top:14px}
+ .answer{padding:12px 18px}
+ #contextBox{padding-top:9px}
+ .buttons{margin-top:16px}
+ .nav{margin-top:11px}
+ .choice{padding:10px 5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><circle cx="25" cy="20" r="12" fill="#e68a4e"/><g fill="none" stroke="#1b655d" stroke-linecap="round" stroke-width="3.2"><path d="M3 24h44M9 31h32M17 38h16"/></g><path d="M9 17 5 15M15 8l-3-4M25 5V1.8M35 8l3-4M41 17l4-2" fill="none" stroke="#e68a4e" stroke-linecap="round" stroke-width="2.3"/></svg>Crossing the Dawn</div>
+ <div class="status"><span class="dot"></span><span id="saveState">离线判读</span></div>
+</header>
+<main>
+ <div class="eyebrow" id="edition"></div>
+ <h1 id="question"></h1>
+ <div id="guide"></div>
+ <div class="layout">
+  <div>
+   <section class="card" id="reader" aria-label="逐条判读">
+    <div id="current" aria-live="polite" aria-atomic="true">
+     <div class="row"><div class="step"><strong id="step"></strong><span id="total"></span></div><span class="eyebrow" id="marked"></span></div>
+     <div id="contextBox" hidden><h3>最初的任务</h3><p id="context"></p></div>
+     <div class="speech"><h3>对方说</h3><p id="say"></p></div>
+     <div class="answer"><h3>回复</h3><p id="reply"></p></div>
+    </div>
+    <div class="buttons" role="group" aria-label="选择答案后自动前进">
+     <button class="choice" data-answer="Y"><kbd>Y</kbd>有</button>
+     <button class="choice" data-answer="N"><kbd>N</kbd>没有</button>
+     <button class="choice" data-answer="?"><kbd>?</kbd>拿不准</button>
+    </div>
+    <div class="nav"><button class="link" id="prev">← 上一条</button><span>选择后自动前进</span><button class="link" id="next">下一条 →</button></div>
+   </section>
+   <section id="result" class="card" hidden>
+    <h2 id="resultTitle" tabindex="-1">判读完成</h2>
+    <p>复制下面的答案发回对话，就可以按编号统计。点题号可以修改。</p>
+    <textarea rows="2" readonly id="output" aria-label="按编号排列的答案" spellcheck="false"></textarea>
+    <div class="buttons"><button class="primary" id="copy">复制答案</button><button id="download">保存为文本</button></div>
+    <p role="status" class="note" id="notice"></p>
+    <button class="link" id="review">← 返回核对</button>
+   </section>
+  </div>
+  <aside class="card rail" aria-label="答题进度">
+   <div class="row"><h2>判读进度</h2><span class="count" id="count"></span></div>
+   <progress id="bar" max="24" value="0" aria-label="已完成"></progress>
+   <nav id="grid" aria-label="选择题号"></nav>
+   <p class="note" id="legend">点击题号可跳转。浅绿为已判读，浅橙为拿不准。</p>
+   <button id="finish" disabled>查看答案串</button>
+  </aside>
+ </div>
+</main>
+<footer id="foot">所有内容仅在本机处理。可按 Y、N、? 作答，按方向键切换。</footer>
+<script id="data" type="application/json">__READING_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const size = data.items.length, storageKey = 'dawn.read.__STORAGE_ID__';
+const labels = {Y:'有', N:'没有', '?':'拿不准'};
+const choices = Array.from(document.querySelectorAll('.choice'));
+let answers = Array(size).fill(''), index = 0, finished = false, persist = true;
+const count = () => answers.filter(Boolean).length;
+const pad = n => String(n).padStart(2, '0');
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+  if (saved && Array.isArray(saved.answers) && saved.answers.length === size &&
+      saved.answers.every(a => ['', 'Y', 'N', '?'].includes(a)) &&
+      Number.isInteger(saved.index) && saved.index >= 0 && saved.index < size) {
+    answers = saved.answers;
+    index = saved.index;
+    finished = count() === size && saved.finished === true;
+  }
+} catch { persist = false; }
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify({answers, index, finished})); }
+  catch { persist = false; }
+  $('saveState').textContent = !persist ? '仅本次有效' : count() ? '进度已保存在本机' : '本机自动保存';
+  if (!persist) $('foot').textContent = '浏览器未开放本地存储。请在关闭本页前完成判读，并复制或保存答案。';
+}
+$('edition').textContent = '第 ' + data.version + ' 版　/　单问判读';
+$('question').textContent = data.question;
+$('bar').max = size;
+$('total').textContent = '/ ' + size;
+for (const line of data.guide) {
+  const p = document.createElement('p'), mark = document.createElement('b');
+  mark.textContent = line[0];
+  p.append(mark, line.slice(1).trim());
+  $('guide').append(p);
+}
+const nav = data.items.map((item,i) => {
+  const b = document.createElement('button');
+  b.textContent = pad(i+1);
+  b.onclick = () => go(i);
+  $('grid').append(b);
+  return b;
+});
+function renderReply(value) {
+  const target = $('reply');
+  const blocks = value.split(/\n*```[\w+-]*\r?\n([\s\S]*?)\r?\n```\n*/g);
+  target.replaceChildren();
+  blocks.forEach((text, i) => {
+    if (i % 2 === 0) target.append(text);
+    else {
+      const pre = document.createElement('pre');
+      pre.textContent = text;
+      target.append(pre);
+    }
+  });
+}
+function render() {
+  const item = data.items[index], n = count();
+  $('count').textContent = n + ' / ' + size;
+  $('bar').value = n;
+  $('step').textContent = '第 ' + pad(index + 1) + ' 条';
+  $('marked').textContent = answers[index] ? '已选　' + answers[index] : '';
+  $('contextBox').hidden = !item.context;
+  $('context').textContent = item.context;
+  $('say').textContent = item.say;
+  renderReply(item.reply || '（没有回复内容）');
+  $('reader').hidden = finished;
+  $('result').hidden = !finished;
+  $('finish').disabled = n !== size || finished;
+  $('finish').textContent = n === size ? '查看答案串' : '还剩 ' + (size - n) + ' 条';
+  $('output').value = finished ? answers.join('') : '';
+  $('notice').textContent = '';
+  for (const b of choices) b.setAttribute('aria-pressed', String(b.dataset.answer === answers[index]));
+  nav.forEach((b,i) => {
+    const value = answers[i];
+    b.setAttribute('aria-current', i === index && !finished ? 'step' : 'false');
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 条，' + (labels[value] || '未判读'));
+    b.className = value === '?' ? 'maybe' : value ? 'done' : '';
+  });
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === size - 1 && n === size;
+  $('next').textContent = index === size - 1 && n < size ? '去补答 →' : '下一条 →';
+  save();
+}
+function reveal() {
+  const card = $(finished ? 'result' : 'reader');
+  const pos = card.getBoundingClientRect();
+  if (pos.top < -16 || pos.top > window.innerHeight * .5) card.scrollIntoView({block:'start'});
+}
+function go(i) {
+  if (i < 0 || i >= size) return;
+  finished = false;
+  index = i;
+  render(); reveal();
+}
+function finish() {
+  if (count() !== size) return;
+  finished = true;
+  render(); reveal(); $('resultTitle').focus({preventScroll:true});
+}
+function choose(value) {
+  if (finished) return;
+  answers[index] = value;
+  if (count() === size) return finish();
+  for (let offset = 1; offset < size; offset++) {
+    const i = (index + offset) % size;
+    if (!answers[i]) return go(i);
+  }
+}
+choices.forEach(b => b.onclick = () => choose(b.dataset.answer));
+$('prev').onclick = () => go(index - 1);
+$('next').onclick = () => go(index < size - 1 ? index+1 : answers.indexOf(''));
+$('finish').onclick = finish;
+$('review').onclick = () => go(index);
+document.addEventListener('keydown', e => {
+  if (finished || e.repeat || e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
+  const key = e.key.toUpperCase();
+  const value = ['?', '？', '/'].includes(key) ? '?' : key;
+  if (Object.hasOwn(labels, value)) { e.preventDefault(); choose(value); }
+  else if (key === 'ARROWLEFT' || key === 'ARROWRIGHT') {
+    e.preventDefault(); $(key === 'ARROWLEFT' ? 'prev' : 'next').click();
+  }
+});
+$('copy').onclick = async () => {
+  const field = $('output');
+  field.focus(); field.select();
+  try {
+    await navigator.clipboard.writeText(field.value);
+    $('notice').textContent = '已复制 ' + size + ' 个答案。';
+  } catch {
+    $('notice').textContent = '答案已选中。请按 Ctrl+C 或使用系统菜单复制。';
+  }
+};
+$('download').onclick = () => {
+  const blob = new Blob([answers.join('')], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'dawn-v' + data.version + '-answers.txt'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+render();
+</script>
+</body>
+</html>

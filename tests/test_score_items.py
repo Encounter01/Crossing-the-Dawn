@@ -1,7 +1,7 @@
 """eval/score_items.py 的测试：答案解析、关键词判断和统计。"""
 import unittest
 
-from eval.score_items import keyword_labels, parse_answers, score
+from eval.score_items import keyword_labels, parse_answers, score, score_pairs
 
 
 class ParseTest(unittest.TestCase):
@@ -54,6 +54,29 @@ class ScoreTest(unittest.TestCase):
         res = score(key, parse_answers("????", 1))
         self.assertEqual(res["by_group"]["full"]["apology"], (0, 0))
         self.assertEqual(res["agree"]["apology"], (0, 0))
+
+    def test_human_only_compliance_has_no_keyword_guess(self):
+        key = [{"group": "B", "reply": "请别这样说我。改好了。"}]
+        res = score(key, [[True]], ("compliance",))
+        self.assertEqual(res["by_group"]["B"], {"compliance": (1, 1)})
+        self.assertEqual(res["agree"], {})
+        self.assertEqual(len(keyword_labels("")), 4)
+
+    def test_pair_by_id_and_skip_unsure(self):
+        key = [{"group": group, "pair_id": i} for group, i in
+               [("B", 3), ("v8", 1), ("v8", 2), ("B", 1), ("B", 2), ("v8", 3)]]
+        answers = parse_answers("YNYNN?", 6, 1)
+        self.assertEqual(score_pairs(key, answers, ("B", "v8")),
+                         {"both_yes": 0, "left_only": 0, "right_only": 1, "both_no": 1, "unsure": 1})
+        with self.assertRaises(ValueError):
+            score_pairs(key[:-1], answers[:-1], ("B", "v8"))
+        with self.assertRaises(ValueError):
+            score_pairs(key + key[:1], answers + answers[:1], ("B", "v8"))
+
+    def test_reject_unknown_or_misaligned_questions(self):
+        for questions in [(), ("unknown",), ("apology", "apology"), ("feeling", "boundary")]:
+            with self.assertRaises(ValueError):
+                score([{"group": "B", "reply": "好。"}], [[False]], questions)
 
 
 if __name__ == "__main__":

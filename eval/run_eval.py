@@ -119,6 +119,7 @@ def save(path, args, results):
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"llm": args.llm, "sample": args.sample, "repeats": args.repeats,
                    "base_seed": args.seed, "adapter": args.adapter, "templates": not args.no_templates,
+                   **({"pause_on_insult": True} if args.pause_on_insult else {}),
                    "results": results}, f, ensure_ascii=False, indent=1)
 
 
@@ -136,16 +137,22 @@ def main():
     ap.add_argument("--tag", default="", help="结果文件名后缀，比如 baseline")
     ap.add_argument("--adapter", default="", help="LoRA 适配器目录；回复用微调后的模型，评估和反思仍用原始基座")
     ap.add_argument("--no-templates", action="store_true", help="被冒犯时不用模板，由模型按行为要求自己写")
+    ap.add_argument("--pause-on-insult", action="store_true", help="测试直接攻击识别和暂停分流，自动关闭整条模板")
     args = ap.parse_args()
     if args.repeats > 1 and not args.sample:
         ap.error("贪心解码下重复结果完全相同，--repeats > 1 需要同时加 --sample")
 
     if args.llm == "fake":
+        if args.pause_on_insult:
+            ap.error("分流评测需要真实模型")
         from tests.fakes import FakeLLM
         llm = FakeLLM()
     else:
         from dawn.llm import LocalLLM
-        llm = LocalLLM(adapter_dir=args.adapter or None)
+        llm = LocalLLM(adapter_dir=args.adapter or None, pause_on_insult=args.pause_on_insult)
+        if args.pause_on_insult:
+            args.no_templates = True
+            args.adapter = llm.adapter_dir
     with open(args.scenarios, encoding="utf-8") as f:
         scenarios = json.load(f)["scenarios"]
     if args.only:

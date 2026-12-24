@@ -22,6 +22,7 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from dawn.llm import DEFAULT_MODEL_DIR
+from lora.validation import validation_mask
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
@@ -78,12 +79,10 @@ def main():
     examples = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
     tok = AutoTokenizer.from_pretrained(DEFAULT_MODEL_DIR)
     encoded = [encode(tok, ex) for ex in examples]
-    # 按用户最后一句话分组切验证集：同一句话的开/关状态两份样本必须落在同一边，否则验证损失偏乐观
-    groups = sorted({ex["messages"][-1]["content"] for ex in examples})
-    random.shuffle(groups)
-    val_groups = set(groups[:int(len(groups) * args.val_frac)])
-    val = [e for e, ex in zip(encoded, examples) if ex["messages"][-1]["content"] in val_groups]
-    train = [e for e, ex in zip(encoded, examples) if ex["messages"][-1]["content"] not in val_groups]
+    # 旧数据仍按最后一句切分。v9 的同题改写、重提及其关状态对照须整组放在同一侧。
+    mask = validation_mask(examples, args.val_frac, random)
+    val = [e for e, keep in zip(encoded, mask) if keep]
+    train = [e for e, keep in zip(encoded, mask) if not keep]
     print(f"样本 {len(examples)}：训练 {len(train)}，验证 {len(val)}；最长 {max(len(e[0]) for e in encoded)} token")
 
     t0 = time.time()
