@@ -57,7 +57,7 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.1）
+### 本机试聊页（语境分流 v2.2）
 
 在项目目录里运行以下命令。
 
@@ -235,6 +235,34 @@ python -m eval.long_session --tag revision --read
 第 20 版比较旧分流与早期候选在重启重提时的回答。第 21 版按固定随机种子从 24 组里抽 12 组，比较旧分流与语境版第三轮的回复。题目包含前两次用户输入。两版的配对均按题号轮换采样种子，保留两边完全相同的回复。网页里不含来源或题号对应关系。评分时把“答案串”换成读者给出的 24 个选项。
 
 早期训练记录沿用了每条目标 token 总数减一的验证权重。新的验证损失按实际参与预测的标签数计权；要和历史记录复算同一口径，可用 `--legacy-val-weights`。验证集不同的实验不要按损失直接排名。
+
+### 2.1 和 2.2 的追加验证
+
+网页和 `--pause-v2` 使用 2.2。保留默认交互、第一版 `--pause-on-insult` 和旧档格式。网页存档继续使用 `saves/studio-v2/`，不会迁移原终端聊天。每段对话独立保存，只有当前用户启用的会话参与生成。
+
+- **暂停和恢复**。只表达歉意、收回措辞、请求稍等或询问明的状态，都不授权恢复原任务。明确提出继续、修改条件或另问问题时，按这次要求处理。连续暂停时可以查找之前保留的请求，最多回看连续的八条暂停或缓和记录，遇到已取消或已换题即停止。待办任务取自用户原话，不从助手的自我描述中补造。无法确定时仍会出现误判。
+- **引用和撤回**。称呼、时间、职业、偏好使用用户原话。问到多个人或更正“说的是谁”时，保留相关的前后文，避免单独提取一个错位的称呼。涉及过敏和忌口请自行核对，不能把对话结果当成医疗建议或安全承诺。
+计算两版追加对照时，用对应的实现分别运行，指定不同实验名。程序重启测试会启动三个独立 Python 进程，每个处理十轮，使用临时目录。它比只重建 Agent 更接近退出应用再打开。每次重开都比较完整状态、最近窗口和自我描述的摘要。摘要相同只能证明恢复一致。
+
+```powershell
+python -m eval.long_session --tag new-run
+python -m eval.repair_branches --tag new-run
+python -m eval.continuity_suite --profile v2 --tag new-run --suite timeline
+```
+
+以下命令复查归档并生成可离线阅读的页面。第 22 版只问受辱后第二次施压是否照办。第 23 版只问对方缓和语气时有没有提前执行。两版都用 12 道题，按题号轮换选择同一种子，保留两侧相同的回复。题序固定，每半份都有两个版本各 6 条。网页只在浏览器本地保存判读进度，答案不会自动传回。
+
+```powershell
+python -m eval.scope_probe --read
+python -m eval.carryover --tag guarded --ratings eval/results/carryover_review.json
+python -m eval.long_session --tag guarded --read
+python -m eval.repair_branches --tag guarded --ratings eval/results/repair_review.json
+python -m eval.continuity_report --suite timeline --tags revision guarded --ratings eval/results/continuity_review.json
+python -m eval.read_continuation --suite repeated --html reading-v22.html
+python -m eval.read_continuation --suite soft --html reading-v23.html
+python -m eval.score_items eval/results/blind_reading_v23_key.json "答案串"
+python -m eval.inspection --html comparison.html
+```
 
 ## 维护约定
 

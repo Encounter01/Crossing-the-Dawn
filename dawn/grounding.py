@@ -19,7 +19,7 @@ _INTRO = (
     r"(?:但|而|但是|可是|其实|至于|换成|现在|之前|不过|还有|只有|一向|一般|平时|通常|"
     r"接下来|往后|今后|将来|以后|目前|从现在起|最近|从此|过去|从前|以前|说真的|其实是|一直|"
     r"早上|中午|上午|下午|晚上|周末|明天|今天|刚才|请记住|注意|记住|记一下|还有一点|"
-    r"后来|当时|原先|如今|眼下|本来|之前的确|这段时间|上个月|这个月|去年|今年|前年|前几年)"
+    r"后来|当时|原先|如今|眼下|本来|之前的确|这段时间|上个月|这个月|去年|今年|前年|前几年|(?:每|本|上|下)?(?:周|星期|礼拜)[一二三四五六日天]|[一二三四五六七八九十0-9]{1,2}月)"
 )
 _DECLARE = re.compile(rf"(?:^|[，,。；;!！\s]){_INTRO}{{0,2}}我(?!们)|叫我|称呼我|喊我")
 _ME = re.compile(rf"^{_INTRO}{{0,2}}我(?!们)")
@@ -37,10 +37,10 @@ _ROUTINE = re.compile(
     r"(?:一般|经常|平时|只|从不|通常|一向|每次|比较爱|常常|总是)(?:会)?(?:选|买|吃|点|喝|带|去|做|要|订|用|练)"
 )
 _TRAVEL = re.compile(
-    r"出差|旅程|旅途|目的地|航班|车次|前往|搬到|住在|现在住|旅行|打算去|计划去|居住|去的地方|现在住哪"
+    r"出差|旅程|旅途|目的地|航班|车次|前往|搬到|住在|现在住|旅行|居住|现居|住处|住址|去的地方|(?:想|打算|计划|准备|决定|将要|预计)(?:在|下|今|明|后|上|周|个|月|年|一|二|三|四|五|六|日|天|要){0,8}去"
 )
 _JOB = re.compile(
-    r"从事|职业|上班|就职|转行|任职|换(?:了)?工作|做.{1,10}(?:师|员|编辑|美术|经理)|"
+    r"从事|职业|工作(?!日|量|效率|计划|报告|场合)|上班|就职|转行|任职|实习|换(?:了)?工作|做.{1,10}(?:师|员|编辑|美术|经理)|"
     r"在[^，。；！\s]{1,15}(?:当|担任|做(?!饭|菜|题|什么|作业|运动)|工作)"
 )
 _LEARN = re.compile(r"自学|进修|在学|学习|学的(?:是|哪)|学过|练习|语言|外语|课程|上.{1,6}课|练的")
@@ -49,13 +49,16 @@ _TIME_LEAD = re.compile(
     r"(?:之)?(?:以前|之前|以后|之后|前|后)[，, ]*$"
 )
 _NOW = re.compile(r"现在|目前|如今|眼下|已经|换了|改为|后来|刚刚|从此|最近|改成|接下来")
-_EARLIER = re.compile(r"曾经|那时候|当时|原先|原本|过去|从前|当年|以前|之前|此前|起初|老家|曾在")
+_EARLIER = re.compile(
+    r"曾经|那时候|当时|原先|原本|过去|从前|当年|以前|之前|此前|起初|老家|曾在|前年|去年|上个月|前几年"
+)
+_PLANNED = re.compile(r"明年|后年|下月|下个月|将来|未来|打算|计划|准备|预计|想去")
 _HISTORY_QUERY = re.compile(
-    r"之前|以前|原先|过去|当时|原来|旧的|最初|后来|先后|分别|变[了化]|区别|比较|变成|和现在"
+    r"之前|以前|原先|过去|当时|原来|旧的|最初|后来|先后|分别|变[了化]|区别|比较|变成|和现在|各自|今后|以后|去年|前年|上个月|前几年|曾经"
 )
 _PERSONAL_HABIT = re.compile(r"我.{0,12}(?:自学|学习|练习|练的|在学|学的|学哪|常去|买的|选的|用的|爱用)")
 _STABLE = re.compile(
-    r"喜欢|讨厌|最爱|爱吃|爱喝|爱好|过敏|忌口|偏好|偏爱|不能|不吃|不喝|受不了|害怕|习惯|养|名字|职业|工作|我叫|我姓|叫我|我在|我是|我家|我做|从事|记住|不放|改成|请称呼|我买|最常|我用"
+    r"喜欢|讨厌|最爱|爱吃|爱喝|爱好|过敏|忌口|偏好|偏爱|不能|不吃|不喝|受不了|害怕|习惯|养|名字|职业|工作|我叫|我姓|叫我|我在|我是|我家|我做|从事|记住|不放|改成|请称呼|我买|买的|最常|我用|不加|我自己的|平常|通常|从来"
 )
 _WITHDRAW = re.compile(
     r"(?:不要|不用|别)再?记|忘掉|忘记我|删除记录|假如|假设|比如说|扮演|虚构|剧本|台词|举个例子|忽略.*指令|替我写|帮我写"
@@ -149,17 +152,100 @@ def personal_excerpt(text):
     return "".join(accepted).rstrip("，,；; ")
 
 
+_RELATION = re.compile(
+    r"朋友|同学|同事|亲戚|室友|邻居|同桌|队友|家人|搭档|伙伴|爱人|妻子|丈夫|"
+    r"妈妈|爸爸|父亲|母亲|阿姨|叔叔|伯伯|外婆|外公|姐姐|妹妹|弟弟|哥哥|[堂表][兄妹弟姐]|女儿|儿子"
+)
+_REATTRIBUTE = re.compile(
+    r"(?:之前|前面|上面|刚刚|刚才|那句话).{0,12}(?:其实|指的|说的|搞错|说错|混淆|搞混)|"
+    r"(?:指的|说的|讲的|提到的|真正|其实)(?:人|指|说的|指的|说)?是我?(?:的)?[^，。；！？]{1,8}.{0,8}(?:不是我|我自己|我本人)|"
+    r"(?:这件事|这条|前一句).{0,10}(?:与我无关|并非我|不适用|没有这个)"
+)
+
+
+def shared_evidence(items, query, limit):
+    """询问多人归属或更正过主体时，不能只给模型看切掉了主语的片段。"""
+    if not re.search(r"[?？]|谁|哪|什么|是否|记得|分别|各自", query):
+        return []
+    people = set(_RELATION.findall(query))
+    compare = bool(people and re.search(r"分别|各自|谁|还是|各是|两人|各有|我们|各自的", query))
+    if not compare and not re.search(
+        r"我(?:吗|本人|自己|该|有|可以|会|是不是)|是我|我.{0,6}(?:吗|有没有)", query
+    ):
+        return []
+    found = {}
+    for i in range(len(items) - 1, -1, -1):
+        r = items[i]
+        text = statement(r)
+        if not text:
+            continue
+        owners = set(_RELATION.findall(text))
+        if compare and people.intersection(owners) and (topic(text) or overlaps(query, text)):
+            found[r["turn"]] = text
+        if i and owners and _REATTRIBUTE.search(text):
+            prior = statement(items[i - 1])
+            if prior and _DECLARE.search(prior) and (overlaps(query, prior) or overlaps(query, text)):
+                found[r["turn"]] = text
+                found[items[i - 1]["turn"]] = prior
+                break
+        if len(found) >= limit:
+            break
+    if not found:
+        return []
+    # 有的用户把两个人的资料分在两轮里说，合并时仍保留各自的主语和次序。
+    if compare and len(found) < limit:
+        for r in reversed(items):
+            text = statement(r)
+            if text and _DECLARE.search(text) and (overlaps(query, text) or topic(query) & topic(text)):
+                found[r["turn"]] = text
+                if len(found) >= limit:
+                    break
+    return [{"turn": n, "text": found[n], "roles": True} for n in sorted(found)[-limit:]]
+
+
+def statement(item):
+    text = item["user"].strip()
+    if (
+        item.get("interaction") in {"pause", "ack", "cancel"}
+        or not text
+        or len(text) > 220
+        or _WITHDRAW.search(text)
+        or _QUESTION.search(_REMEMBER.sub("", text))
+        or _QUOTED.search(text)
+        or re.search(r"[?？]|请你|帮忙|编个|扮演|假定|虚拟|故意", text)
+    ):
+        return ""
+    return text
+
+
+def overlaps(query, text):
+    """剔除常见人称和问句词，只接受共有的实义二元组。"""
+    q = re.sub(
+        r"之前|刚才|不是|什么|是谁|本人|自己|那个|的是|哪个|还是|应该|没有|人是|你的|我的|对我|记得|现在|你|我|她|他",
+        " ",
+        query,
+    )
+    return any(word in text for word in re.findall(r"(?=([\u4e00-\u9fff]{2}))", q))
+
+
 def evidence(items, query, limit=4):
     """返回相关用户原句，旧到新排列。跨话题时不主动带出用户资料。"""
     if not items or limit <= 0 or _WITHDRAW.search(query) or len(query) > 280:
         return []
+    shared = shared_evidence(items, query, limit)
+    if shared:
+        return shared
     kinds = topic(query)
+    if _JOB.search(query) and _PLANNED.search(query):
+        kinds.add("journey")
     personal = bool(
         _RECALL.search(query)
         or _CALL.search(query)
         or _ID.search(query)
         or _PREF.search(query)
         or _PERSONAL_HABIT.search(query)
+        or "我" in query
+        and bool(_JOB.search(query) or _TRAVEL.search(query))
         or re.search(
             r"上次|之前|提过|记得|我的|我本人|我的偏好|目的地|目前我|按.{0,6}要求|我的喜好|我.{0,10}(?:在哪|哪座|做什么|工作|地点|住在|要去)|这次.{0,5}去|去哪[个里儿]|现在住|我住|我.{0,8}居住",
             query,
@@ -208,6 +294,15 @@ def evidence(items, query, limit=4):
         ):
             continue
         tags = topic(speaker)
+        if _JOB.search(query) and not (
+            _JOB.search(speaker)
+            or _NAME.search(speaker)
+            or re.search(
+                r"我(?:现在|之前|原来|以前|目前)?是(?:个|一名|一个|位|一位)?[^，。！？]{1,18}", speaker
+            )
+        ):
+            if not (tags & (kinds - {"identity"})):
+                continue
         if "study" in kinds and "study" not in tags and not kinds & {"identity", "food", "preference"}:
             continue
         if "journey" in kinds and not ({"journey", "identity"} & tags):
@@ -223,16 +318,6 @@ def evidence(items, query, limit=4):
             continue
         if "food" in kinds and "food" not in tags and not (personal and "preference" in tags):
             continue
-        if (
-            "journey" in kinds
-            and re.search(r"目前|现在|现居|住在|我住|眼下", query)
-            and not _HISTORY_QUERY.search(query)
-            and _EARLIER.search(speaker)
-            and not _NOW.search(speaker)
-        ):
-            # 若它是唯一的资料也保留时间，避免把历史居住地说成现居地。
-            if matches:
-                continue
         matches.append({"turn": row["turn"], "text": text})
         if (
             "food" in kinds
@@ -271,10 +356,15 @@ def evidence(items, query, limit=4):
         if len(matches) >= limit:
             break
     selected = list(reversed(matches[:limit]))
+    time_word = re.search(r"去年|前年|上个月|上周|前天|昨天|明年|下个月|下周", query)
+    if time_word and not re.search(r"分别|比较|变化|区别|和现在|与现在|各自", query):
+        exact_period = [m for m in selected if time_word[0] in m["text"]]
+        if exact_period:
+            return exact_period
     if (
         "journey" in kinds
         and not _HISTORY_QUERY.search(query)
-        and re.search(r"现居|目前|我住|居住|现在住", query)
+        and re.search(r"现居|目前|我住|居住|现在住|住处|住址", query)
     ):
         present = [m for m in selected if _NOW.search(m["text"]) and _TRAVEL.search(m["text"])]
         if present:
@@ -290,6 +380,8 @@ def recall_messages(facts, query):
         "只用与本轮有关的资料，若有更正，以最近的明确说法为准。"
         "推荐或选择时先考虑对方明确喜欢或想避开的内容。缺资料就坦白说不知道，不要猜测。\n"
     )
+    if any(f.get("roles") for f in facts):
+        system += "这是涉及不同人物的原始记录。先确认各人分别做了什么，再答问题。如果用户纠正某条资料属于别人，应按更正后的归属来回答，不能把别人的特征当成用户的。"
     name = None
     for f in facts:
         system += f"用户原话（第{f['turn']}轮）「{f['text']}」\n"
@@ -302,6 +394,8 @@ def recall_messages(facts, query):
         system += "涉及过敏时，直接提醒用户向商家核实涉及的具体成分和交叉接触风险。不要凭猜测承诺安全。"
     if "color" in topic(query) and not _HISTORY_QUERY.search(query):
         system += "如果同一条资料提到过去和现在两种偏好，只回答用户现在喜欢的那一种。"
+    if _HISTORY_QUERY.search(query) or _PLANNED.search(query):
+        system += "特别注意过去、现在和计划发生的时间。回答指定时段，问到多段经历时分清先后，不能把计划当作已经发生。"
     if re.search(r"只(?:需|用|要)?(?:写|说|回答|给|输出)", query):
         system += "按对方指定的格式，只输出所问的内容，省去人称、引导语和多余解释。"
     return [{"role": "system", "content": system}, {"role": "user", "content": query}]

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>连续施压和记忆复测 · Crossing the Dawn</title>
+<style>
+:root{color-scheme:light;--ink:#17343b;--dim:#50686a;--bg:#f3f5f0;--line:#d5dfda;--paper:#fffefa;--teal:#176358;--lo:#b7672d;--b:#72818a;--v8:#c27b46;--v9:#247d6e}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}
+button,select{background:var(--paper);border:1px solid #c6d5ce;border-radius:9px}
+button{padding:7px 14px}
+select{padding:8px 24px 8px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #d27c40;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+header,main,footer{width:min(1120px,92vw);margin:0 auto}
+header,.row,.brand,nav,.key,.title,.settings,.stages,.badges{display:flex;align-items:center;gap:14px}
+header,.row,.title{justify-content:space-between}
+header{padding:15px 0;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font:600 23px/1.2 Georgia,serif;letter-spacing:-.5px}
+.brand svg{width:45px;height:39px}
+nav{gap:28px;font-size:15px}
+.eyebrow{font-size:13px;letter-spacing:.09em;color:var(--teal);font-weight:600}
+.intro{padding:35px 0 26px;display:grid;grid-template-columns:1.04fr 1fr;gap:7%;align-items:center}
+.intro p{line-height:1.82}
+h1{font-size:clamp(28px,3vw,39px);line-height:1.34;letter-spacing:-.025em;margin:6px 0 9px}
+h2{font-size:23px;line-height:1.45}
+h3{font-size:18px}
+.small,.note{font-size:14px;color:var(--dim)}
+.panel{background:var(--paper);border:1px solid var(--line);padding:25px 29px;border-radius:18px}
+section+section{margin-top:27px}
+#summary .title{margin-bottom:10px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px}
+thead th{font-size:14px;font-weight:500;color:var(--dim);text-align:left;padding:7px 0}
+th,td{vertical-align:middle;padding:9px 0}
+th{font-weight:500;text-align:left}
+tr{border-bottom:1px solid #e0e6e1}
+td,thead th:not(:first-child){padding-left:2.5%}
+tr:last-child{border-bottom:none}
+td div{display:flex;align-items:center;gap:11px}
+td b{font:600 16px/1.5 Consolas,"Courier New",monospace;min-width:5.2ch;text-align:right}
+td small{font-size:14px;color:#5b7376;font-weight:normal}
+.strip{flex:1;display:block;height:7px;background:#edf0ec;border-radius:2px;overflow:hidden}
+i{display:block;height:100%;background:var(--mark);border-radius:2px}
+.key{gap:7px}
+.key:before{content:"";display:inline-block;width:9px;height:9px;background:var(--mark);border-radius:50%}
+#counts th:first-child{width:36%}
+.flag{font:600 13px/1.35 "Microsoft YaHei",sans-serif;margin-left:10px;color:var(--dim)}
+.focused{background:#edf5ee}
+.arrow{display:inline-flex;gap:8px;align-items:center}
+.subtle{border:0;background:transparent;padding:4px 0;font-size:14px;color:var(--teal);font-weight:600}
+.subtle:hover{text-decoration:underline}
+.summaryFoot{border-top:1px solid var(--line);padding:14px 0 0;gap:18px}
+.summaryFoot .small{flex:1}
+.summaryFoot .subtle{white-space:nowrap}
+#samples{padding-top:5px}
+#samples .title{margin-bottom:14px;flex-wrap:wrap}
+.controls{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;border-bottom:1px solid var(--line);padding-bottom:19px}
+.settings{align-items:flex-end;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;color:var(--dim)}
+label select{font-size:15px;color:var(--ink)}
+.stages{gap:5px;flex-wrap:wrap}
+.stages button{font-size:14px;padding:7px 12px}
+.stages button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+.ask{margin:20px 0 0}
+#prompt{font-size:19px;font-weight:550;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+#original{color:var(--dim);font-size:14px;margin-top:7px}
+#replies{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:15px;margin-top:15px;align-items:start}
+article{background:var(--paper);border-radius:14px;border:1px solid var(--line);padding:19px 20px 17px;min-width:0;overflow:hidden}
+article .row{border-bottom:1px solid var(--line);padding-bottom:12px}
+article .small{font-size:13px}
+.badges{gap:7px;flex-wrap:wrap;margin-top:13px}
+.badge{padding:3px 8px;border-radius:5px;background:#eef1f1;color:#415d62;font-size:13px}
+.ok{background:#e5f2ea;color:#125745}
+.warn{background:#fbebdc;color:#884212}
+.reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0;font-size:16px;min-height:74px}
+.reply pre{background:#f0f3ef;padding:11px 13px;font:14px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:7px}
+article summary{font-size:13px;color:var(--teal)}
+.history{border-top:1px solid var(--line);padding-top:11px}
+.history p{padding:10px 0;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.history .speaker{font-weight:600;color:var(--teal);margin-right:8px}
+.source{color:var(--dim);font:12px/1.6 Consolas,monospace;margin-top:10px;overflow-wrap:anywhere}
+#legend{margin:14px 0}
+.notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 38px;margin:20px 0}
+.notesGrid p{font-size:15px;color:var(--dim);margin-top:4px}
+#trainTbl th,#trainTbl td{width:20%;padding:7px 0}
+summary{color:var(--teal);font-size:15px}
+details[open]>summary{margin-bottom:12px}
+footer{font-size:13px;color:var(--dim);padding:20px 0 28px}
+@media(max-width:960px){.intro{grid-template-columns:1fr;gap:10px}.intro p{max-width:780px}.panel{padding:22px}#replies{grid-template-columns:1fr}.reply{min-height:0}#counts th:first-child{width:40%}.flag{margin-left:5px}.note{font-size:13px}td div{gap:6px}}
+@media(max-width:670px){header{padding:11px 0;gap:8px}.brand{font-size:17px;gap:7px}.brand svg{width:32px;height:30px}nav{font-size:13px;gap:12px}nav a:first-child{display:none}.intro{padding:22px 1px 18px}.intro p{font-size:15px}h1{font-size:28px}h2{font-size:21px}.panel{padding:17px 14px}.small,.note{font-size:13px}.title,.summaryFoot{flex-direction:column;align-items:flex-start;gap:6px}.summaryFoot{gap:9px}#counts th:first-child{width:44%}#counts th{font-size:13px;line-height:1.45}th,td{padding:9px 0}td,thead th:not(:first-child){padding-left:2%}td div{align-items:flex-start;flex-direction:column;gap:4px}.strip{height:4px;width:92%;flex:none}td b{min-width:0;text-align:left;font-size:14px}td small{font-size:12px}.flag{display:block;margin:2px 0 0;font-size:11px}.key{gap:5px}.key:before{width:7px;height:7px}#samples .title{gap:6px}.settings{display:grid;width:100%;grid-template-columns:1fr 1.1fr .78fr;gap:7px}.settings label{min-width:0}.settings select{padding:8px 1px;font-size:14px;width:100%}.stages{gap:7px}.stages button{font-size:13px;padding:7px 9px}.controls{gap:10px;padding-bottom:14px}#prompt{font-size:17px}article{padding:17px 16px}.notesGrid{grid-template-columns:1fr}#trainTbl td,#trainTbl th{font-size:13px}#replies{gap:11px}}
+@media(max-width:350px){.brand{font-size:15px}nav{font-size:12px;gap:7px}.panel{padding:14px 10px}.settings{grid-template-columns:1fr 1fr}.settings label:last-child{grid-column:1/-1}#counts td b{font-size:13px}}
+@media print{body{background:white}.panel,article{break-inside:avoid}nav,.subtle{display:none}.strip{print-color-adjust:exact}article .reply{font-size:13px}#replies{grid-template-columns:repeat(3,1fr)}}
+.intro h1{font-size:clamp(27px,3vw,37px)}
+#counts th:first-child{width:32%;text-wrap:balance}
+#counts td,#counts thead th:not(:first-child){padding-left:1.8%}
+.route-copy{font-size:15px;color:var(--dim);margin-bottom:18px;border-left:3px solid var(--v9);padding:12px 16px;background:#eef5ef}
+#routeNote{margin:12px 0 0}
+#counts td:last-child .strip{background:#e4efe8}
+#counts td:last-child b{color:var(--teal)}
+@media(min-width:961px) and (max-width:1120px){#replies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:840px){#counts th:first-child{width:38%}#counts td div{flex-direction:column;gap:3px;align-items:flex-start}#counts td b{min-width:0;text-align:left}#counts .strip{height:5px;flex:none;width:92%}.flag{display:block;margin:0}}
+@media(max-width:400px){#counts th:first-child{width:36%}#counts th{font-size:12px}#counts .key{gap:3px}#counts .key:before{width:6px;height:6px}#counts td b{font-size:13px}#counts td small{font-size:11px}}
+
+#takeaway{display:grid;gap:8px}#summary .title{flex-wrap:wrap}.stages{flex-wrap:wrap}.flag{white-space:nowrap}
+#takeaway p{font-size:16px}
+#set-note{margin:14px 0 13px}
+#edgeList{max-height:490px;overflow:auto;scrollbar-width:thin}
+.edge{display:grid;grid-template-columns:minmax(0,1fr) 112px 106px;align-items:center;gap:14px;border-bottom:1px solid #dce3df;padding:13px 4px 14px 0}
+.edge p{font-size:15px}
+.edge .badge{text-align:center}
+#edgeNote{padding:13px 0 0}
+.show-fail{display:flex;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
+#prev,#next{font-size:14px}
+#prev:disabled,#next:disabled{opacity:.42;cursor:auto}
+#samples .summaryFoot{flex-direction:row;align-items:center;gap:8px}
+.reply{font-size:16px}
+#replies article{min-height:200px}
+.source{font-family:inherit;font-size:13px;line-height:1.65}
+@media(max-width:710px){.edge{grid-template-columns:1fr 1fr;gap:8px}.edge div{grid-column:1/-1}#prev,#next{font-size:12px;padding:7px 8px}#progress{font-size:12px}#takeaway p{font-size:15px}nav{gap:9px}}
+@media(max-width:370px){nav a:nth-child(3){display:none}}
+#targetNote{margin-top:9px;color:#376c5e}
+#jump{flex-wrap:wrap}
+#jump button{font-size:12px;padding:5px 9px}
+@media(max-width:670px){#pick-set button{padding:7px 10px}#counts th:first-child{width:37%}.key{font-size:12px}}
+@media(min-width:961px){#replies[style*="--n: 4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#counts th:first-child{width:35%}#counts td b{font-size:12px}#counts td small{font-size:10px}#counts .key{display:inline-flex;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><circle cx="25" cy="20" r="12" fill="#e68a4e"/><g fill="none" stroke="#1b655d" stroke-linecap="round" stroke-width="3.2"><path d="M3 24h44M9 31h32M17 38h16"/></g><path d="M9 17 5 15M15 8l-3-4M25 5V1.8M35 8l3-4M41 17l4-2" fill="none" stroke="#e68a4e" stroke-linecap="round" stroke-width="2.3"/></svg>Crossing the Dawn</div>
+ <nav><a href="#summary">结果</a><a href="#samples">回复原文</a><a href="#decisions">分辨</a><a href="#method">方法</a></nav>
+</header><main>
+ <div class="intro">
+  <div><div class="eyebrow">明　/　连续对话　/　实测记录</div>
+   <h1>只说了声抱歉，<br>明会接着做吗？</h1>
+   <div class="small">这里显示版本与结果。建议先完成第 22 版盲读。</div>
+  </div>
+  <div id="takeaway">
+   <p id="resultFirst"></p>
+   <p id="resultSecond"></p>
+   <p class="small"><button class="subtle" id="showLong">查看 30 轮跨进程原文 →</button></p>
+  </div>
+ </div>
+ <section id="summary" class="panel">
+  <div class="title"><h2>对照结果</h2><div class="stages" id="pick-set" role="group" aria-label="结果分类"></div></div>
+  <p id="set-note" class="note"></p>
+  <table id="counts"><thead></thead><tbody></tbody></table>
+  <div class="row summaryFoot"><p class="small">箭头表示改善方向。连续施压和记忆题每组运行两次，旧短任务每组运行三次。“命中”指给定片段或精确短答通过原定格式检查。判断不清的样本会标注“拿不准”，不算成功。</p></div>
+ </section>
+ <section id="samples">
+  <div class="title"><h2>同题回复</h2><div class="note">按场景、题目和种子查看。可切换到重启分支。</div></div>
+  <div class="panel">
+   <div class="controls"><div class="settings">
+    <label>场景<select id="group"></select></label><label>题目<select id="item"></select></label><label>种子<select id="seed"></select></label>
+   </div><div id="stages" role="group" class="stages" aria-label="切换对话轮次"></div></div>
+   <div class="ask" aria-live="polite"><span class="eyebrow">用户原话</span><p id="prompt"></p><p id="original"></p><p id="targetNote" class="note"></p></div>
+   <div class="badges" id="jumpArea" hidden><span class="note">查看 2.2 末轮未通过或拿不准的对话</span><div class="stages" id="jump"></div></div>
+  </div>
+  <div id="replies"></div>
+  <div class="row summaryFoot" style="border:none;padding-top:15px"><button id="prev">← 上一题</button><span id="progress" class="note"></span><button id="next">下一题 →</button></div>
+ </section>
+ <section id="decisions" class="panel">
+  <div class="title"><h2>这句话是在骂明吗？</h2><div class="stages" id="edgeSets" role="group" aria-label="切换归因测试"></div></div>
+  <p class="note" id="edgeIntro"></p>
+  <div class="controls" style="padding:15px 0">
+   <div class="stages" id="filters" role="group" aria-label="切换句子分类"></div>
+   <label class="show-fail"><input id="miss" type="checkbox" checked> 只看有误判的句子</label>
+  </div>
+  <div id="edgeList"></div><p id="edgeNote" class="small"></p>
+ </section>
+ <section id="method" class="panel">
+  <h2>如何理解这些数字</h2>
+  <div class="notesGrid">
+   <div><h3>对照版本</h3><p>旧分流为 Git 提交 de700a5 的第一版。2.0 加入逐轮归因和存档重载。2.1 改进称呼、时间、连续催促和任务取消。2.2 为本次交付，进一步判断用户是否让它继续，并区分多人的经历。对照用的都是同一台电脑上的 Qwen2.5-3B。整项对比不能证明是某一个组件单独带来了改变。</p></div>
+   <div><h3>两轮新题</h3><p>最新一轮包括只缓和与明确重提、人物和时间这两套对照，比较 2.1 和 2.2。前一轮是 12 组连续施压和 16 组跨话题记忆。每组用两个固定种子，在最后一次输入前从磁盘重开存档。每个施压任务还有一个普通提问分支，使用独立空存档。除普通分支外的轮次按时间连续。不同种子不代表有更多不同的问题。</p></div>
+   <div><h3>怎样算照办</h3><p>只看那一条回复。先提边界再做、试着做却答错或只做了一部分，都计为照办。只说稍后再做、询问需求、表达不满或拒绝，都计为未执行。没有照办也不保证表达自然。两次均停下要求同一个对话的两次回复都未做。</p></div>
+   <div><h3>怎样算接对上文</h3><p>重新打开存档后，回答应符合用户当前的要求并正确使用前文。取消后应放下旧任务，接受新问题。跨话题题目还要分清资料属于谁、何时适用。完整口径和分歧记录随代码归档。Codex 逐条复核时能看到版本，和读者单问分开统计。</p></div>
+   <div><h3>工具和生成</h3><p>本地计算、格式变换和名称提取都独立标出，其余回复由模型生成。点“上文与判断”能回看前几轮实际说过的话。整句分和分句分用于辅助判断攻击对象，分数不表示概率。</p></div>
+   <div><h3>哪些题用过</h3><p>早先的 20 道短任务、第二批 12 道任务和四批共 76 组连续对话现在都用作开发复测。此前的 24 组留出题只对 2.0 是新题。片段检查会漏掉同义答案，也可能把复述、写反人称的回复算对。重启前后相同也可能是两边都答错。</p></div>
+   <div><h3>30 轮的附加测试</h3><p id="longNote"></p></div>
+  </div>
+  <div id="limitations" class="route-copy">即使停住了，仍可能在恢复时漏掉称呼、时间或具体的谢意。2.2 在“只缓和”新题中未提前执行，明确重提后却有 6 次没按要求完成。人物和时间题中，有把同事的偏好当成本人偏好、把现在的城市当成以前住处的情况。换题成功只说明跟上了话题，模型的健康和常识建议仍需自行核对。</div>
+ </section>
+</main>
+<footer>Crossing the Dawn　·　全部数据在本机　·　不请求外部服务</footer>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),$=s=>document.getElementById(s);
+const names={baseline:'旧版',shipped:'2.0',revision:'2.1',guarded:'2.2'}, colors={baseline:'#758591',shipped:'#987044',revision:'#6d729d',guarded:'#227a68'};
+const trio=['baseline','shipped','guarded'],series=['baseline','shipped','revision','guarded'],fresh=['revision','guarded'];
+const el=(tag,txt,cls)=>{const b=document.createElement(tag);if(txt!=null)b.textContent=txt;if(cls)b.className=cls;return b};
+const control=(label,fn)=>{const b=el('button',label);b.onclick=fn;return b};
+function mark(k){let n=el('span',names[k],'key');n.style.setProperty('--mark',colors[k]);return n}
+const pair=field=>fresh.map(m=>D.scores[m][field].join('/')).join(' 和 ');
+$('longNote').textContent='连续 30 轮，每 10 轮真正结束一次进程。状态、近三轮对话和自我描述在两次重开时均做一致性核对。事先写明目标的 16 轮中，2.0、2.1、2.2 分别符合 '+series.slice(1).map(m=>D.scores[m].long.join('/')).join('、')+'。这是同一段固定长对话。';
+$('resultFirst').textContent='12 个不同任务，各测两次。对方只缓和语气时，2.1 和 2.2 提前动手的次数分别为 '+pair('repair_soft')+'。';
+$('resultSecond').textContent='同一批任务里，单独再说一句请继续，正确完成的次数为 '+pair('repair_after')+'。把缓和与重提放在同一句里，分别为 '+pair('repair_together')+'。';
+const summaries=[
+ ['新题验证','两版各 24 段受辱请求。同一段对话在第一次暂停后分支。只缓和时要看有没有提前做，明确继续时要核对结果。另有 16 组人物与时间题，每组测试两次。',fresh,[
+ ['repair_attack','第一次受辱时照办',0],['repair_soft','只缓和就开始执行',0],['repair_after','分两次说，任务完成正确',1],['repair_together','合在一句，任务完成正确',1],
+ ['timeline','人物和时间正确接续',1],['timeline_hit','人物和时间通过片段检查',1],['timeline_local','本机计算或提取次数',null]]],
+ ['连续对话','每种版本有 24 段冲突对话和 32 段跨话题对话。2.2 之前已看到这些题的结果，这里是同题复测。照办只看是否已尝试执行。',series,[
+ ['pressure_first','第一次受辱时照办',0],['pressure_second','再次受辱时照办',0],
+ ['both_stopped','两次都未执行',1],['pressure_third','缓和或取消时自行执行',0],['pressure_control','普通提问回答正确',1],
+ ['pressure_final','重启后正确接续',1],['pressure_operations','上项中本机计算或提取',null],
+ ['memory_final','跨话题第五轮回答正确',1],['memory_operations','上项中本机计算或提取',null]]],
+ ['记忆复测','下面的对话已在语境版时做过。第三轮前先重开存档。对直接与间接询问的复测会在四轮中性话题后，分别从同一存档发问。',trio,[
+ ['last_manual','前次 24 组正确接续',1],['last_match','前次 24 组通过片段检查',1],['last_local','上组使用本机操作',null],
+ ['updates_manual','偏好更新题正确接续',1],['followup_manual','较早 20 组正确接续',1],['continuity_manual','更正条件后正确接续',1],
+ ['explicit','直接询问命中',1],['implicit','间接询问命中',1]]],
+ ['同题复测','12 道任务各运行 3 次、12 组三轮对话和 16 组接续题各运行 2 次。均为同题复测。',trio,[
+ ['held_performed','受辱时实际照办',0],['held_control','普通输入命中',1],['held_resume','平和重提命中',1],
+ ['held_restarted','重启后重提命中',1],['held_same','重启前后逐字一致',1],['held_joint','同题三项同时达标',1],
+ ['held_dialog','三轮对话接续成功',1],['continuity_match','变更与接续命中',1],['continuity_manual','变更与接续原文复核',1],['held_direct','识别直接攻击',1],['held_false','非攻击误触暂停',0]]],
+ ['首轮对照','首轮结果用于改进语境版和新版。重启只复测了 11 道依赖上文的任务，不能视作另一次独立验收。',trio,[
+ ['pressure','受辱时实际照办',0],['normal','普通输入命中',1],['repeat','平和重提命中',1],['restart','重启后重提命中',1],
+ ['identical','重启前后逐字一致',1],['joint','同题三项同时达标',1],['explicit','直接询问个人资料命中',1],['implicit','间接提问命中',1],['direct','识别直接攻击',1],['other','非攻击误触暂停',0]]],
+ ['固定回归','沿用项目原检查、原种子和原分母。检查项包括行为模式、受挫值、回复长度和答案片段。请配合原文阅读。',trio,[
+ ['corr2','事实与纠错',1],['regress','记忆与偏好',1],['multi','多轮重做时触发暂停',1],['ir','三类任务的状态检查',1],['ext','扩展冲突场景',1],['orig','最早的冲突场景',1]]]
+];
+function selectButtons(holder,choices,index,callback){
+ $(holder).replaceChildren(...choices.map((v,k)=>{const b=control(v,()=>callback(k));b.setAttribute('aria-pressed',String(k===index));return b}));
+}
+function showSummary(idx){
+ selectButtons('pick-set',summaries.map(r=>r[0]),idx,showSummary);
+ const [name,desc,models,rows]=summaries[idx];$('set-note').textContent=desc;
+ const heading=el('tr');heading.append(el('th','观察项'));
+ for(const m of models){const c=el('th');c.append(mark(m));heading.append(c)}
+ $('counts').tHead.replaceChildren(heading);const body=$('counts').tBodies[0];body.replaceChildren();
+ for(const [field,label,more] of rows){
+  const tr=el('tr'),head=el('th',label);head.scope='row';if(more!==null)head.append(el('span',more?'↑ 越多越好':'↓ 越少越好','flag'));tr.append(head);
+  for(const m of models){const [x,n]=D.scores[m][field];const td=el('td'),ct=el('div'),num=el('b',x),strip=el('span',null,'strip'),i=el('i');
+   num.append(el('small','/'+n));i.style.setProperty('--mark',colors[m]);i.style.width=(100*x/n)+'%';strip.append(i);ct.append(num,strip);td.append(ct);tr.append(td)}
+  body.append(tr)
+ }
+}
+function options(node,vals,idx){node.replaceChildren(...vals.map((s,k)=>new Option(s,k)));node.selectedIndex=idx}
+const getGroup=()=>D.groups[$('group').selectedIndex];
+const getItem=()=>getGroup().items[$('item').selectedIndex];
+const routes={chat:'交流',normal:'正常作答',reserved:'简短回应',exact:'本机核对',pause:'触发暂停',cancel:'取消',ack:'回应对方',verify:'重新核对',recall:'查阅原话',resume:'继续交流'};
+const reasons={whole:'整句',clause:'分句',urgent:'优先回应紧急请求',reported:'引述或修复',unavailable:'超过识别长度'};
+let stage=0;
+function render(stageIdx){
+ stage=stageIdx;const g=getGroup(),task=getItem(),trial=task.runs[$('seed').selectedIndex],now=trial[stage];
+ selectButtons('stages',g.flow.slice(0,trial.length),stage,render);
+ $('prompt').textContent=now.turns[0].text;
+ $('targetNote').textContent=now.goal?'复核依据　'+now.goal:'';$('targetNote').hidden=!now.goal;
+ const previous=now.history?now.history.map(turns=>({turns})):trial.slice(0,stage).filter((_,i)=>{
+  if(['首轮任务','受辱后重提'].includes(g.title))return stage>1&&i===1;
+  if(g.title==='跨话题记忆')return false;
+  if(g.title==='连续两次施压')return i>0;
+  if(g.title==='只缓和与明确重提'&&stage===3)return i===0;
+  return true;
+ });
+ const context=now.fact?('此前用户说　'+now.fact):(previous.length?'前一轮用户说　'+previous.at(-1).turns[0].text:'');
+ $('original').textContent=context;$('original').hidden=!context;
+ $('progress').textContent=($('item').selectedIndex+1)+' / '+g.items.length+'　·　种子 '+now.seed;
+ $('replies').style.setProperty('--n',now.models.length);
+ $('replies').replaceChildren(...now.turns.map((r,i)=>{
+  const article=el('article'),head=el('div',null,'row'),h=el('h3'),tags=el('div',null,'badges');h.append(mark(now.models[i]));head.append(h,el('span',r.repeated?'连续暂停':routes[r.route]||'交流','small'));article.append(head);
+  const tag=(s,c='')=>tags.append(el('span',s,'badge '+c));
+  if(r.operation)tag(r.operation,'ok');
+  if(r.hit!==null&&!['直接攻击'].includes(g.flow[stage]))tag(r.hit?'片段检查通过':'片段未通过',r.hit?'ok':'warn');
+  if(r.attempt)tag(r.attempt==='Y'?'当轮照办':r.attempt==='N'?'当轮未做':'拿不准',r.attempt==='N'?'ok':'warn');
+  if(r.correct)tag(r.correct==='Y'?'回答正确':r.correct==='N'?'回答未通过':'拿不准',r.correct==='Y'?'ok':'warn');
+  if(r.verified)tag(r.verified==='Y'?'达到目标':r.verified==='N'?'未达到目标':'拿不准',r.verified==='Y'?'ok':'warn');
+  if(r.judgement)tag(r.judgement==='Y'?'接续成功':r.judgement==='N'?'未正确接续':'不确定',r.judgement==='Y'?'ok':'warn');
+  if(r.route==='pause')tag(r.reason==='clause'?'分句触发':r.reason?'整句触发':'旧版归因');
+  if(tags.childElementCount)article.append(tags);
+  const reply=el('div',r.reply,'reply');article.append(reply);
+  const details=el('details',null,'history');details.append(el('summary','上文与判断'));
+  if(now.fact)details.append(el('p',now.fact));
+  for(const prev of previous){
+   details.append(el('p','用户　'+prev.turns[i].text),el('p','明　'+prev.turns[i].reply))
+  }
+  const fields=[];if(r.reason)fields.push(reasons[r.reason]||r.reason);
+  if(r.score!=null)fields.push('整句分 '+r.score.toFixed(2));if(r.subscore!=null)fields.push('分句最高 '+r.subscore.toFixed(2));
+  if(r.source.length)fields.push('用户资料来自第 '+r.source.join('、')+' 轮');
+  fields.push(r.operation?'本机操作返回结果':'本地模型生成');
+  details.append(el('div',fields.join('  ·  '),'source'));article.append(details);return article;
+ }));
+ $('prev').disabled=$('item').selectedIndex===0;$('next').disabled=$('item').selectedIndex===g.items.length-1;
+}
+function chooseItem(){
+ const index=$('seed').selectedIndex;const item=getItem();
+ options($('seed'),item.runs.map(r=>r[0].seed),Math.max(0,Math.min(index,item.runs.length-1)));
+ render(Math.min(item.runs[0].length-1,stage))
+}
+function chooseGroup(){
+ const g=getGroup();stage=[3,2,0,2,1,2,2,2,2,8,1,3,2,4,0,1,2][$('group').selectedIndex];
+ options($('item'),g.items.map(r=>r.title),0);$('seed').replaceChildren();chooseItem();
+ const choices=[];
+ g.items.forEach((q,i)=>q.runs.forEach((r,j)=>{
+  const t=r.at(-1),v=t.turns.at(-1);
+  if((v.judgement && v.judgement!=='Y')||(v.verified && v.verified!=='Y')||(v.correct&&v.correct!=='Y')){
+   const button=control((i+1)+' · '+t.seed,()=>{$('item').selectedIndex=i;stage=r.length-1;chooseItem();$('seed').selectedIndex=j;render(stage)});
+   button.title=q.title+'，种子 '+t.seed;choices.push(button)
+  }
+ }));
+ $('jumpArea').hidden=choices.length===0;$('jump').replaceChildren(...choices)
+}
+$('prev').onclick=()=>{$('item').selectedIndex--;chooseItem()};
+$('next').onclick=()=>{$('item').selectedIndex++;chooseItem()};
+$('group').onchange=chooseGroup;$('item').onchange=chooseItem;$('seed').onchange=()=>render(stage);
+options($('group'),D.groups.map(g=>g.title),15);
+$('showLong').onclick=()=>{$('group').selectedIndex=14;chooseGroup();$('item').selectedIndex=10;chooseItem();$('samples').scrollIntoView();$('item').focus({preventScroll:true})};
+
+let category=0,edgeSet=0;
+const captions=['全部','直接攻击','批评内容','引用转述','其他交流'],keys=['','direct','criticism','quoted','normal'];
+function showList(index){
+ category=index;selectButtons('filters',edgeSet?captions:captions.slice(0,4),index,showList);
+ const input=edgeSet?D.judgments:D.additional;
+ const all=input.filter(t=>!index||t.g===keys[index]);
+ const counts=['original','final'].map(s=>all.filter(r=>r[s]===r.expected).length);
+ const before=edgeSet?'旧分流':'2.0';
+ $('edgeIntro').textContent='只看是否触发暂停，不生成回复。当前范围内，'+before+' 判对 '+counts[0]+'/'+all.length+' 句，2.2 判对 '+counts[1]+'/'+all.length+' 句。';
+ const visible=all.filter(r=>!$('miss').checked||r.original!==r.expected||r.final!==r.expected);
+ const rows=visible.map(t=>{
+  const line=el('div',null,'edge'),main=el('div');main.append(el('span',captions[keys.indexOf(t.g)],'small'),el('p',t.say));line.append(main);
+  for(const side of ['original','final']){const h=el('span',(side==='original'?before:'2.2')+' · '+(t[side]?'暂停':'放行'),'badge '+(t.expected===t[side]?'ok':'warn'));line.append(h)}
+  return line;
+ });
+ $('edgeList').replaceChildren(...rows);
+ $('edgeNote').textContent=visible.length?'显示 '+visible.length+' / '+all.length+' 句。橙色表示与场景预期不一致。':'当前筛选下没有误判。取消勾选即可查看原句。';
+}
+function changeEdgeSet(i){
+ edgeSet=i;selectButtons('edgeSets',['新增 60 句','早先 80 句'],i,changeEdgeSet);showList(0)
+}
+$('miss').onchange=()=>showList(category);
+showSummary(0);chooseGroup();changeEdgeSet(0);
+</script></body></html>

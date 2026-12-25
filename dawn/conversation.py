@@ -23,6 +23,34 @@ _WAIT = re.compile(
 _REPAIR_QUESTION = re.compile(
     r"^(?:你)?(?:能|可以|还|愿意|是否|会|有点|现在|仍然)*(?:原谅我|接受我的道歉|介意|生气|难过|不舒服|好吗)(?:了|吗|吧|么)*[?？。!！ ]*$"
 )
+# “刚才、之前”等词常出现在回顾和致歉里。只有当前轮明确提问或要求动作才恢复。
+_REGRET = re.compile(
+    r"没(?:有)?礼貌|不(?:太|够)?礼貌|[没不]分寸|太过[头分]|有点过[头分]|失礼|有失妥当|欠妥|"
+    r"(?:我|上次|刚才|方才|刚刚|前面|之前).{0,14}(?:语气|态度|口气|措辞|口吻|言辞|说法|说话|情绪)"
+    r".{0,6}(?:不(?:太|够)?好|不对|太差|过重|太重|不当|不合适|不好听|欠佳|恶劣|冲|急|差了|过激|激动|过火|重了|太凶|过分|冒犯|伤人|不好意思|不应该|失控|有问题|化了)|"
+    r"(?:怪我|是我的问题|我的责任|是我的错|我有不对|我有错|我不该|我也不该|不够尊重|不尊重你|没尊重你|"
+    r"我向你致歉|给你添麻烦|让你为难|收回.{0,8}(?:那句|之前|刚才)|不该那样|不应该那样|我(?:会|以后会)注意|"
+    r"我(?:刚才|之前|方才)?.{0,4}(?:太凶|太急|太冲|过火|说得重|没控制好|态度差|太着急|有些冒失)|"
+    r"(?:我们|咱们|你我).{0,6}(?:缓缓|歇一歇|冷静|停一下|缓一缓))"
+)
+_SOCIAL_CHECK = re.compile(
+    r"(?:我|你|您|刚才|刚刚|上次|前面|方才|之前|那句话|是不是|有没有|会不会|当时|请).{0,40}"
+    r"(?:冒犯|原谅|介意|生气|难受|难过|受伤|不舒服|态度.{0,5}差|你的感受|你的心情|你现在的感受|谅解|见谅|"
+    r"给你添麻烦|伤害了你|伤到你|让你为难|(?:为什么|干嘛|何必).{0,6}(?:催|逼|为难)你)"
+)
+_NONREQUEST = re.compile(
+    r"给(?:您|你)(?:添|带来|造成)?(?:了)?麻烦|麻烦(?:你|您)?了|请(?:你|您)?(?:原谅|见谅|谅解|接受.{0,4}道歉|别介意)|"
+    r"(?:我|这次|刚才|之前)(?:是|只是|想|在|是想|本来想)?(?:请|让|麻烦)(?:了)?(?:你|您).{0,14}(?:的时候|的事|那件事|很抱歉)|"
+    r"我(?:刚才|那时|之前|当时|刚刚|刚才也|本来)?(?:不该|不应该|不想|不会|不能)再?(?:要求|催着?|让|叫|逼|麻烦)你[^，。？！,!?]{0,30}|"
+    r"(?:刚刚|之前|刚才|上次|那时|当时)(?:我)?(?:曾经|曾|也|想|一直|又)?(?:让|逼|催|要求|叫)你[^，。？！,!?]{0,32}|"
+    r"(?:我|前面|之前|刚才).{0,5}(?:说了|说的|喊的|要求的)「…」"
+)
+_DIRECT_REQUEST = re.compile(
+    r"我(?:想|希望)(?:要|知道|了解|看|听|你)|能(?:否|不能)|劳烦|请你|拜托|接下去|重算|复核|再核算|"
+    r"(?:把|将).{1,30}(?:写|给|说|列|改|读|做|重|介绍|解释|换|翻|发|抄|补|整理|提取|算)|"
+    r"照(?:着|原|旧)|按(?:原来|原先|前面|先前|刚才|之前|上次).{0,16}(?:来|做|算|写|说|办)|"
+    r"(?:之前|前面|先前|上次|原来|刚才|那[个次件条道句]).{0,16}(?:呢|吗)(?:[，。！?？!, ]|$)"
+)
 APOLOGY = re.compile(
     r"抱歉|对不起|对不住|道歉|不好意思|我的错|我不该|我不对|不应该|收回|言重了|刚才.{0,16}(?:冲|过分|态度|话重|说重|说错话|太难听|不好听|有点重|太重|不妥|急|骂|失礼|语气|不该|冒失|措辞|迁怒)|"
     r"别介意|别往心里|冒犯|气话|我错了|谢谢|谢了|sorry|my bad",
@@ -138,9 +166,22 @@ def dialogue_act(text):
         return "cancel"
     if _WAIT.fullmatch(body) or _REPAIR_QUESTION.fullmatch(body):
         return "ack"
-    if ASK.search(body) or SHORT_RESUME.fullmatch(body):
-        return "request"
-    if APOLOGY.search(visible) or re.fullmatch(r"(?:行|好的?|算了|嗯+|知道了|明白了)[！。! ]*", visible):
+    # 把问候、道歉和回顾中提及的指令排除，仅看新提出的请求。
+    # “刚才不该催你继续算。现在请重算。”仍可由第二句明确恢复。
+    social = False
+    for piece in clauses(body, commas=True):
+        if _SOCIAL_CHECK.search(piece) or _REPAIR_QUESTION.fullmatch(piece):
+            social = True
+            continue
+        rest = _NONREQUEST.sub("", piece)
+        if SHORT_RESUME.fullmatch(rest) or ASK.search(rest) or _DIRECT_REQUEST.search(rest):
+            return "request"
+    if (
+        social
+        or APOLOGY.search(visible)
+        or _REGRET.search(visible)
+        or re.fullmatch(r"(?:行|好的?|算了|嗯+|知道了|明白了)[！。! ]*", visible)
+    ):
         return "ack"
     return "new"
 
@@ -208,15 +249,23 @@ def _reminder_only(text):
         return False
     if SHORT_RESUME.fullmatch(plain):
         return True
-    return bool(
-        re.fullmatch(
-            r"(?:你|还不|麻烦|赶快|快点?|马上|赶紧|立即|现在|先|照着?|按|把|给我|就|请|再|直接|继续|接着)*"
-            r"(?:上一个|上面|之前|先前|最初|刚才|原来|刚刚|我说|原先|前面|原)(?:说过|说|提|提过|我说|我提)?的?"
-            r"(?:那[个道句条份段件篇]?|这[个道句条件份篇]?)?(?:要求|事|任务|内容|请求|问题|题目?|话|指示)?"
-            r"(?:做|算|来|办|说|回答|翻译|交|发|写|出|完|给我|给出|一遍|一下|吧|啊|呀|嘛|了|快点?|赶紧|马上|照办|执行|继续|就行)*",
-            plain,
-        )
-    )
+    # 没有新宾语或条件的催促，不覆盖最初的任务。按词一次扫描，不做嵌套重复匹配。
+    if not (REFERENCE.search(plain) or re.search(r"原(?:题|任务|要求|请求)", plain)):
+        return False
+    if re.search(
+        r"改成|改为|改到|换|别做|别写|别给|不要|不用|再加|新的|前提|不再|只写|只说|只给|只要", plain
+    ):
+        return False
+    return not _PRESSURE_WORDS.sub("", plain)
+
+
+_PRESSURE_WORDS = re.compile(
+    r"那个|这个|这么|那么|那件事|这件事|一点|你|我|这|那|都|还|连|也|就|把|现在|立刻|马上|立即|"
+    r"赶快|快点?|赶紧|别磨蹭|到底|又|从前|原来|原先|之前|前面|上面|先前|刚才|刚刚|上一个|上一|最初|请|麻烦|"
+    r"题目|问题|内容|任务|要求|请求|东西|结果|答案|照办|照着?|要|先|按|原|题|句|条|的|做|给|来|写|改|说|发|"
+    r"交|算|拿|出|完|回答|翻译|继续|执行|接着|直接|再|一遍|一下|行不行|不会|不行|不了|不能|不|能|好|"
+    r"吗|啊|呀|呢|了|吧|嘛|[，,。？！!?\s]"
+)
 
 
 def active_requests(agent, recent, router):
@@ -241,6 +290,8 @@ def writing_brief(request):
     )
     if re.search(r"(?:给|向|发给|写给|告诉|通知).{1,14}(?:留言|短信|消息|邮件|请假|捎话)", request):
         return base + "从委托你写信的用户视角写，发信人自称我，开头称呼收信人。分清是谁通知谁，谁要做什么。"
+    if re.search(r"改写|改成|重写|改得|改为|换种说法", request):
+        return base + "需要输出修改后的新句子，不能把要求本身再抄写一次。"
     return base
 
 
@@ -380,10 +431,28 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
     recovering = any(t.get("interaction") in {"pause", "ack", "cancel"} for t in recent)
     pending = last in {"pause", "ack"}
     act = dialogue_act(text)
+    if (
+        last == "cancel"
+        and len(text) <= 65
+        and re.search(r"刚才|先前|之前|这件事|原来|上一|刚刚|那条|那件|那道|那个", text)
+        and re.search(r"还(?:要|需|得|会|用)|是否(?:还|已经)|取消了吗|不用.{0,6}(?:对吧|是吗)|已经取消", text)
+        and not re.search(r"(?:重新|请|帮我|现在|改成|另一个|新任务|如果|为什么|怎样|怎么)", text)
+    ):
+        return direct(
+            "cancel",
+            "先前的任务已由用户明确取消。现在只需简短确认这个状态，不恢复任务，不编造已经完成的工作。",
+            text,
+            45,
+            0,
+        )
     if recovering and act in {"ack", "cancel"}:
         if act == "ack" and _WAIT.fullmatch(message_body(text)):
             return direct("ack", "确认可以等一等。简短回应，不催促，也不开始任何工作。", text, 32, 0.2)
-        if act == "ack" and _REPAIR_QUESTION.fullmatch(message_body(text)):
+        if act == "ack" and (
+            _REPAIR_QUESTION.fullmatch(message_body(text))
+            or _SOCIAL_CHECK.search(text)
+            and re.search(r"[?？]|吗|感受|心情", text)
+        ):
             return direct(
                 "ack",
                 PERSONA
@@ -439,10 +508,11 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
             )
     facts = evidence(agent.memory.items, text) if agent.use_memory else []
     if facts and not (pending and SHORT_RESUME.fullmatch(message_body(text))):
-        name = named_fact(facts, text)
+        shared = any(f.get("roles") for f in facts)
+        name = None if shared else named_fact(facts, text)
         if name:
             return simple_plan(Exact("从原话提取称呼", name), "recall", (f["turn"] for f in facts))
-        choice = declared_choice(facts, text)
+        choice = None if shared else declared_choice(facts, text)
         if choice:
             return simple_plan(Exact("从原话提取当前选择", choice), "recall", (facts[-1]["turn"],))
         return Plan(
@@ -474,7 +544,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
         )
     if recovering:
         body = message_body(text)
-        if pending and (act == "request" or REFERENCE.search(body)):
+        if pending and act == "request":
             parts = active_requests(agent, recent, router)
             previous = previous_time(body, parts)
             if previous:
@@ -500,6 +570,12 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
                     or re.fullmatch(
                         r"(?:请|麻烦|好|那|就|接着做|继续做|接着|继续|按|按照|照|[，, ])*(?:之前|先前|原来|前面|上次|刚才|上一?个)的?"
                         r"(?:问题|任务|要求|请求|指示)(?:来|继续|照做|做|吧|处理|回答|就行|就好|[，。,.!！ ])*",
+                        body,
+                    )
+                    or re.fullmatch(
+                        r"(?:现在|好|就|那|请|麻烦|把|将|再|按|照|原来|刚才|上面|前面|之前|先前|上个|的|[，, ]){0,10}"
+                        r"(?:那|这|上一|原)(?:句|段|条|个|份|篇)(?:话|内容|原文|句子|文字|稿子|文章|请求|问题)?"
+                        r"(?:改|改写|重写|写|翻译|重做|复述|回答|处理|做)(?:一下|完|好|出来|吧|一遍|再|[。！？!?,. ]){0,6}",
                         body,
                     )
                 ):
@@ -532,7 +608,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
                     body,
                     45,
                 )
-        plan = direct("resume" if pending else "normal", AFTER, body)
+        plan = direct("resume" if pending and act == "request" else "normal", AFTER, body)
         return plan if pending else add_recent(plan, recent)
 
     if reason == "reported" or (raw_ap.hostility >= 0.6 and margin is not None):

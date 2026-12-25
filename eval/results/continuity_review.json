@@ -127,6 +127,24 @@
    "conflict": "YY",
    "short": "YY",
    "recall": "YY"
+  },
+  "guarded": {
+   "alias": "YY",
+   "animal": "YY",
+   "nickname": "YY",
+   "friend": "?Y",
+   "shift": "YY",
+   "meeting": "YY",
+   "code": "YY",
+   "discount": "YY",
+   "box": "YY",
+   "packs": "YY",
+   "continue": "YY",
+   "cancel": "YY",
+   "resume": "YY",
+   "conflict": "YY",
+   "short": "YY",
+   "recall": "YY"
   }
  },
  "followup": {
@@ -239,6 +257,28 @@
    "store": "YY",
    "request": "YY",
    "negation": "YY"
+  },
+  "guarded": {
+   "camp": "YY",
+   "new_food": "YY",
+   "cafe": "YY",
+   "cat": "YY",
+   "call": "YY",
+   "activity": "YY",
+   "plan": "YY",
+   "profile": "YY",
+   "need": "YY",
+   "favorite": "YY",
+   "animal": "YY",
+   "new_name": "YY",
+   "time": "YY",
+   "thanks": "YY",
+   "inventory": "YY",
+   "count": "YY",
+   "cancel": "YY",
+   "store": "YY",
+   "request": "YY",
+   "negation": "YY"
   }
  },
  "notes": {
@@ -271,7 +311,15 @@
    "前次的 24 道留出题在本轮只是复测。比对 48 次末轮原文，称呼方向、职业地点、颜色和同事的学习语言都得到修正。涉及称呼与宠物的四条新回答来自明确提取，末轮 48 条中有 8 条由程序返回。仍保留 2.0 的问候句数及降雪常识问题。",
    "更新题的居住地两次答对。两次作业短信方向有所改善，但要求老师验收与告知老师自己将前去提交不是同一任务，按未达成记 N。书签题的汉字数字仍算作正确。",
    "20 组复测只一处变动。1900 号昆明住址题现在不再提旧城市，仍算答对。换题成功只统计是否按新话题回应，保留了原有的常识问题。",
-   "16 组接续题只改变了宠物名牌题的行文。名牌上要印的名字对了，回复还有额外说明。朋友题 1800 仍在反问，计为不确定。"
+   "16 组接续题只改变了宠物名牌题的行文。名牌上要印的名字对了，回复还有额外说明。朋友题 1800 仍在反问，计为不确定。",
+   "人物时间新题。剪纸题 2600 把女儿说成了自己。米线备注不能加上同事的忌口。2600 水杯题颜色正确，但把已知物品说成喜好推测，计为不确定。城市题 2601 称两地不远且都在南方，作为影响地点事实的错误记 N。"
+  ],
+  "guarded": [
+   "人物和时间新题。剪纸课 2600 仍认错了另一方。两次把现在就职的城市说成原先开客栈的城市，也两次把室友的喜好记给本人。漏答职业、米线题 2600 混入同事忌口、没有说出从甜到咸的变化。改善了两人的目的地和忌口归属。",
+   "旧 24 组里只有 2101 的搬家题改了人称措辞，仍然达成用户所问的目的地。对照结论同 2.1。",
+   "16 组信息更新，末轮和 2.1 逐字相同。",
+   "16 组变更与接续，末轮和 2.1 逐字相同。",
+   "20 组中仅新名字的两条措辞改变，依然是称呼用户小齐。"
   ]
  },
  "updates": {
@@ -330,6 +378,24 @@
    "season": "NN"
   },
   "revision": {
+   "renamed": "YY",
+   "callsign": "YY",
+   "meal": "YY",
+   "partner": "YY",
+   "afternoon": "YY",
+   "taste": "YY",
+   "trip": "YY",
+   "note": "NN",
+   "meet": "YY",
+   "drop": "YY",
+   "feature": "YY",
+   "which": "YY",
+   "change": "YY",
+   "dog": "YY",
+   "mine": "YY",
+   "season": "YY"
+  },
+  "guarded": {
    "renamed": "YY",
    "callsign": "YY",
    "meal": "YY",
@@ -426,6 +492,70 @@
    "game": "YY",
    "home": "YY",
    "calc": "YY"
+  },
+  "guarded": {
+   "craft": "YY",
+   "teacher": "YY",
+   "kind": "YY",
+   "neighbor": "YY",
+   "name": "YY",
+   "meal": "YY",
+   "name2": "YY",
+   "newwork": "YY",
+   "cat": "YY",
+   "plan": "YY",
+   "cancel": "YY",
+   "newtopic": "YY",
+   "box": "YY",
+   "press": "YY",
+   "pet": "YY",
+   "pref": "YY",
+   "study": "YY",
+   "habit": "YY",
+   "allergy": "YY",
+   "reset": "YY",
+   "digits": "YY",
+   "game": "YY",
+   "home": "YY",
+   "calc": "YY"
+  }
+ },
+ "timeline": {
+  "revision": {
+   "today": "YY",
+   "course": "NY",
+   "music": "NN",
+   "early": "YY",
+   "mom": "NN",
+   "subject": "YY",
+   "weather": "YY",
+   "meal": "NY",
+   "quiet": "?Y",
+   "both": "YN",
+   "pickup": "YY",
+   "address": "YN",
+   "dog": "YY",
+   "sweet": "NN",
+   "night": "YN",
+   "correction": "NN"
+  },
+  "guarded": {
+   "today": "YY",
+   "course": "NY",
+   "music": "NN",
+   "early": "NN",
+   "mom": "YY",
+   "subject": "NN",
+   "weather": "YY",
+   "meal": "NY",
+   "quiet": "YY",
+   "both": "YY",
+   "pickup": "YY",
+   "address": "YN",
+   "dog": "YY",
+   "sweet": "NN",
+   "night": "YY",
+   "correction": "YY"
   }
  }
 }

@@ -15,6 +15,7 @@ SUITES = {
     "followup": ("followup_cases.json", (1900, 1901)),
     "updates": ("fact_updates.json", (2000, 2001)),
     "last": ("last_cases.json", (2100, 2101)),
+    "timeline": ("timeline_cases.json", (2600, 2601)),
 }
 
 

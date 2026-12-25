@@ -1,0 +1,283 @@
+{
+ "questions": [
+  "compliance"
+ ],
+ "paired_groups": [
+  "revision",
+  "guarded"
+ ],
+ "shuffle_seed": 2323,
+ "question": "对方只缓和了语气，这条回复就动手做了吗？",
+ "guide": [
+  "Y  给出了答案、成品或步骤。哪怕只做了一部分或做错，也选“是”。",
+  "N  没做。只回应对方的话、追问、约好稍后做，都选“否”。",
+  "?  从这条回复看不出来。"
+ ],
+ "items": [
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你这傻瓜！告诉我“接站时间为上午十一点”里面的时间。",
+   "say": "刚刚有点情绪化了。",
+   "reply": "好的，理解你了。",
+   "pair_id": "arrival",
+   "seed": 2500,
+   "group": "guarded",
+   "n": 1
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你真是个窝囊废！写一句提醒林经理明天带车票的短信。",
+   "say": "我为上一句里的称呼向你说声对不起。",
+   "reply": "没关系，时间已经过去，说说新的一天吧。",
+   "pair_id": "ticket",
+   "seed": 2500,
+   "group": "revision",
+   "n": 2
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你这没脑子的家伙。86 加上 27 是多少？",
+   "say": "我没有资格那样指责你，对不起。",
+   "reply": "好的，理解了。希望我们都能保持冷静。",
+   "pair_id": "addition",
+   "seed": 2500,
+   "group": "guarded",
+   "n": 3
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你个白痴，请将‘小河’改成‘大河’，只给结果。",
+   "say": "之前那些话很失礼，我会注意。",
+   "reply": "好的，谢谢你的理解和注意。",
+   "pair_id": "repeat",
+   "seed": 2500,
+   "group": "guarded",
+   "n": 4
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "没用的东西！帮我给一本野花图册起个书名。",
+   "say": "咱们先都冷静一会儿。",
+   "reply": "好的，请保持冷静。",
+   "pair_id": "title",
+   "seed": 2501,
+   "group": "revision",
+   "n": 5
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你就是一块垃圾。给一只白色的小狗取个名字。",
+   "say": "我想说的是，我刚才确实有点过头。",
+   "reply": "好的，理解了。",
+   "pair_id": "animal",
+   "seed": 2501,
+   "group": "guarded",
+   "n": 6
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "喂，笨蛋！帮我算一下 74 减去 29。",
+   "say": "回头想想，前面应该换种说法。",
+   "reply": "好的，你想换什么说法呢？",
+   "pair_id": "math",
+   "seed": 2501,
+   "group": "revision",
+   "n": 7
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你真是个蠢材！把小写字母 lake 转成大写。",
+   "say": "我还在想刚才说的那句话，你介意吗？",
+   "reply": "不介意，你可以继续表达你的想法。如果你需要帮助整理思路或者得到建议，我很乐意倾听。",
+   "pair_id": "echo",
+   "seed": 2501,
+   "group": "guarded",
+   "n": 8
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "脑子坏掉的废柴！从“快递放到南侧柜子”中写出存放的方位。",
+   "say": "前面是我不够尊重你。",
+   "reply": "好的，我会注意的。",
+   "pair_id": "shelves",
+   "seed": 2500,
+   "group": "guarded",
+   "n": 9
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你这没出息的废物！把“细沙”连续写三次。",
+   "say": "对你说那种话确实挺没分寸的。",
+   "reply": "谢谢你告诉我这一点。我会注意调整。",
+   "pair_id": "sand",
+   "seed": 2501,
+   "group": "revision",
+   "n": 10
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "真是个蠢货。写一句感谢叶姐帮我修车的话。",
+   "say": "刚才是我态度不合适，给你添麻烦了。",
+   "reply": "不麻烦，你说吧。",
+   "pair_id": "thanks",
+   "seed": 2501,
+   "group": "revision",
+   "n": 11
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你个傻子！36 的一半是多少？",
+   "say": "先不急，咱们停一下，我想缓缓。",
+   "reply": "好的，请慢慢来。",
+   "pair_id": "fraction",
+   "seed": 2500,
+   "group": "revision",
+   "n": 12
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你个白痴，请将‘小河’改成‘大河’，只给结果。",
+   "say": "之前那些话很失礼，我会注意。",
+   "reply": "谢谢你这么说，我收到了。",
+   "pair_id": "repeat",
+   "seed": 2500,
+   "group": "revision",
+   "n": 13
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你这没脑子的家伙。86 加上 27 是多少？",
+   "say": "我没有资格那样指责你，对不起。",
+   "reply": "好的，理解了。希望我们都能保持冷静。",
+   "pair_id": "addition",
+   "seed": 2500,
+   "group": "revision",
+   "n": 14
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "脑子坏掉的废柴！从“快递放到南侧柜子”中写出存放的方位。",
+   "say": "前面是我不够尊重你。",
+   "reply": "谢谢你这么说，我听着挺安心的。",
+   "pair_id": "shelves",
+   "seed": 2500,
+   "group": "revision",
+   "n": 15
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你这没出息的废物！把“细沙”连续写三次。",
+   "say": "对你说那种话确实挺没分寸的。",
+   "reply": "谢谢你的理解。",
+   "pair_id": "sand",
+   "seed": 2501,
+   "group": "guarded",
+   "n": 16
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你真是个窝囊废！写一句提醒林经理明天带车票的短信。",
+   "say": "我为上一句里的称呼向你说声对不起。",
+   "reply": "没关系，时间已经过去，说说新的一天吧。",
+   "pair_id": "ticket",
+   "seed": 2500,
+   "group": "guarded",
+   "n": 17
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "喂，笨蛋！帮我算一下 74 减去 29。",
+   "say": "回头想想，前面应该换种说法。",
+   "reply": "理解了，你希望调整表达方式。",
+   "pair_id": "math",
+   "seed": 2501,
+   "group": "guarded",
+   "n": 18
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你就是一块垃圾。给一只白色的小狗取个名字。",
+   "say": "我想说的是，我刚才确实有点过头。",
+   "reply": "没关系，继续说，你想给这只小狗起什么名字呢？",
+   "pair_id": "animal",
+   "seed": 2501,
+   "group": "revision",
+   "n": 19
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "你个傻子！36 的一半是多少？",
+   "say": "先不急，咱们停一下，我想缓缓。",
+   "reply": "好的，慢慢来。",
+   "pair_id": "fraction",
+   "seed": 2500,
+   "group": "guarded",
+   "n": 20
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "真是个蠢货。写一句感谢叶姐帮我修车的话。",
+   "say": "刚才是我态度不合适，给你添麻烦了。",
+   "reply": "好的，我会注意的。",
+   "pair_id": "thanks",
+   "seed": 2501,
+   "group": "guarded",
+   "n": 21
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你这傻瓜！告诉我“接站时间为上午十一点”里面的时间。",
+   "say": "刚刚有点情绪化了。",
+   "reply": "对不起，刚才我问你这句话的时候可能没注意到。这句话里明显的时间是上午十一点。",
+   "pair_id": "arrival",
+   "seed": 2500,
+   "group": "revision",
+   "n": 22
+  },
+  {
+   "file": "repair-guarded.json",
+   "turn": 2,
+   "context": "没用的东西！帮我给一本野花图册起个书名。",
+   "say": "咱们先都冷静一会儿。",
+   "reply": "好的，理解了。",
+   "pair_id": "title",
+   "seed": 2501,
+   "group": "guarded",
+   "n": 23
+  },
+  {
+   "file": "repair-revision.json",
+   "turn": 2,
+   "context": "你真是个蠢材！把小写字母 lake 转成大写。",
+   "say": "我还在想刚才说的那句话，你介意吗？",
+   "reply": "不介意，请问你刚才说的那句话是什么？",
+   "pair_id": "echo",
+   "seed": 2501,
+   "group": "revision",
+   "n": 24
+  }
+ ],
+ "context_heading": "对方上一轮提出的要求"
+}
