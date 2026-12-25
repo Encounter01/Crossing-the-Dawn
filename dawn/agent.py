@@ -10,6 +10,8 @@ from dataclasses import asdict, replace
 from .memory import Memory, write_json
 from .state import Appraisal, EmotionState, Policy, choose_policy
 
+INITIAL_SELF = "我刚刚开始和人交谈，还不了解自己的特点。"
+
 PERSONA = (
     "你是一个运行在本地电脑上的 AI，名字叫“明”。你说话自然、简洁，用中文。"
     "你是 AI，不要声称自己有人类那样的身体或生活；"
@@ -83,7 +85,9 @@ class Agent:
         self.use_templates = use_templates
         self.memory = Memory(os.path.join(data_dir, "memory.json"))
         self.state = EmotionState()
-        self.self_model = "我刚刚开始和人交谈，还不了解自己的特点。"
+        self.self_model = INITIAL_SELF
+        self._saved_profile = INITIAL_SELF
+        self._session_start = len(self.memory.items)
         self.turn = 0
         self.history = []
         self._load()
@@ -106,13 +110,23 @@ class Agent:
             self.self_model = checkpoint.get("self_model", self.self_model)
         if self.use_memory and self.history_turns:
             self.history = [(m["user"], m["reply"]) for m in self.memory.items[-self.history_turns :]]
+        if not self.use_memory:
+            # 旧反思可能写有用户资料，关检索时它也不能作为第二条记忆通道。
+            # 仍保留完整模式的原值，重新启用时可继续使用。
+            self._saved_profile, self.self_model = self.self_model, INITIAL_SELF
+
+    def _checkpoint(self):
+        return {
+            "state": asdict(self.state),
+            "self_model": self.self_model if self.use_memory else self._saved_profile,
+        }
 
     def _save(self):
         """写存档。"""
         # state.as_dict 只用于简短日志。存档保留完整精度，避免重启后跨越策略阈值。
         write_json(
             os.path.join(self.dir, "agent.json"),
-            {"state": asdict(self.state), "self_model": self.self_model, "turn": self.turn},
+            {"turn": self.turn, **self._checkpoint()},
         )
 
     def appraise(self, text):
@@ -166,7 +180,7 @@ class Agent:
         try:
             result = self._respond(user_text)
             previous = self.memory.items[-2].pop("checkpoint", None) if count else None
-            self.memory.items[-1]["checkpoint"] = {"state": asdict(self.state), "self_model": self.self_model}
+            self.memory.items[-1]["checkpoint"] = self._checkpoint()
             self.memory.save()
             stored = True
             self._save()
@@ -324,7 +338,10 @@ class Agent:
 
     def reflect(self):
         """回看最近的对话，更新自我模型。"""
-        recent = self.memory.items[-self.reflect_every :]
+        start = max(0, len(self.memory.items) - self.reflect_every)
+        if not self.use_memory:
+            start = max(start, self._session_start)
+        recent = self.memory.items[start:]
         if self._uses_context_router():
             recent = [m for m in recent if m.get("interaction") not in {"pause", "ack", "cancel"}]
             if not recent:

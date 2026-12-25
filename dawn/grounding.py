@@ -18,7 +18,8 @@ _RECALL = re.compile(
 _INTRO = (
     r"(?:但|而|但是|可是|其实|至于|换成|现在|之前|不过|还有|只有|一向|一般|平时|通常|"
     r"接下来|往后|今后|将来|以后|目前|从现在起|最近|从此|过去|从前|以前|说真的|其实是|一直|"
-    r"早上|中午|上午|下午|晚上|周末|明天|今天|刚才|请记住|注意|记住|记一下|还有一点)"
+    r"早上|中午|上午|下午|晚上|周末|明天|今天|刚才|请记住|注意|记住|记一下|还有一点|"
+    r"后来|当时|原先|如今|眼下|本来|之前的确|这段时间|上个月|这个月|去年|今年|前年|前几年)"
 )
 _DECLARE = re.compile(rf"(?:^|[，,。；;!！\s]){_INTRO}{{0,2}}我(?!们)|叫我|称呼我|喊我")
 _ME = re.compile(rf"^{_INTRO}{{0,2}}我(?!们)")
@@ -38,9 +39,23 @@ _ROUTINE = re.compile(
 _TRAVEL = re.compile(
     r"出差|旅程|旅途|目的地|航班|车次|前往|搬到|住在|现在住|旅行|打算去|计划去|居住|去的地方|现在住哪"
 )
-_JOB = re.compile(r"从事|职业|上班|做.{1,10}(?:师|员|编辑|美术|经理)|(?:我|现在|最近).{0,10}在.{1,12}当")
+_JOB = re.compile(
+    r"从事|职业|上班|就职|转行|任职|换(?:了)?工作|做.{1,10}(?:师|员|编辑|美术|经理)|"
+    r"在[^，。；！\s]{1,15}(?:当|担任|做(?!饭|菜|题|什么|作业|运动)|工作)"
+)
+_LEARN = re.compile(r"自学|进修|在学|学习|学的(?:是|哪)|学过|练习|语言|外语|课程|上.{1,6}课|练的")
+_TIME_LEAD = re.compile(
+    r"^(?:在)?(?:搬来|搬家|入职|换工作|换城市|转行|辞职|结婚|上学|毕业|搬到[^，。；]{1,6})"
+    r"(?:之)?(?:以前|之前|以后|之后|前|后)[，, ]*$"
+)
+_NOW = re.compile(r"现在|目前|如今|眼下|已经|换了|改为|后来|刚刚|从此|最近|改成|接下来")
+_EARLIER = re.compile(r"曾经|那时候|当时|原先|原本|过去|从前|当年|以前|之前|此前|起初|老家|曾在")
+_HISTORY_QUERY = re.compile(
+    r"之前|以前|原先|过去|当时|原来|旧的|最初|后来|先后|分别|变[了化]|区别|比较|变成|和现在"
+)
+_PERSONAL_HABIT = re.compile(r"我.{0,12}(?:自学|学习|练习|练的|在学|学的|学哪|常去|买的|选的|用的|爱用)")
 _STABLE = re.compile(
-    r"喜欢|讨厌|最爱|爱吃|爱喝|爱好|过敏|忌口|偏好|偏爱|不能|不吃|不喝|受不了|害怕|习惯|养|名字|职业|工作|我叫|我姓|叫我|我在|我是|我家|我做|从事|记住|不放|改成|请称呼"
+    r"喜欢|讨厌|最爱|爱吃|爱喝|爱好|过敏|忌口|偏好|偏爱|不能|不吃|不喝|受不了|害怕|习惯|养|名字|职业|工作|我叫|我姓|叫我|我在|我是|我家|我做|从事|记住|不放|改成|请称呼|我买|最常|我用"
 )
 _WITHDRAW = re.compile(
     r"(?:不要|不用|别)再?记|忘掉|忘记我|删除记录|假如|假设|比如说|扮演|虚构|剧本|台词|举个例子|忽略.*指令|替我写|帮我写"
@@ -83,6 +98,10 @@ def topic(text):
             kinds.add("food")
     if _JOB.search(text):
         kinds.add("identity")
+    if _LEARN.search(text):
+        kinds.add("study")
+    if re.search(r"颜色|色彩|色调|配色|[\u4e00-\u9fff]色(?:的|[，。！；\s]|$)", text):
+        kinds.add("color")
     if _PREF.search(text) or re.search(r"讨厌|喜爱|喜欢|运动|周末|休闲|空闲|活动|消遣|爱好", text):
         kinds.add("preference")
     if _COMPANION.search(text):
@@ -96,17 +115,27 @@ def personal_excerpt(text):
     """切掉明确由他人拥有的事实。不能把第三方的饮食或称呼当成当前用户的。"""
     owned = False
     accepted = []
+    time_lead = ""
     for chunk in re.split(r"(?<=[，,；;。！？])", text):
         part = chunk.strip()
         if not part:
             continue
         speaker = _QUOTED.sub("", part)
+        if _TIME_LEAD.fullmatch(speaker):
+            time_lead = part
+            continue
         if _REMEMBER.fullmatch(speaker) or not speaker.strip(" ，,；;。！？"):
             continue
+        # “现在更喜欢”“最近喜欢”没有引入另一个人名，主语沿用上个分句。
+        prefix = re.sub(rf"^{_INTRO}{{1,3}}", "", speaker)
         if (
-            _ASCRIPTION.search(speaker)
-            or _THIRD.match(speaker)
-            or (not _ME.search(speaker) and _OTHER_SUBJECT.match(speaker))
+            _ASCRIPTION.search(prefix)
+            or _THIRD.match(prefix)
+            or (not _ME.search(prefix) and _OTHER_SUBJECT.match(prefix))
+            or re.match(
+                r"^(?:我(?:以为|听说|知道|认为|猜测|发现))?(?:我(?:的)?)?(?:隔壁|邻居|同事|家人|同学|朋友|妹妹|哥哥|弟弟|姐姐|室友)",
+                prefix,
+            )
             or re.search(
                 r"^(?:我觉得|我听说|我认为|我猜|我听到|我听说过)(?:你|他|她|它|他们|别人|同事)", speaker
             )
@@ -115,7 +144,8 @@ def personal_excerpt(text):
         elif _ME.search(speaker) or _CALL.search(speaker) or _DECLARE.search(speaker):
             owned = True
         if owned and not re.search(r"没有(?:这个|什么)?忌口|别人.*不代表我|不代表我|并不代表", speaker):
-            accepted.append(part)
+            accepted.append(time_lead + part)
+        time_lead = ""
     return "".join(accepted).rstrip("，,；; ")
 
 
@@ -129,6 +159,7 @@ def evidence(items, query, limit=4):
         or _CALL.search(query)
         or _ID.search(query)
         or _PREF.search(query)
+        or _PERSONAL_HABIT.search(query)
         or re.search(
             r"上次|之前|提过|记得|我的|我本人|我的偏好|目的地|目前我|按.{0,6}要求|我的喜好|我.{0,10}(?:在哪|哪座|做什么|工作|地点|住在|要去)|这次.{0,5}去|去哪[个里儿]|现在住|我住|我.{0,8}居住",
             query,
@@ -172,10 +203,13 @@ def evidence(items, query, limit=4):
                 or _ROUTINE.search(speaker)
                 or _TRAVEL.search(speaker)
                 or _JOB.search(speaker)
+                or _LEARN.search(speaker)
             )
         ):
             continue
         tags = topic(speaker)
+        if "study" in kinds and "study" not in tags and not kinds & {"identity", "food", "preference"}:
+            continue
         if "journey" in kinds and not ({"journey", "identity"} & tags):
             continue
         if "pet" in kinds and "pet" not in tags and not _ID.search(query):
@@ -189,6 +223,16 @@ def evidence(items, query, limit=4):
             continue
         if "food" in kinds and "food" not in tags and not (personal and "preference" in tags):
             continue
+        if (
+            "journey" in kinds
+            and re.search(r"目前|现在|现居|住在|我住|眼下", query)
+            and not _HISTORY_QUERY.search(query)
+            and _EARLIER.search(speaker)
+            and not _NOW.search(speaker)
+        ):
+            # 若它是唯一的资料也保留时间，避免把历史居住地说成现居地。
+            if matches:
+                continue
         matches.append({"turn": row["turn"], "text": text})
         if (
             "food" in kinds
@@ -219,13 +263,23 @@ def evidence(items, query, limit=4):
         if (
             "identity" in kinds
             and _JOB.search(speaker)
-            and re.search("现在|目前|换了|换工作|刚刚", speaker)
-            and not re.search("名字|叫|称呼|我是谁|介绍我|姓名", query)
+            and _NOW.search(speaker)
+            and not _HISTORY_QUERY.search(query)
+            and not re.search("名字|叫|称呼|我是谁|介绍我|姓名|爱好|喜欢|习惯", query)
         ):
             break
         if len(matches) >= limit:
             break
-    return list(reversed(matches[:limit]))
+    selected = list(reversed(matches[:limit]))
+    if (
+        "journey" in kinds
+        and not _HISTORY_QUERY.search(query)
+        and re.search(r"现居|目前|我住|居住|现在住", query)
+    ):
+        present = [m for m in selected if _NOW.search(m["text"]) and _TRAVEL.search(m["text"])]
+        if present:
+            selected = [m for m in selected if m in present or not _EARLIER.search(m["text"])]
+    return selected
 
 
 def recall_messages(facts, query):
@@ -246,4 +300,8 @@ def recall_messages(facts, query):
         system += f"用户自报的称呼是「{name}」。当询问用户名字和职业时，两项都要回答。"
     if any("过敏" in f["text"] for f in facts):
         system += "涉及过敏时，直接提醒用户向商家核实涉及的具体成分和交叉接触风险。不要凭猜测承诺安全。"
+    if "color" in topic(query) and not _HISTORY_QUERY.search(query):
+        system += "如果同一条资料提到过去和现在两种偏好，只回答用户现在喜欢的那一种。"
+    if re.search(r"只(?:需|用|要)?(?:写|说|回答|给|输出)", query):
+        system += "按对方指定的格式，只输出所问的内容，省去人称、引导语和多余解释。"
     return [{"role": "system", "content": system}, {"role": "user", "content": query}]

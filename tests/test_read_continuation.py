@@ -19,7 +19,9 @@ class ReadingChecks(unittest.TestCase):
                 self.assertEqual(read(RESULTS / f"{stem}_key.json"), key)
                 self.assertEqual((RESULTS / f"{stem}.md").read_text(encoding="utf-8"), markdown(key, number))
                 page = reader_html(key, number)
-                public = json.loads(page.partition('<script id="data" type="application/json">')[2].split("</script>")[0])
+                public = json.loads(
+                    page.partition('<script id="data" type="application/json">')[2].split("</script>")[0]
+                )
                 self.assertEqual(public["version"], number)
                 self.assertEqual(len(public["items"]), 24)
                 self.assertNotIn("__CONTEXT_HEADING__", page)

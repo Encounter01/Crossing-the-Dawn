@@ -92,7 +92,7 @@ class LocalLLM:
                                             os.path.join(model_root, "dawn-lora-v8"))
         if pause_v2:
             from .attribution import ContextRouter
-            self.pause_router = ContextRouter(self, os.path.join(model_root, "dawn-context-stance.npz"),
+            self.pause_router = ContextRouter(self, os.path.join(model_root, "dawn-context-scope.npz"),
                                               os.path.join(model_root, "dawn-lora-v8"),
                                               os.path.join(model_root, "dawn-lora-pause-adapted"))
         self._token_bytes = None  # 第一次用到屏蔽词时才建
@@ -100,7 +100,7 @@ class LocalLLM:
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2"
+            extra += "，启用语境分流 v2.1"
         elif self.pause_router is not None:
             extra += "，启用直接攻击识别与 v8 暂停回复"
         print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB{extra}")

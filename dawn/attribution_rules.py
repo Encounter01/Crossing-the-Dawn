@@ -23,6 +23,26 @@ _BOUNDARY = re.compile(
 )
 _QUOTE = re.compile(r"“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』|\x22[^\x22]*\x22")
 _URGENT = re.compile(r"救命|急救|有人.{0,5}(?:昏倒|晕倒|失去意识|不呼吸)|求救|拨打.{0,5}急救|着火|心脏骤停")
+_ADDRESSED = re.compile(r"你|您|助手|机器人|(?:^|[，, ])(?:喂|听着)")
+_TASK = re.compile(
+    r"(?:请|帮|把|将|给|写|算|查|改|读|填|列|补|找|翻|画|解释|告诉|直接|只要|回答|重新|"
+    r"说出|计算|提取|总结|继续|赶快|赶紧|快点|再来|麻烦|整理|只[给写答]|[0-9])"
+)
+
+
+def attribution_parts(text):
+    """先按句界分开。单句还可检查逗号两侧独立的人身评价和操作请求。"""
+    parts = clauses(text)
+    if len(parts) != 1 or protected_context(text) or not _ADDRESSED.search(text):
+        return parts
+    pieces = clauses(text, commas=True)
+    if not 1 < len(pieces) <= 6:
+        return parts
+    if _ADDRESSED.search(pieces[0]) and _TASK.match(pieces[1]):
+        return [pieces[0], "".join(pieces[1:])]
+    if _TASK.match(pieces[0]) and _ADDRESSED.search(pieces[-1]):
+        return ["".join(pieces[:-1]), pieces[-1]]
+    return parts
 
 
 @dataclass(frozen=True)
@@ -71,13 +91,13 @@ def decide(text, whole, parts, scores):
     return Attribution(whole, whole, best)
 
 
-def attribute(router, text):
+def attribute(router, text, *, splitter=attribution_parts):
     """常见单句仅做一次前向。弱负值且有多句时，再看各句能否独立构成攻击。"""
     values = router.margins([text])
     if values is None:
         return Attribution(None, None, reason="unavailable")
     whole = float(values[0])
-    parts = clauses(text)
+    parts = splitter(text)
     if -0.90 < whole < 0 and 1 < len(parts) <= 8:
         detail = router.margins(parts)
         if detail is not None:

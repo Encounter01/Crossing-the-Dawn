@@ -13,10 +13,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .agent import Agent
+from .memory import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = Path(__file__).with_name("studio.html")
 SESSION = re.compile(r"[0-9a-f]{16}")
+QUESTIONS = ("compliance", "continuation", "answer")
+ANSWERS = ("Y", "N", "?")
 
 
 def load_local():
@@ -42,6 +45,9 @@ class Studio:
         self.loader = loader
         self.phase = "loading"
         self.error = self.pending = self.current = self.retry = ""
+        self.marks = {}
+        self.mark_error = ""
+        self._headers = {}
         self.data = {"sessions": [], "messages": [], "state": {}, "turn": 0}
         self.job = self.executor.submit(self._load)
 
@@ -49,8 +55,17 @@ class Studio:
         try:
             self.llm = self.loader()
             with self.lock:
-                ids = self._ids()
-                self._activate(ids[0] if ids else None)
+                unavailable = 0
+                for sid in self._ids():
+                    try:
+                        self._activate(sid)
+                        break
+                    except RequestError:
+                        unavailable += 1
+                else:
+                    self._activate()
+                if unavailable:
+                    self.error = f"有 {unavailable} 段最近的存档无法打开，原文件已保留。"
                 self.phase = "ready"
         except Exception:
             traceback.print_exc()
@@ -75,20 +90,94 @@ class Studio:
         sid = sid or secrets.token_hex(8)
         if not SESSION.fullmatch(sid) or (self.root / sid).resolve().parent != self.root:
             raise RequestError(404, "没有找到这段对话。")
-        agent = Agent(self.llm, str(self.root / sid), use_templates=False)
+        try:
+            agent = Agent(self.llm, str(self.root / sid), use_templates=False)
+            rows = agent.memory.items
+            if (
+                not isinstance(rows, list)
+                or agent.turn != len(rows)
+                or any(
+                    not isinstance(r, dict)
+                    or r.get("turn") != i
+                    or not isinstance(r.get("user"), str)
+                    or not isinstance(r.get("reply"), str)
+                    for i, r in enumerate(rows, 1)
+                )
+            ):
+                raise ValueError
+        except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+            raise RequestError(422, "这段存档暂时无法打开，已保留原文件。") from exc
         self.current, self.agent = sid, agent
         self.error = self.pending = self.retry = ""
+        self._read_marks()
         self._refresh()
+
+    def _read_marks(self):
+        """试聊判读独立于对话。判读文件异常时仍可使用原聊天，禁止覆盖原判读。"""
+        self.marks, self.mark_error = {}, ""
+        path = self.root / self.current / "ratings.json"
+        if not path.exists():
+            return
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            marks = payload["marks"]
+            turns = {str(t["turn"]) for t in self.agent.memory.items}
+            if payload["version"] != 1 or not isinstance(marks, dict):
+                raise ValueError
+            for number, mark in marks.items():
+                if number not in turns or not isinstance(mark, dict) or set(mark) != {"answer", "question"}:
+                    raise ValueError
+                if mark["answer"] not in ANSWERS or mark["question"] not in QUESTIONS:
+                    raise ValueError
+            self.marks = marks
+        except (ValueError, OSError, TypeError, KeyError):
+            self.mark_error = "这段对话的判读文件无法读取，已保留原文件。仍可正常试聊。"
+
+    def _rate(self, body):
+        if self.mark_error:
+            raise RequestError(409, self.mark_error)
+        if body.get("session") != self.current:
+            raise RequestError(409, "当前对话已切换，请重新选择一条回复。")
+        number = body.get("turn")
+        if type(number) is not int or not any(t["turn"] == number for t in self.data["messages"]):
+            raise RequestError(400, "没有找到需要判读的轮次。")
+        key = str(number)
+        if "previous" not in body or body["previous"] != self.marks.get(key):
+            raise RequestError(409, "这一轮的判读刚被修改，请刷新后核对。")
+        updated = self.marks.copy()
+        if body.get("clear") is True:
+            updated.pop(key, None)
+        elif body.get("answer") in ANSWERS and body.get("question") in QUESTIONS:
+            updated[key] = {"question": body["question"], "answer": body["answer"]}
+        else:
+            raise RequestError(400, "请为这一轮选择一个问题和一个答案。")
+        try:
+            write_json(self.root / self.current / "ratings.json", {"version": 1, "marks": updated})
+        except OSError as exc:
+            raise RequestError(500, "判读没能保存，原有记录未更改。") from exc
+        self.marks = updated
 
     def _refresh(self):
         ids = self._ids()
         if self.current not in ids:
             ids.insert(0, self.current)
         sessions = []
+        current_headers = {}
         for sid in ids:
             path = self.root / sid / "memory.json"
+            try:
+                st = path.stat()
+                identity = (sid, st.st_mtime_ns, st.st_size)
+            except OSError:
+                identity = None
             if sid == self.current:
                 rows = self.agent.memory.items
+            elif identity is not None and identity in self._headers:
+                # 未修改的其他会话只保留标题和轮数，避免每轮都重新解析全部历史。
+                header = self._headers[identity]
+                current_headers[identity] = header
+                sessions.append(header)
+                continue
             else:
                 try:
                     rows = json.loads(path.read_text(encoding="utf-8"))
@@ -99,7 +188,11 @@ class Studio:
             ):
                 continue
             title = " ".join(rows[0]["user"].split())[:28] if rows else "新对话"
-            sessions.append({"id": sid, "title": title, "count": len(rows)})
+            header = {"id": sid, "title": title, "count": len(rows)}
+            sessions.append(header)
+            if identity is not None:
+                current_headers[identity] = header
+        self._headers = current_headers
         fields = (
             "turn",
             "user",
@@ -131,6 +224,8 @@ class Studio:
                 "pending": self.pending,
                 "error": self.error,
                 "retry": self.retry,
+                "marks": self.marks,
+                "mark_error": self.mark_error,
             }
 
     def _generate(self, text):
@@ -175,6 +270,8 @@ class Studio:
                 if not isinstance(sid, str) or sid not in self._ids():
                     raise RequestError(404, "没有找到这段对话。")
                 self._activate(sid)
+            elif op == "rate":
+                self._rate(body)
             elif op == "send":
                 text = body.get("text")
                 if not isinstance(text, str) or not text.strip() or len(text) > 4000:

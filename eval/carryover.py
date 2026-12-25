@@ -49,8 +49,10 @@ def validate(data, partial=False):
     _, digest = inputs()
     expected = list(schedule())
     rows = data["rows"]
-    if data["input_sha256"] != digest or len(rows) > len(expected) or (
-        not partial and len(rows) != len(expected)
+    if (
+        data["input_sha256"] != digest
+        or len(rows) > len(expected)
+        or (not partial and len(rows) != len(expected))
     ):
         raise ValueError("测试文件变化或结果不完整")
     matched = {f: {} for f in FAMILIES}

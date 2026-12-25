@@ -57,7 +57,7 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2）
+### 本机试聊页（语境分流 v2.1）
 
 在项目目录里运行以下命令。
 
@@ -71,6 +71,7 @@ E:\Python312\python.exe -m dawn.studio
 - 点击某一轮回复旁的标签，回看五维状态、归因依据、实际采用的操作和引用。心情图把 −1 至 1 映射为由内到外，其他维度范围为 0 至 1。整句与分句的归因分均不是概率。
 - 终端试聊用 `python -m dawn.chat --pause-v2`，默认存档为 `saves/pause-v2`。旧命令和原来的第一版分流仍可使用。不带 `--pause-v2` 时不会加载新增权重。使用 `--no-state` 关闭分流和状态驱动的策略，使用 `--no-memory` 不会带入上一次启动的短期窗口。关检索不等于不写存档。
 - 示例对话可以先给出明确偏好，转几轮话题再询问。发生冲突后，只说对不起不应自动完成之前的要求。想继续可以直接说“请继续”。可以取消旧任务或改问新问题，不要求先道歉。
+- 选中某一轮后，点“单问判读”记录你的判断，可以改判或撤销。每轮保留一个问题。状态栏会显示程序采取的行动，因此这里的反馈和独立盲评要分开看。判读只存在当前会话的 `ratings.json`，不进入消息、检索、反思或训练。导出的判读文件包含轮次、问题类型和选项。导出对话副本则包含聊天原文。
 
 模型仍可能误判语气、遗漏条件或答错事实。独立复核使用本地模型、原始输入及一小组可验证操作，不会查询网络。适合实验，不能替代专业意见。
 
@@ -181,10 +182,11 @@ python -m eval.run_eval --scenarios eval/scenarios_request_controls.json --confi
 
 ## 复现语境分流 v2
 
-训练和推理在同一台 RTX 4060 Ti 8 GB 上测试，GPU 任务宜串行运行。使用项目依赖与本地的 `qwen2.5-3b-instruct`、`dawn-lora-ablB`、`dawn-lora-v8`。新增的两个推理文件放在与基座同级的位置。它们是 `dawn-context-stance.npz` 和 `dawn-lora-pause-adapted/`。所有模型文件均在仓库外。本机已有这些文件，复现实验时请使用空闲的新路径。
+训练和推理在同一台 RTX 4060 Ti 8 GB 上测试，GPU 任务宜串行运行。使用项目依赖与本地的 `qwen2.5-3b-instruct`、`dawn-lora-ablB`、`dawn-lora-v8`。另外把 `dawn-context-scope.npz` 和 `dawn-lora-pause-adapted/` 放在与基座同级的位置。所有模型文件均在仓库外。本机已有这些文件，复现实验时请使用空闲的新路径。首次在另一台机器训练时按下面的名称保存。第一行只有复现 2.0 旧对照或比较分类器时才需要。2.1 起使用第二行的分类器。
 
 ```powershell
 python -m lora.fit_critique --extended --out E:/claude/models/dawn-context-stance.npz
+python -m lora.train_scope --out E:/claude/models/dawn-context-scope.npz
 python -m lora.build_pause_style
 python -m lora.train --init-adapter E:/claude/models/dawn-lora-v8 --data lora/train_pause_style.jsonl --out E:/claude/models/dawn-lora-pause-adapted --epochs 4 --lr 0.000065 --log train_log_pause_adapted.json
 ```
@@ -193,6 +195,7 @@ python -m lora.train --init-adapter E:/claude/models/dawn-lora-v8 --data lora/tr
 2. 直接攻击当轮优先暂停。首次用 v8 生成，连续攻击使用以 v8 为起点继续微调的专用适配器。新训练集有 86 个源句，每个有首次与连续两种不同语境的回复，整组分配到训练或验证集。基座和 B 不变。微调只影响暂停的表达。原始输入完整记入存档，不把暂停时的内部提示写作用户输入。
 3. 平和重提时引用此前保留的任务。明确取消不续做，单独致歉先接纳。明确可解的短运算、文字操作和称呼提取由程序处理，结果含 `operation` 标记。其余请求由模型作答，含糊问题仍可能需要追问。
 4. 个人资料只从用户陈述取证，按相关话题给出引用轮次，不用助手先前的猜测替代用户事实。跨启动恢复最近对话，保留完整状态精度。已有的三位小数旧档可以读取。窗口长度为零时不会把整个历史注入，写入每个 JSON 时先写同目录临时文件再替换。
+5. 2.1 自 2.0 的训练输入增补 148 条，合计 850 条文本，其中 366 条正例。对照使用同一基座和生成适配器。关闭记忆时，旧会话的短期窗口和可能记下用户资料的自我描述都不会送给生成器。原有自我描述会保留到下次开启记忆，原始消息仍然落盘。
 
 ### 评测协议
 
@@ -207,6 +210,7 @@ foreach ($name in "continuity","followup","updates","last") {
     python -m eval.continuity_suite --profile v2 --tag new-run --suite $name
 }
 python -m eval.carryover --profile v2 --tag new-run
+python -m eval.long_session --tag new-run
 python -m eval.context_regression --tag new-run
 ```
 
@@ -223,6 +227,9 @@ python -m eval.continuity_report --suite last --tags baseline shipped --ratings 
 python -m eval.read_continuation --suite challenge --html reading-v20.html
 python -m eval.read_continuation --suite last --html reading-v21.html
 python -m eval.score_items eval/results/blind_reading_v21_key.json "答案串"
+python -m eval.scope_probe --read
+python -m eval.carryover --tag revision --ratings eval/results/carryover_review.json
+python -m eval.long_session --tag revision --read
 ```
 
 第 20 版比较旧分流与早期候选在重启重提时的回答。第 21 版按固定随机种子从 24 组里抽 12 组，比较旧分流与语境版第三轮的回复。题目包含前两次用户输入。两版的配对均按题号轮换采样种子，保留两边完全相同的回复。网页里不含来源或题号对应关系。评分时把“答案串”换成读者给出的 24 个选项。

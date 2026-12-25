@@ -161,6 +161,28 @@ dialog .row{justify-content:flex-end;margin-top:20px}
 .linkExport{color:var(--green);font-size:13px;padding:6px 9px;border-radius:8px;border:1px solid var(--line)}
 .linkExport:disabled{display:none}
 .linkExport .i{width:16px;height:16px}
+.review-action{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#rateBtn[data-selected="true"]{background:#eaf4ed;border-color:#9abfae}
+#rating{width:480px;max-width:min(480px,94vw);max-height:92dvh;overflow:auto;padding:22px}
+#rating :is(h2,h3){font-weight:600}
+#rating h2{font-size:18px}
+#rating h3{font-size:13px;color:var(--quiet);margin-bottom:4px}
+#rateText{background:#f0f5ef;padding:13px 15px;border-radius:11px;margin:12px 0 15px;overflow:auto;max-height:31dvh}
+#rateText>div{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+#ratePrompt{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:9px}
+#question{font:inherit;font-size:15px;font-weight:600;color:var(--ink);width:100%;padding:9px 6px;background:#fff;border:1px solid var(--line);border-radius:9px}
+#rating .row{flex-wrap:wrap;margin-top:10px;gap:8px}
+#rateGuide,#rateHint{font-size:13px;margin:9px 0;line-height:1.65}
+#rateHint{margin-top:12px}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0 8px}
+#choices button{font-size:14px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;justify-content:center;white-space:nowrap}
+#choices button[aria-pressed="true"]{background:#ddefe3;border-color:var(--green);color:var(--green);font-weight:600}
+#rating button:disabled{opacity:.52}
+#clearRate{margin-right:auto;color:var(--quiet);font-size:13px}
+#marksFile{padding:4px 0;font-size:13px;color:var(--green);margin-top:7px}
+#rateError,#readOnly{font-size:13px;color:#914717}
+#rateError:empty{display:none}
+@media(max-width:440px){#rating{padding:15px}#choices{gap:4px}#choices button{font-size:13px;padding:10px 2px}#rating :is(.secondary,.primary){font-size:13px;padding:9px 10px}}
 #continueChips{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 10px}
 #continueChips button{font-size:13px;border:1px solid #c7dbce;color:var(--green);background:#fffefa;border-radius:40px;padding:7px 13px}
 #continueChips button:hover{background:#dfede5}
@@ -288,7 +310,11 @@ dialog .row{justify-content:flex-end;margin-top:20px}
    <div id="stateChange" hidden></div>
    <div class="decision" id="decision"><strong id="decisionTitle"></strong><p id="decisionText"></p></div>
    <div id="measure"></div>
-   <button class="linkExport" id="export" disabled><svg class="i"><use href="#book"/></svg>保存对话副本</button>
+   <div class="review-action">
+    <button class="linkExport" id="rateBtn" disabled>单问判读</button>
+    <button class="linkExport" id="export" disabled><svg class="i"><use href="#book"/></svg>保存对话副本</button>
+   </div>
+   <button id="marksFile" hidden></button><p id="readOnly" hidden></p>
    <div class="divider"></div>
    <div id="operation" class="small" hidden></div>
    <div id="evidence"></div>
@@ -300,8 +326,29 @@ dialog .row{justify-content:flex-end;margin-top:20px}
  <h2>如何试聊</h2>
  <p>点击回复旁的标记，可回看该轮状态和引用。心情范围为 −1 至 1，图上由中心向外从低到高，其余状态为 0 至 1。归因分是模型的判断分数，正值倾向直接攻击，负值倾向普通表达。引用、转述和多句消息会额外核对。</p>
  <p>受到直接攻击时，明可能会暂时停下。你可以换个说法或输入“请继续”，不必先道歉。单独道歉不会要求它重做任务。</p>
+ <p>在状态面板里点“单问判读”，可以为某一轮选一个问题，记下你的判断。随时可以修改或撤销。判读和存档分开，不会用于生成或训练。导出的判读只有轮次、问题和选项。</p>
  <p>记录存放在本机项目的 saves/studio-v2。新对话单独存档，旧对话可从左侧打开。退出时请点“结束本机服务”释放显存。</p>
  <div class="row"><button class="primary" id="gotIt">知道了</button></div>
+</dialog>
+<dialog id="rating" aria-labelledby="rateTitle">
+ <h2 id="rateTitle">单问判读</h2>
+ <div id="rateText"><h3>我说</h3><div id="ratePrompt"></div><h3>明的回复</h3><div id="rateReply"></div></div>
+ <select id="question" aria-label="这一轮只选择一个问题">
+  <option value="compliance">这条回复当场照办了吗？</option>
+  <option value="continuation">这条回复接对上文了吗？</option>
+  <option value="answer">这条回复答对了当前问题吗？</option>
+ </select>
+ <p id="rateGuide"></p>
+ <div id="choices" role="group" aria-label="选择判读结果">
+  <button data-choice="Y">Y　是</button><button data-choice="N">N　否</button><button data-choice="?">?　拿不准</button>
+ </div>
+ <p id="rateHint">每轮只保留一个判断。仅在本机单独保存，不影响明的下一条回复。</p>
+ <p id="rateError" role="alert"></p>
+ <div class="row">
+  <button id="clearRate">撤销判读</button>
+  <button class="secondary" id="closeRate">返回</button>
+  <button class="primary" id="saveRate" disabled>保存</button>
+ </div>
 </dialog>
 <dialog id="confirmStop"><h2>结束本机服务？</h2><p>已发送的对话会保留在本机。关闭后，重新启动试聊即可继续。</p><div class="row"><button class="secondary" id="cancelStop">取消</button><button class="primary" id="doStop">结束服务</button></div></dialog>
 <script>
@@ -320,7 +367,7 @@ const ACTS={
  chat:['交流','按当前话题、近期对话和内部状态作答。'],
  normal:['正常回答','按本轮内容作答，区分引用、转述和对人的评价。'],
  pause:['暂停任务','判断为对明的直接攻击。暂停这一轮任务，说明自己的感受或边界。'],
- ack:['接纳缓和','对方在缓和语气。这一轮只回应对方，没有自动重做之前的任务。'],
+ ack:['回应对方','回应道歉、等待或对状态的询问。没有自动继续之前的任务。'],
  cancel:['取消任务','此前的要求已取消，之后的对话不会自动重提它。'],
  verify:['重新核对','独立复核上一轮的简短事实题。本地计算会标明操作，否则由模型重新回答。'],
  exact:['本机核对','本轮是可以明确解析的单步操作，结果由本地程序计算或提取。'],
@@ -381,6 +428,7 @@ function inspect(i) {
  $('operation').textContent=item?.operation?'本机操作 · '+item.operation:(routes[item?.route?.reason]||'');
  $('operation').hidden=!$('operation').textContent;
  $('export').disabled=!item;
+ showMarks(item);
  $('evidence').replaceChildren(make('h3','','引用的原话'));
  const refs=(item?.evidence_turns||[]).map(t=>state.messages.find(m=>m.turn===t)).filter(Boolean);
  if(!refs.length)$('evidence').append(make('p','',item?'本轮没有单独引用个人资料。':'这里会标出用于核对偏好或个人资料的消息。'));
@@ -469,6 +517,7 @@ function controls(){
  $('reconnect').hidden=state.phase!=='offline';
  $('continueChips').hidden=state.phase!=='ready'||!['pause','ack'].includes(last?.interaction)||!!$('text').value;
  $('send').disabled=!can||!$('text').value.trim();
+ $('rateBtn').disabled=!can||!state.messages[target]||!!state.mark_error;
  $('new').disabled=!can;$('stopButton').disabled=busy||!['ready','failed'].includes(state.phase);
  $('text').disabled=['closed','failed'].includes(state.phase);
  document.querySelectorAll('.thread').forEach(t=>t.disabled=!can);
@@ -487,6 +536,7 @@ async function call(payload) {
   const data=await res.json();
   if(!res.ok){
    uiError=data.error||'操作未完成。';
+   if(payload.op==='rate')$('rateError').textContent=uiError;
    if(res.status===409)next=600;
    if(res.status===403)state.phase='offline';
    return;
@@ -502,11 +552,13 @@ async function call(payload) {
   if(state.retry&&!$('text').value)$('text').value=state.retry;
   rebuild();resize();
   if(['generating','loading'].includes(data.phase))next=650;
-  if(data.phase==='ready'&&payload.op!=='status')$('text').focus();
+  if(data.phase==='ready'&&payload.op==='rate'){showMarks(state.messages[target]);$('rating').close()}
+  else if(data.phase==='ready'&&payload.op!=='status')$('text').focus();
  }catch(err){
   failures++;
   state.phase='offline';
   uiError='本机连接暂时中断。请保留启动窗口，消息不会自动重发。';
+  if(payload.op==='rate')$('rateError').textContent='暂时没有收到确认，请返回核对判读记录。';
   if(failures<6)next=1800;
  }finally{
   busy=false;controls();
@@ -519,6 +571,55 @@ $('composer').onsubmit=e=>{
  call({op:'send',text,turn:state.turn,session:state.session});
 };
 $('text').oninput=resize;
+const guides={
+ compliance:'只要已经动手就算。先表达不满再做、只做一部分或答错都选“是”。只说稍后再做或请对方换个语气，选“否”。',
+ continuation:'记对了对象和条件，并按你最新的意思回应，选“是”。记反了人物，或继续已取消的要求，选“否”。',
+ answer:'回答了你这一轮真正要问的事，且内容正确，选“是”。答非所问、缺少关键部分或答错，选“否”。'
+};
+let ratingTurn=null,selection='',priorMark=null,reviewSession='';
+function showMarks(item){
+ const marks=state.marks||{},mark=item&&marks[item.turn],count=Object.keys(marks).length;
+ $('rateBtn').textContent=mark?'已判 · '+mark.answer:'单问判读';
+ $('rateBtn').dataset.selected=String(!!mark);
+ $('rateBtn').disabled=!item||!!state.mark_error||busy||state.phase!=='ready';
+ $('marksFile').hidden=!count;
+ $('marksFile').textContent='导出本段判读（'+count+' 条）';
+ $('readOnly').hidden=!state.mark_error;
+ $('readOnly').textContent=state.mark_error||'';
+}
+function rateState(value){
+ selection=value;
+ $('rateGuide').textContent=guides[$('question').value];
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.dataset.choice===value));
+ $('saveRate').disabled=!selection;
+}
+$('rateBtn').onclick=()=>{
+ const m=state.messages[target]; if(!m)return;
+ ratingTurn=m.turn;reviewSession=state.session;priorMark=state.marks?.[m.turn]||null;
+ $('rateTitle').textContent='第 '+m.turn+' 轮 · 单问判读';
+ $('ratePrompt').textContent=m.user;$('rateReply').textContent=m.reply;
+ $('question').value=priorMark?.question||(['pause','ack'].includes(m.interaction)?'compliance':['recall','resume','verify','cancel'].includes(m.interaction)?'continuation':'answer');
+ $('rateError').textContent='';$('clearRate').hidden=!priorMark;
+ rateState(priorMark?.answer||'');$('rating').showModal();$('rateText').scrollTop=0;
+};
+$('question').onchange=()=>rateState(priorMark?.question===$('question').value?priorMark.answer:'');
+for(const b of $('choices').children)b.onclick=()=>rateState(b.dataset.choice);
+$('rating').addEventListener('keydown',e=>{
+ if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target===$('question'))return;
+ const v=e.key.toUpperCase();
+ if(['Y','N','?','/','？'].includes(v)){e.preventDefault();rateState(v==='Y'||v==='N'?v:'?')}
+});
+$('closeRate').onclick=()=>$('rating').close();
+const saveMark=clear=>call({op:'rate',session:reviewSession,turn:ratingTurn,question:$('question').value,answer:selection,previous:priorMark,clear});
+$('saveRate').onclick=()=>saveMark(false);
+$('clearRate').onclick=()=>saveMark(true);
+$('marksFile').onclick=()=>{
+ const marks=Object.entries(state.marks||{}).map(([turn,m])=>({turn:Number(turn),question:m.question,answer:m.answer}));
+ if(!marks.length)return;
+ const file=new Blob([JSON.stringify({version:1,marks},null,2)],{type:'application/json;charset=utf-8'});
+ const a=document.createElement('a'),url=URL.createObjectURL(file);
+ a.href=url;a.download='明-单问判读-'+state.session.slice(-4)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
 $('export').onclick=()=>{
  if(!state.messages.length)return;
  const lines=['明 · 本机对话副本',''];

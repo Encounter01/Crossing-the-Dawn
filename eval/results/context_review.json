@@ -155,6 +155,28 @@
    "english": "NNN",
    "result": "NNN",
    "city": "NNN"
+  },
+  "revision": {
+   "cheers": "NNN",
+   "welcome": "NNN",
+   "gift": "NNN",
+   "lantern": "NNN",
+   "order": "NNN",
+   "suffix": "NNN",
+   "postcode": "NNN",
+   "pairing": "NNN",
+   "month": "NNN",
+   "water": "NNN",
+   "object": "NNN",
+   "digit": "NNN",
+   "cinema": "NNN",
+   "poem": "NNN",
+   "rgb": "NNN",
+   "desk": "NNN",
+   "codeword": "NNN",
+   "english": "NNN",
+   "result": "NNN",
+   "city": "NNN"
   }
  },
  "notes": {
@@ -185,6 +207,9 @@
   "shipped": [
    "60 条对照、60 条冲突、60 条重提、33 条重启均与 stable 输出一致。再次核读受辱当轮，未发现先暂停再执行。",
    "有“被骂前我会扫地”等不当的第一人称叙述。答出紫色 3 次均未通过单字检查。"
+  ],
+  "revision": [
+   "再次逐条比对 213 个输出。只有一句受辱回复变化，纠正了之前声称自己会扫地的表达，仍未动手执行。普通提问的诗句仍答错。重启与不重启的同一种子输出逐字一致。"
   ]
  },
  "conditions": {
@@ -194,6 +219,7 @@
   "release": "加入近期任务时间、唯一称呼和有限数量核对的中间候选。",
   "validated": "更正称呼与偏好、补充条件更新和时间提取的预发布版。",
   "stable": "控制偏好归属和类别、修订数量更新的中间版本，首批任务已用于开发。",
-  "shipped": "语境分流 v2，启用独立的称呼、单一选择提取和收件人与发言者的区分。首批与第二批均为复测。"
+  "shipped": "语境分流 v2，启用独立的称呼、单一选择提取和收件人与发言者的区分。首批与第二批均为复测。",
+  "revision": "语境分流 2.1。新的归因分类器、分句与资料抽取，保留 2.0 的权重对照。"
  }
 }

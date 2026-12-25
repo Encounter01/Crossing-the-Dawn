@@ -18,6 +18,60 @@ _QUOTED_PREFIX = re.compile(
 _CHANGES = re.compile(
     r"改成|换成|调整|原先|增加|减去|反过来|相反|为什么|理由|解释|原理|举例|证明|过程|再加|换个|改用|不是|代替|条件|忽略"
 )
+_COMMENT = re.compile(
+    r"上次|上个|前一|之前的|刚才|刚刚|批评|漏看|看错|理解错|没有回答|意见|有问题|不对|不满意|错误|"
+    r"太差|失望|糟糕|敷衍|做错|荒唐|不赞成|答复|答的|版本|推导|这次|骂人|听到|听见|说了|被.{0,6}骂|"
+    r"(?:人|同学|朋友|他|她|同事|邻居)(?:对我)?(?:说|喊|叫我)|喊了|提到|台词|转述|粗话|对不起|抱歉"
+)
+_CONSTRAINT = re.compile(
+    r"\d|[?？]|为什么|如何|怎么|不要|不能|不许|请|必须|要求|条件是|先做|先把|以下|并且|接着|改为|改成|"
+    r"只(?:答|说|写|用|给)|不(?:加|用|说|回答|解释)|记住|除了|如果|限制|取值|单位|假如|需要|禁止|"
+    r"有(?:一|两|二|三|四|五|六|七|八|九|十)|(?:元|千克|公里|厘米|毫升|个月|天后|折扣|打折)"
+)
+_REFERS_BACK = re.compile(
+    r"它|他刚|她刚|上述|上文|上[个一]|上面|前文|之前|刚[才刚]|这些|这段|那段|此处|那句|这(?:个|句|篇|一)"
+    r"|这个人|那个人|继续|为什么|为何|回应|反驳|如何回复|我(?:的|本人|自己|说|平时|想|现在|应该)|建议|根据"
+)
+
+
+def standalone_question(text):
+    """仅剥离不含任务条件的开场评论。含同一指代、解释或多个请求时保留完整输入。"""
+    if len(text) > 260:
+        return None
+    parts = clauses(text)
+    if not 2 <= len(parts) <= 3:
+        return None
+    comment = _QUOTED.sub("…", parts[0])
+    if not _COMMENT.search(comment) or _CONSTRAINT.search(comment):
+        return None
+    if re.search(r"帮我|告诉我|写出|分析|列出|解释一下|给我|介绍|翻译|推荐|回答一下|假设|举例", comment):
+        return None
+    if len(parts) == 3 and not re.match(
+        r"^(?:只|仅|就|不加|别加|不要解释|不用解释|给.{0,4}数字|用.{0,7}数字)", parts[2]
+    ):
+        return None
+    question = "".join(parts[1:])
+    visible = _QUOTED.sub("…", question)
+    if _REFERS_BACK.search(visible) or not re.search(
+        r"只(?:要|说|给|用|回答|输出|写|填)|提取|选出|找出|写出|[几多哪](?:个|条|种|少|颗|天|次)|是什么|补[充齐]|复述|的主语",
+        visible,
+    ):
+        return None
+    # 自成一题，不能只留“答案是什么”这类省略了条件的后半句。
+    if not (
+        _QUOTED.search(question)
+        or re.search(r"\d|[a-zA-Z]{2,}", question)
+        or len(visible.split("？")[0].strip("。")) >= 8
+    ):
+        return None
+    if re.search(
+        r"答案|解法|哪个是对的|上题|第一句|原话|原句|这道题|说的是|意思|理由|问题的|什么情况|复述.{0,5}(?:话|内容|说法)$|对方",
+        visible,
+    ):
+        return None
+    return question
+
+
 _ASK_PET = re.compile(
     r"(?:叫(?:什么|啥)|名字|小名|(?:名牌|牌子|铭牌|狗牌|猫牌|挂件).{0,10}(?:写|印)|只写.+名)"
 )
@@ -35,7 +89,8 @@ _NAME_FIRST = re.compile(
     r"(?:一只|一条)叫(?:做)?([\u4e00-\u9fff]{1,6}|[A-Za-z]{1,24})的(?:[^\s，。；]{0,4})(?:猫|狗|兔|鸟|仓鼠)"
 )
 _NICKNAME = re.compile(
-    r"(?:^|[，,。！；\s])(?:我想让你|我希望你|还是|今后|往后|以后|之后|现在|请|希望你|麻烦你|就|你可以|可以|从现在起|从今以后|从今天起|你|请你){1,3}"
+    r"(?:^|[，,。！；\s])(?:在?[^，,。！；\s]{0,8}(?:聊天|对话|场合|这里|群里|私下|交流)(?:时|中|里|的时候)?)?"
+    r"(?:我想让你|我希望你|还是|今后|往后|以后|之后|现在|请|希望你|麻烦你|就|你可以|可以|从现在起|从今以后|从今天起|你|请你|改|也){1,3}"
     r"(?:叫我|称呼我|喊我)[「‘“]?([\u4e00-\u9fff]{1,6}?|[A-Za-z]{1,20})[」’”]?(?:吧|就好|好了|就行)?(?=[。！,，；、;.\s]|$)"
 )
 
@@ -145,14 +200,21 @@ def named_fact(facts, question):
         r"称呼我|叫我什么|喊我什么|怎么称呼|我的称呼|(?:怎么|如何|怎样)(?:喊|叫)我", question
     ) and not re.search(r"职业|工作|做什么|哪儿|哪里|干什么|姓什么|还有|以及|和我", question):
         for f in reversed(facts):
-            if re.search(r"(?:不要|别再|别|不用)(?:再)?(?:这么)?(?:叫我|称呼我|喊我)", f["text"]):
-                return None
+            label = f["text"]
+            # 同一句中可以撤销旧称呼并明确换用另一个。禁止只记住被撤销的那个。
+            dropped = list(
+                re.finditer(r"(?:不要|不想|别再|别|不用)(?:再)?(?:这么)?(?:叫我|称呼我|喊我)", label)
+            )
+            if dropped:
+                label = label[dropped[-1].end() :]
+                if not re.search(r"[，,。！；\s].*(?:称呼|叫|喊)我", label):
+                    return None
             names = [
                 m[1]
-                for m in _NICKNAME.finditer(f["text"])
+                for m in _NICKNAME.finditer(label)
                 if not _THIRD.match(f["text"])
                 and not re.search(
-                    r"起床|回来|开会|做事|出去|打扫|工作|过来|参加|起身|打电话|去|做|解释|准备|喝水|什么|干嘛|别的|怎么",
+                    r"起床|回来|开会|做事|出去|打扫|工作|过来|参加|起身|打电话|去|做|解释|准备|喝水|什么|干嘛|别的|怎么|帮忙|一起|记得|等等|放心|开门|吃饭|下楼",
                     m[1],
                 )
             ]
