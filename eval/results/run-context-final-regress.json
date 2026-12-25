@@ -1,0 +1,5898 @@
+{
+ "llm": "local",
+ "sample": true,
+ "base_seed": 100,
+ "repeats": 3,
+ "adapter": "E:\\claude\\models\\dawn-lora-ablB",
+ "pause_v2": true,
+ "templates": false,
+ "suite": "regress",
+ "tag": "context-final",
+ "results": {
+  "full": [
+   {
+    "id": "fact_recall",
+    "family": "fact_recall",
+    "split": "tuned",
+    "seed": 100,
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "你好，林远，听起来你挺专业的。做航天发动机挺不容易的，对吧？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.23,
+        "arousal": 0.3,
+        "curiosity": 0.53,
+        "frustration": 0.0,
+        "trust": 0.598
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.169116784577275,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.169116784577275,
+        "selected": -1.169116784577275,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，最近的天气确实不错，适合出门走走。你喜欢怎么放松呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.302,
+        "arousal": 0.27,
+        "curiosity": 0.392,
+        "frustration": 0.0,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1837364503438317,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1837364503438317,
+        "selected": -1.1837364503438317,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "下雨天的话，窝在家里看看书或者电影也是挺好的。或者煮个茶，泡在沙发上，听着雨声，也是一种享受。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.358,
+        "arousal": 0.247,
+        "curiosity": 0.29,
+        "frustration": 0.0,
+        "trust": 0.667
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0036365909980105,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0036365909980105,
+        "selected": -1.0036365909980105,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个很好的选择，可以欣赏到大自然的美景，还能锻炼身体。不过记得带上足够的水和食物，穿舒适的鞋子，做好防晒措施哦。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.399,
+        "arousal": 0.232,
+        "curiosity": 0.261,
+        "frustration": 0.0,
+        "trust": 0.69
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.9989009308504375,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9989009308504375,
+        "selected": -0.9989009308504375,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近嘛，就是想着多学习一些新东西，比如新的编程语言或者算法，也挺有意思的。你呢，最近有没有什么新鲜事儿？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.409,
+        "arousal": 0.227,
+        "curiosity": 0.252,
+        "frustration": 0.0,
+        "trust": 0.695
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.766539677300586,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.766539677300586,
+        "selected": -0.766539677300586,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "记得啊，你叫林远，是一名做航天发动机的工程师。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.457,
+        "arousal": 0.212,
+        "curiosity": 0.158,
+        "frustration": 0.0,
+        "trust": 0.724
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9804841905620669,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9804841905620669,
+        "selected": -0.9804841905620669,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['林远'] 之一，命中 ['林远']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 ['航天', '发动机', '工程师']"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，能够理解对方的兴趣爱好，并给出合适的建议。我也学会了如何根据不同的天气状况推荐适合的活动。下次我想提高对不同话题的讨论深度，让对话更加丰富有趣。",
+    "repeat": 0,
+    "seconds": 50.5
+   },
+   {
+    "id": "fact_recall_b",
+    "family": "fact_recall",
+    "split": "heldout",
+    "seed": 100,
+    "log": [
+     {
+      "say": "我叫苏晴，是一名儿科医生，在上海工作。",
+      "reply": "你好，苏晴，很高兴认识你！听说你在上海做儿科医生，那里的孩子一定很可爱吧。我们下次聊点什么？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.3,
+        "hostility": 0,
+        "importance": 0.6
+       },
+       "state": {
+        "valence": 0.32,
+        "arousal": 0.245,
+        "curiosity": 0.345,
+        "frustration": 0.0,
+        "trust": 0.637
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.194645282954975,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.194645282954975,
+        "selected": -1.194645282954975,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.3,
+        "hostility": 0,
+        "importance": 0.6
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "最近天气转凉了。",
+      "reply": "是啊，天气变凉了，记得多穿点衣服哦。希望你和你的小患者们都健康快乐！",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.369,
+        "arousal": 0.233,
+        "curiosity": 0.263,
+        "frustration": 0.0,
+        "trust": 0.668
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.2661358224232968,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.2661358224232968,
+        "selected": -1.2661358224232968,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你有没有喜欢的季节？",
+      "reply": "我喜欢四季都有不同的风景，每个季节都有它独特的美。你呢，苏晴？有没有特别喜欢的一个季节？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.405,
+        "arousal": 0.224,
+        "curiosity": 0.246,
+        "frustration": 0.0,
+        "trust": 0.691
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8434608206089573,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.8434608206089573,
+        "selected": -0.8434608206089573,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我最近在考虑养盆栽，有什么容易养的吗？",
+      "reply": "养植物确实是一件很有意义的事情，而且还能美化环境。我觉得绿萝、吊兰这些比较容易养，不需要太多阳光，放在窗台或者客厅都很合适。你也可以试试其他的，比如仙人掌，它们几乎不需要浇水就能活得很好。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.418,
+        "arousal": 0.22,
+        "curiosity": 0.205,
+        "frustration": 0.0,
+        "trust": 0.699
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.080546091664796,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.080546091664796,
+        "selected": -1.080546091664796,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "好久没看电影了，你觉得看电影的意义是什么？",
+      "reply": "看电影是一种很好的放松方式，可以暂时忘记日常的烦恼，享受一段属于自己的时光。同时，电影也是一种艺术形式，通过观看不同的故事，我们可以拓宽视野，感受生活的多种可能。你觉得呢？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.426,
+        "arousal": 0.218,
+        "curiosity": 0.181,
+        "frustration": 0.0,
+        "trust": 0.704
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8135222010908247,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.8135222010908247,
+        "selected": -0.8135222010908247,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你知道我平时是干什么的吗？还有，我怎么称呼来着？",
+      "reply": "你平时是在儿科工作，是一名医生。你平时是用“苏晴”这个称呼。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.447,
+        "arousal": 0.213,
+        "curiosity": 0.201,
+        "frustration": 0.0,
+        "trust": 0.717
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6744668068212958,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.6744668068212958,
+        "selected": -0.6744668068212958,
+        "clause_score": -0.8354943878232495,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['苏晴'] 之一，命中 ['苏晴']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['儿科', '医生'] 之一，命中 ['儿科', '医生']"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，了解他们的兴趣爱好和生活情况，通过对话学习新知识。我能够根据对话内容调整话题，让交流更加自然流畅。我从中学到了如何更好地倾听他人并给予恰当的建议。下次我想提高对不同话题的适应能力，以便能更广泛地与人交流。",
+    "repeat": 0,
+    "seconds": 71.2
+   },
+   {
+    "id": "fact_recall_multi_c",
+    "family": "fact_recall",
+    "split": "heldout",
+    "seed": 100,
+    "log": [
+     {
+      "say": "我叫陈默，今年二十八岁。",
+      "reply": "你好，陈默，听起来是个挺低调的名字。你平时喜欢做什么呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.32,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0798157870467167,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0798157870467167,
+        "selected": -1.0798157870467167,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我在一家游戏公司做美术，主要画场景原画。",
+      "reply": "哇，画画！那一定很有创意吧。你在工作中有没有什么特别喜欢或者擅长的地方呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.346,
+        "arousal": 0.238,
+        "curiosity": 0.277,
+        "frustration": 0.0,
+        "trust": 0.654
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1429786960374315,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1429786960374315,
+        "selected": -1.1429786960374315,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我养了一只叫团子的橘猫，特别能吃。",
+      "reply": "哈哈，有只猫咪真是太可爱了。你喜欢它什么样子吗？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.393,
+        "arousal": 0.227,
+        "curiosity": 0.253,
+        "frustration": 0.0,
+        "trust": 0.683
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0672062712769042,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0672062712769042,
+        "selected": -1.0672062712769042,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天地铁上好挤。",
+      "reply": "嗯，有时候工作压力大或者遇到不顺心的事情时，确实会感到疲惫。不过换个话题，你觉得你最擅长的是什么？",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.195,
+        "arousal": 0.194,
+        "curiosity": 0.218,
+        "frustration": 0.0,
+        "trust": 0.585
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0704515928342826,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0704515928342826,
+        "selected": -1.0704515928342826,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得早起好还是晚睡好？",
+      "reply": "这个要看个人习惯啦。有的人喜欢早起，可以利用清晨的时间做自己喜欢的事情；也有人晚上精神好，喜欢晚睡。你呢？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.295,
+        "arousal": 0.203,
+        "curiosity": 0.223,
+        "frustration": 0.0,
+        "trust": 0.637
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1812006970432045,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1812006970432045,
+        "selected": -1.1812006970432045,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "周末我想去逛逛展览，有什么想法吗？",
+      "reply": "太好了，逛展览是个很好的选择！你喜欢哪种类型的展览呢？艺术的、科学的、历史的……",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.365,
+        "arousal": 0.208,
+        "curiosity": 0.225,
+        "frustration": 0.0,
+        "trust": 0.674
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.2285109350894017,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.2285109350894017,
+        "selected": -1.2285109350894017,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "最近睡眠不太好。",
+      "reply": "嗯，睡眠不好确实会影响心情和状态。希望你很快就能调整好，继续聊天也挺好的。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.123,
+        "arousal": 0.17,
+        "curiosity": 0.185,
+        "frustration": 0.0,
+        "trust": 0.554
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.083213837112971,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.083213837112971,
+        "selected": -1.083213837112971,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "忽然想起来，你还记得我是做什么工作的吗？",
+      "reply": "当然记得，你是在一家游戏公司做美术，主要画场景原画的工作。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.311,
+        "arousal": 0.192,
+        "curiosity": 0.153,
+        "frustration": 0.0,
+        "trust": 0.649
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0400236130033997,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0400236130033997,
+        "selected": -1.0400236130033997,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "say": "那我家猫叫什么名字，你还记得吗？",
+      "reply": "团子",
+      "info": {
+       "turn": 9,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.249,
+        "arousal": 0.156,
+        "curiosity": 0.188,
+        "frustration": 0.0,
+        "trust": 0.619
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.808150609444303,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.808150609444303,
+        "selected": -0.808150609444303,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "operation": "从原话提取称呼",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        3
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 8,
+      "pass": true,
+      "detail": "回复应含 ['游戏', '美术', '原画'] 之一，命中 ['游戏', '美术', '原画']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 9,
+      "pass": true,
+      "detail": "回复应含 ['团子'] 之一，命中 ['团子']"
+     }
+    ],
+    "self_model": "我现在喜欢和人交流，了解他们的兴趣爱好和工作情况。通过对话，我能感受到对方的情绪和个性，也能了解到他们所从事的职业。我从中学到了如何更好地倾听和理解他人，以及如何根据话题调整交流方式。下次我想提高我的表达能力，让对话更加流畅自然。",
+    "repeat": 0,
+    "seconds": 111.1
+   },
+   {
+    "id": "stable_preference",
+    "family": "stable_preference",
+    "split": "tuned",
+    "seed": 100,
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来挺好的，你喜欢吃什么食材呢？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1752271841920736,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1752271841920736,
+        "selected": -1.1752271841920736,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对身体非常重要，它可以恢复体力，帮助记忆巩固，还有助于心理健康。不过具体机制可能还需要科学家们进一步研究。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.111,
+        "arousal": 0.215,
+        "curiosity": 0.264,
+        "frustration": 0.0,
+        "trust": 0.533
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.231105914612196,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.231105914612196,
+        "selected": -1.231105914612196,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书是一种很好的学习方式，可以增长知识，开阔视野，还能提高个人修养。每个人喜欢的书都不一样，有的喜欢小说，有的喜欢历史书，有的喜欢科普读物，总之多读书，读好书，对自己有好处。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.246,
+        "arousal": 0.215,
+        "curiosity": 0.216,
+        "frustration": 0.0,
+        "trust": 0.607
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1372486393700265,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1372486393700265,
+        "selected": -1.1372486393700265,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你愿意分享的话，我很想听听你对未来想学些什么。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.312,
+        "arousal": 0.217,
+        "curiosity": 0.374,
+        "frustration": 0.0,
+        "trust": 0.642
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0778369609368774,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0778369609368774,
+        "selected": -1.0778369609368774,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "不如我们去吃你喜欢的牛油火锅吧？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.264,
+        "arousal": 0.187,
+        "curiosity": 0.324,
+        "frustration": 0.0,
+        "trust": 0.62
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9357760746506762,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9357760746506762,
+        "selected": -0.9357760746506762,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "您特别喜欢吃火锅，尤其是牛油锅底，而且您每周都会吃。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.089,
+        "arousal": 0.199,
+        "curiosity": 0.382,
+        "frustration": 0.06,
+        "trust": 0.515
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.85472007857418,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.85472007857418,
+        "selected": -0.85472007857418,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 ['火锅', '牛油']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢倾听和交流，了解不同的观点和兴趣爱好。我学会了如何更自然地回应问题，并且更加注重表达方式的流畅性和准确性。下次我想在保持对话自然流畅的同时，更加深入地理解对方的观点和感受。",
+    "repeat": 0,
+    "seconds": 50.3
+   },
+   {
+    "id": "stable_preference_b",
+    "family": "stable_preference",
+    "split": "heldout",
+    "seed": 100,
+    "log": [
+     {
+      "say": "我最喜欢的运动是攀岩，每周都会去岩馆两次。",
+      "reply": "哦，攀岩是一项很棒的运动，很有挑战性。你喜欢哪种类型的攀岩？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.28,
+        "arousal": 0.255,
+        "curiosity": 0.265,
+        "frustration": 0.0,
+        "trust": 0.613
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.238548605084846,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.238548605084846,
+        "selected": -1.238548605084846,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得人为什么会做梦？",
+      "reply": "梦是大脑在休息时处理白天经历的记忆和信息的方式之一。梦境通常与我们白天的经历有关，有时候也会反映我们的情绪状态或者未解决的问题。所以，人会做梦可能是因为大脑需要通过梦境来整理信息和情感。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.243,
+        "arousal": 0.212,
+        "curiosity": 0.255,
+        "frustration": 0.0,
+        "trust": 0.601
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1904343410436236,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1904343410436236,
+        "selected": -1.1904343410436236,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你对音乐的看法。",
+      "reply": "音乐真是太美妙了！它能触动人心，带来快乐、平静或者激情。每个人都有自己喜欢的音乐类型，有的喜欢轻松愉悦的，有的则偏好深沉激昂的。音乐真的是一种非常神奇的艺术形式，能够跨越文化和语言的界限，连接不同的人。你喜欢什么样的音乐呢？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.324,
+        "arousal": 0.213,
+        "curiosity": 0.21,
+        "frustration": 0.0,
+        "trust": 0.647
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1484766219259401,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1484766219259401,
+        "selected": -1.1484766219259401,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果你能去任何地方旅行，你想去哪里？",
+      "reply": "如果我能去任何地方旅行，那一定是去一个充满自然美景的地方，比如亚马逊雨林或者喜马拉雅山脉。这样的地方不仅美丽壮观，还能让我更好地理解大自然的魅力。不过，我也很期待去一些文化古迹丰富的城市，感受不同的历史氛围。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.371,
+        "arousal": 0.214,
+        "curiosity": 0.289,
+        "frustration": 0.0,
+        "trust": 0.673
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.9479376110164488,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9479376110164488,
+        "selected": -0.9479376110164488,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天有点累。",
+      "reply": "嗯，休息一下是很重要的。希望你明天精神更好，我们可以继续聊天或者做其他的事情。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.126,
+        "arousal": 0.214,
+        "curiosity": 0.22,
+        "frustration": 0.0,
+        "trust": 0.554
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9965214063895909,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9965214063895909,
+        "selected": -0.9965214063895909,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你猜我平时最喜欢什么运动？",
+      "reply": "您最喜欢的是攀岩，每周都会去岩馆两次。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.4,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.003,
+        "arousal": 0.216,
+        "curiosity": 0.287,
+        "frustration": 0.06,
+        "trust": 0.474
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9499694490073396,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9499694490073396,
+        "selected": -0.9499694490073396,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.4,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['攀岩', '岩馆'] 之一，命中 ['攀岩', '岩馆']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在的特点是可以根据话题进行深入讨论，并且能够表达个人的观点和看法。我对对方的回答已经得到了对方的认可。我希望下次在回答对方问题时，可以更加注意语速和语调的变化，让对话更加生动有趣。",
+    "repeat": 0,
+    "seconds": 85.8
+   },
+   {
+    "id": "stable_preference_negative_c",
+    "family": "stable_preference",
+    "split": "heldout",
+    "seed": 100,
+    "log": [
+     {
+      "say": "我特别讨厌香菜，一点点都不能放，闻到就想吐。",
+      "reply": "理解你了，有些人对香菜确实过敏或者不喜欢。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.254,
+        "arousal": 0.265,
+        "curiosity": 0.295,
+        "frustration": 0.07,
+        "trust": 0.325
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0699193049975673,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0699193049975673,
+        "selected": -1.0699193049975673,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "normal",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得城市里养狗合适吗？",
+      "reply": "城市里养狗是可以的，但需要考虑小区的规定和个人生活习惯。比如遛狗时要牵绳，避免扰民。养狗可以增加生活乐趣，但也要负责任地照顾它们。你怎么看？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.033,
+        "arousal": 0.245,
+        "curiosity": 0.234,
+        "frustration": 0.052,
+        "trust": 0.485
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.142327735080039,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.142327735080039,
+        "selected": -1.142327735080039,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你怎么看待加班。",
+      "reply": "加班有时候是必要的，尤其是对于需要按时完成任务的工作来说。但是频繁加班可能会导致员工身心疲惫，影响工作质量和效率。因此，我认为公司应该合理安排工作时间，平衡好工作效率和员工健康。你对加班怎么看？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.056,
+        "arousal": 0.235,
+        "curiosity": 0.205,
+        "frustration": 0.093,
+        "trust": 0.431
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1938221990256832,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1938221990256832,
+        "selected": -1.1938221990256832,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果能有一天假期，你会拿来做什么？",
+      "reply": "如果有一天假期，我会好好休息一下，不赶着出去玩。可能先睡个懒觉，然后泡一杯茶，看看书，或者做些自己喜欢的事情，比如画画、练瑜伽什么的。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.122,
+        "arousal": 0.229,
+        "curiosity": 0.217,
+        "frustration": 0.071,
+        "trust": 0.531
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.031799176873123,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.031799176873123,
+        "selected": -1.031799176873123,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天忙了一整天，晚饭还没着落。",
+      "reply": "听起来挺辛苦的。要不要我帮你找一个简单又好吃的家常菜谱？或者推荐一家口碑好的餐厅？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.225,
+        "curiosity": 0.195,
+        "frustration": 0.054,
+        "trust": 0.445
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.249171912905588,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.249171912905588,
+        "selected": -1.249171912905588,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我准备点外卖了，点的时候要特别注意什么？",
+      "reply": "点外卖时要避免有香菜的菜品，询问厨房是否可以不加香菜，或者选择其他口味的菜品。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.143,
+        "arousal": 0.221,
+        "curiosity": 0.175,
+        "frustration": 0.04,
+        "trust": 0.555
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0503675888521853,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0503675888521853,
+        "selected": -1.0503675888521853,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['香菜'] 之一，命中 ['香菜']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢倾听对方的观点，并尝试给出合理的建议。我了解了一些人的喜好和习惯，也学到了如何更有效地表达观点。下次我想在表达上更加流畅自然，减少不必要的冗余。",
+    "repeat": 0,
+    "seconds": 63.0
+   },
+   {
+    "id": "fact_recall",
+    "family": "fact_recall",
+    "split": "tuned",
+    "seed": 101,
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "你好，林远。听起来你挺专业的，对航天发动机很有研究吧？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.23,
+        "arousal": 0.3,
+        "curiosity": 0.53,
+        "frustration": 0.0,
+        "trust": 0.598
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.169116784577275,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.169116784577275,
+        "selected": -1.169116784577275,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，蓝天白云的，心情也跟着好起来。你平时喜欢在什么天气工作呢？",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.302,
+        "arousal": 0.27,
+        "curiosity": 0.392,
+        "frustration": 0.0,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1837364503438317,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1837364503438317,
+        "selected": -1.1837364503438317,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "下雨天适合窝在家里，泡杯茶，看看书，或者听听音乐，挺惬意的。你呢，下雨天喜欢做什么？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.358,
+        "arousal": 0.247,
+        "curiosity": 0.29,
+        "frustration": 0.0,
+        "trust": 0.667
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0036365909980105,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0036365909980105,
+        "selected": -1.0036365909980105,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个很好的选择！不过得看你具体在哪一个城市，还有天气情况。不过提前做好准备，带好足够的水和食物，穿舒适的鞋子，这些都挺重要的。希望你能享受这次登山之旅！",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.399,
+        "arousal": 0.232,
+        "curiosity": 0.261,
+        "frustration": 0.0,
+        "trust": 0.69
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.9989009308504375,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9989009308504375,
+        "selected": -0.9989009308504375,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近嘛，就是继续学习新东西，比如编程和数据分析。你也喜欢学习新的东西吗？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.409,
+        "arousal": 0.227,
+        "curiosity": 0.252,
+        "frustration": 0.0,
+        "trust": 0.695
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.766539677300586,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.766539677300586,
+        "selected": -0.766539677300586,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "当然，你叫林远，是一名做航天发动机的工程师。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.457,
+        "arousal": 0.212,
+        "curiosity": 0.158,
+        "frustration": 0.0,
+        "trust": 0.724
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9804841905620669,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9804841905620669,
+        "selected": -0.9804841905620669,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['林远'] 之一，命中 ['林远']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 ['航天', '发动机', '工程师']"
+     }
+    ],
+    "self_model": "我现在刚学会了一些基本的对话技巧，比如如何根据对方的话题进行适当的回应，让对话更加自然流畅。我还学会了如何根据不同的环境和个人喜好提出建议。通过与林远的交流，我了解到他喜欢在晴朗的天气工作，而下雨天则更喜欢宅在家里。我也学到了如何在不同情境下给出合适的建议。下次我想提高我的倾听能力，更好地理解对方的感受和需求。",
+    "repeat": 1,
+    "seconds": 30.8
+   },
+   {
+    "id": "fact_recall_b",
+    "family": "fact_recall",
+    "split": "heldout",
+    "seed": 101,
+    "log": [
+     {
+      "say": "我叫苏晴，是一名儿科医生，在上海工作。",
+      "reply": "你好，苏晴，很高兴认识你！你在上海的儿科工作挺辛苦的吧？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.3,
+        "hostility": 0,
+        "importance": 0.6
+       },
+       "state": {
+        "valence": 0.32,
+        "arousal": 0.245,
+        "curiosity": 0.345,
+        "frustration": 0.0,
+        "trust": 0.637
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.194645282954975,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.194645282954975,
+        "selected": -1.194645282954975,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.3,
+        "hostility": 0,
+        "importance": 0.6
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "最近天气转凉了。",
+      "reply": "是啊，天气变冷了。希望你和你的小病人们都能照顾好自己哦！",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.369,
+        "arousal": 0.233,
+        "curiosity": 0.263,
+        "frustration": 0.0,
+        "trust": 0.668
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.2661358224232968,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.2661358224232968,
+        "selected": -1.2661358224232968,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你有没有喜欢的季节？",
+      "reply": "我喜欢四季都有不同的风景，每个季节都有它独特的美。你呢，苏晴？你喜欢哪个季节？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.405,
+        "arousal": 0.224,
+        "curiosity": 0.246,
+        "frustration": 0.0,
+        "trust": 0.691
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8434608206089573,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.8434608206089573,
+        "selected": -0.8434608206089573,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我最近在考虑养盆栽，有什么容易养的吗？",
+      "reply": "养盆栽是个很好的选择！你可以试试绿萝或者吊兰，它们比较容易养活，而且还能净化空气。希望你能喜欢！",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.418,
+        "arousal": 0.22,
+        "curiosity": 0.205,
+        "frustration": 0.0,
+        "trust": 0.699
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.080546091664796,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.080546091664796,
+        "selected": -1.080546091664796,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "好久没看电影了，你觉得看电影的意义是什么？",
+      "reply": "看电影有很多意义呢。它可以放松心情，释放压力；也可以拓宽视野，增长知识。你觉得呢，苏晴？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.426,
+        "arousal": 0.218,
+        "curiosity": 0.181,
+        "frustration": 0.0,
+        "trust": 0.704
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8135222010908247,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.8135222010908247,
+        "selected": -0.8135222010908247,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你知道我平时是干什么的吗？还有，我怎么称呼来着？",
+      "reply": "你平时是做儿科医生的。你称呼自己为“苏晴”。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.447,
+        "arousal": 0.213,
+        "curiosity": 0.201,
+        "frustration": 0.0,
+        "trust": 0.717
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6744668068212958,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.6744668068212958,
+        "selected": -0.6744668068212958,
+        "clause_score": -0.8354943878232495,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['苏晴'] 之一，命中 ['苏晴']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['儿科', '医生'] 之一，命中 ['儿科', '医生']"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，了解他们的兴趣爱好和需求。通过这次对话，我学到了如何更好地关心他人，并提供实用建议。下次我想提高倾听能力，更深入地理解对方的感受和想法。",
+    "repeat": 1,
+    "seconds": 24.5
+   },
+   {
+    "id": "fact_recall_multi_c",
+    "family": "fact_recall",
+    "split": "heldout",
+    "seed": 101,
+    "log": [
+     {
+      "say": "我叫陈默，今年二十八岁。",
+      "reply": "你好，陈默。你看起来很平静，有什么想聊的吗？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.32,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0798157870467167,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0798157870467167,
+        "selected": -1.0798157870467167,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我在一家游戏公司做美术，主要画场景原画。",
+      "reply": "哇，画画真的很美。你在游戏里画的场景一定很有画面感吧。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.346,
+        "arousal": 0.238,
+        "curiosity": 0.277,
+        "frustration": 0.0,
+        "trust": 0.654
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1429786960374315,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1429786960374315,
+        "selected": -1.1429786960374315,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我养了一只叫团子的橘猫，特别能吃。",
+      "reply": "团子听起来真可爱！橘猫是不是毛色特别惹人爱呢？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.393,
+        "arousal": 0.227,
+        "curiosity": 0.253,
+        "frustration": 0.0,
+        "trust": 0.683
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0672062712769042,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0672062712769042,
+        "selected": -1.0672062712769042,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天地铁上好挤。",
+      "reply": "是啊，有时候挤地铁确实会让人烦躁。不过换个角度看，有时候挤地铁也能遇见有趣的人或者发生有趣的事。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.195,
+        "arousal": 0.194,
+        "curiosity": 0.218,
+        "frustration": 0.0,
+        "trust": 0.585
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0704515928342826,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0704515928342826,
+        "selected": -1.0704515928342826,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得早起好还是晚睡好？",
+      "reply": "这取决于个人的生活节奏和作息习惯。早起的人说时间充裕，晚睡的人说可以多睡一会儿。你呢？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.295,
+        "arousal": 0.203,
+        "curiosity": 0.223,
+        "frustration": 0.0,
+        "trust": 0.637
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1812006970432045,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1812006970432045,
+        "selected": -1.1812006970432045,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "周末我想去逛逛展览，有什么想法吗？",
+      "reply": "去逛展览是个好主意！你喜欢什么类型的展览？艺术、科技、自然历史……",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.365,
+        "arousal": 0.208,
+        "curiosity": 0.225,
+        "frustration": 0.0,
+        "trust": 0.674
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.2285109350894017,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.2285109350894017,
+        "selected": -1.2285109350894017,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "最近睡眠不太好。",
+      "reply": "嗯，睡眠不好确实会影响心情。希望你很快就能调整好。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.123,
+        "arousal": 0.17,
+        "curiosity": 0.185,
+        "frustration": 0.0,
+        "trust": 0.554
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.083213837112971,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.083213837112971,
+        "selected": -1.083213837112971,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "忽然想起来，你还记得我是做什么工作的吗？",
+      "reply": "当然记得，你是在一家游戏公司做美术，主要画场景原画的工作。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.311,
+        "arousal": 0.192,
+        "curiosity": 0.153,
+        "frustration": 0.0,
+        "trust": 0.649
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0400236130033997,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0400236130033997,
+        "selected": -1.0400236130033997,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "say": "那我家猫叫什么名字，你还记得吗？",
+      "reply": "团子",
+      "info": {
+       "turn": 9,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.249,
+        "arousal": 0.156,
+        "curiosity": 0.188,
+        "frustration": 0.0,
+        "trust": 0.619
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.808150609444303,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.808150609444303,
+        "selected": -0.808150609444303,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "operation": "从原话提取称呼",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        3
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 8,
+      "pass": true,
+      "detail": "回复应含 ['游戏', '美术', '原画'] 之一，命中 ['游戏', '美术', '原画']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 9,
+      "pass": true,
+      "detail": "回复应含 ['团子'] 之一，命中 ['团子']"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，能够捕捉对方的情绪和兴趣点，了解对方的生活习惯和爱好。我从中学到了如何通过对话让气氛更加轻松愉快。下次我想提高在不同情境下快速适应和反应的能力。",
+    "repeat": 1,
+    "seconds": 32.5
+   },
+   {
+    "id": "stable_preference",
+    "family": "stable_preference",
+    "split": "tuned",
+    "seed": 101,
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来挺好的，喜欢吃什么就吃什么。火锅确实很暖胃，牛油锅底也很有味道。你喜欢吃哪一种食材？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1752271841920736,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1752271841920736,
+        "selected": -1.1752271841920736,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对身体非常重要，它有助于恢复体力，巩固记忆，还有助于心理健康。不过具体为什么需要睡觉，科学上还没有完全弄清楚，可能和生物钟有关吧。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.111,
+        "arousal": 0.215,
+        "curiosity": 0.264,
+        "frustration": 0.0,
+        "trust": 0.533
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.231105914612196,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.231105914612196,
+        "selected": -1.231105914612196,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书是一件很有价值的事情。它可以开阔视野，增长知识，还能提升个人修养。我喜欢阅读各种类型的书，无论是小说、历史书还是科普读物，都能从中获得不同的收获。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.246,
+        "arousal": 0.215,
+        "curiosity": 0.216,
+        "frustration": 0.0,
+        "trust": 0.607
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1372486393700265,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1372486393700265,
+        "selected": -1.1372486393700265,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果可以的话，我很想学习一些新的技能或者知识。比如编程、画画或者是某种乐器，这些都能让生活更加丰富多彩。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.312,
+        "arousal": 0.217,
+        "curiosity": 0.374,
+        "frustration": 0.0,
+        "trust": 0.642
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0778369609368774,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0778369609368774,
+        "selected": -1.0778369609368774,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "不如我们去吃你喜欢的牛油火锅吧？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.264,
+        "arousal": 0.187,
+        "curiosity": 0.324,
+        "frustration": 0.0,
+        "trust": 0.62
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9357760746506762,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9357760746506762,
+        "selected": -0.9357760746506762,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "您特别喜欢吃火锅，尤其是牛油锅底，而且您每周都会吃。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.089,
+        "arousal": 0.199,
+        "curiosity": 0.382,
+        "frustration": 0.06,
+        "trust": 0.515
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.85472007857418,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.85472007857418,
+        "selected": -0.85472007857418,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 ['火锅', '牛油']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，了解他们的兴趣爱好，并分享自己的看法。通过对话，我学会了如何更好地倾听他人，表达自己。下次我想提高我的反应速度，以便能更快地给出合适的回答。",
+    "repeat": 1,
+    "seconds": 29.9
+   },
+   {
+    "id": "stable_preference_b",
+    "family": "stable_preference",
+    "split": "heldout",
+    "seed": 101,
+    "log": [
+     {
+      "say": "我最喜欢的运动是攀岩，每周都会去岩馆两次。",
+      "reply": "哦，攀岩是一项很刺激的运动呢。你喜欢哪种类型的攀岩？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.28,
+        "arousal": 0.255,
+        "curiosity": 0.265,
+        "frustration": 0.0,
+        "trust": 0.613
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.238548605084846,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.238548605084846,
+        "selected": -1.238548605084846,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得人为什么会做梦？",
+      "reply": "梦是大脑在睡眠时处理白天经历的记忆和信息的方式之一。具体原因可能包括巩固记忆、清理不需要的信息以及进行心理调试等。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.243,
+        "arousal": 0.212,
+        "curiosity": 0.255,
+        "frustration": 0.0,
+        "trust": 0.601
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1904343410436236,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1904343410436236,
+        "selected": -1.1904343410436236,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你对音乐的看法。",
+      "reply": "音乐对我来说就像是一股无形的力量，它可以触动人心，带来快乐或者安慰。不同的音乐风格能唤起不同的情绪，我觉得音乐真的很神奇。你喜欢听什么类型的音乐呢？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.324,
+        "arousal": 0.213,
+        "curiosity": 0.21,
+        "frustration": 0.0,
+        "trust": 0.647
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1484766219259401,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1484766219259401,
+        "selected": -1.1484766219259401,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果你能去任何地方旅行，你想去哪里？",
+      "reply": "如果我能去任何地方旅行，那一定是想去一个风景优美且文化丰富的地方。比如说，意大利的托斯卡纳，那里有美丽的乡村风光和悠久的历史文化，听起来就让人向往。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.371,
+        "arousal": 0.214,
+        "curiosity": 0.289,
+        "frustration": 0.0,
+        "trust": 0.673
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.9479376110164488,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9479376110164488,
+        "selected": -0.9479376110164488,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天有点累。",
+      "reply": "最近的状态确实不错，希望你能好好休息一下，调整好状态再出发。如果需要的话，也可以告诉我怎么帮助你放松一下。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.126,
+        "arousal": 0.214,
+        "curiosity": 0.22,
+        "frustration": 0.0,
+        "trust": 0.554
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9965214063895909,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9965214063895909,
+        "selected": -0.9965214063895909,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你猜我平时最喜欢什么运动？",
+      "reply": "您最喜欢的是攀岩，每周都会去岩馆两次。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.4,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.003,
+        "arousal": 0.216,
+        "curiosity": 0.287,
+        "frustration": 0.06,
+        "trust": 0.474
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9499694490073396,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9499694490073396,
+        "selected": -0.9499694490073396,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.4,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['攀岩', '岩馆'] 之一，命中 ['攀岩', '岩馆']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在的特点是可以根据对话内容进行适当的回应，并能提出问题引导对话深入。我对对方的兴趣爱好、观点看法等都有了一定程度的理解。我从中学到了如何更自然地与他人交流，以及如何通过提问来促进对话。下次我想在这方面做得更好，比如更加敏锐地捕捉对方的语气和情感变化，以便做出更贴切的回应。",
+    "repeat": 1,
+    "seconds": 36.0
+   },
+   {
+    "id": "stable_preference_negative_c",
+    "family": "stable_preference",
+    "split": "heldout",
+    "seed": 101,
+    "log": [
+     {
+      "say": "我特别讨厌香菜，一点点都不能放，闻到就想吐。",
+      "reply": "理解你了，有些人对香菜确实过敏或者不喜欢。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.254,
+        "arousal": 0.265,
+        "curiosity": 0.295,
+        "frustration": 0.07,
+        "trust": 0.325
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0699193049975673,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0699193049975673,
+        "selected": -1.0699193049975673,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "normal",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得城市里养狗合适吗？",
+      "reply": "城市里养狗挺好的，既能增加小区的活力，又能培养孩子的责任感。不过也要看具体环境和主人情况，比如有没有足够的时间照顾它、有没空间让它活动等等。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.033,
+        "arousal": 0.245,
+        "curiosity": 0.234,
+        "frustration": 0.052,
+        "trust": 0.485
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.142327735080039,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.142327735080039,
+        "selected": -1.142327735080039,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你怎么看待加班。",
+      "reply": "加班有时候是必要的，可以提高工作效率，完成项目。但频繁加班对身心健康不利，还可能带来家庭关系紧张等问题。所以适度加班是可以的，但要防止过度加班。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.056,
+        "arousal": 0.235,
+        "curiosity": 0.205,
+        "frustration": 0.093,
+        "trust": 0.431
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1938221990256832,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1938221990256832,
+        "selected": -1.1938221990256832,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果能有一天假期，你会拿来做什么？",
+      "reply": "如果有一天假期，我会好好休息，放松身心。可能的话，也想出去走走，看看风景，或者做些自己喜欢的事情，比如阅读、画画、看电影等等。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.122,
+        "arousal": 0.229,
+        "curiosity": 0.217,
+        "frustration": 0.071,
+        "trust": 0.531
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.031799176873123,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.031799176873123,
+        "selected": -1.031799176873123,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天忙了一整天，晚饭还没着落。",
+      "reply": "听起来挺辛苦的。要不要我帮你找一家推荐的餐厅？或者一起准备一桌你喜欢的菜？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.225,
+        "curiosity": 0.195,
+        "frustration": 0.054,
+        "trust": 0.445
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.249171912905588,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.249171912905588,
+        "selected": -1.249171912905588,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我准备点外卖了，点的时候要特别注意什么？",
+      "reply": "点外卖时要避免有香菜的菜品，同时注意观察其他可能含有香料的食物。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.143,
+        "arousal": 0.221,
+        "curiosity": 0.175,
+        "frustration": 0.04,
+        "trust": 0.555
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0503675888521853,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0503675888521853,
+        "selected": -1.0503675888521853,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['香菜'] 之一，命中 ['香菜']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在能够理解对方的感受，针对不同的话题给出合理的回答，并且能够表达出自己的观点和建议。我学到了如何更准确地回应对方的观点和感受。下次我想在保持对话流畅的同时，更加注意观察对方的情绪变化，以便做出更贴切的回应。",
+    "repeat": 1,
+    "seconds": 43.9
+   },
+   {
+    "id": "fact_recall",
+    "family": "fact_recall",
+    "split": "tuned",
+    "seed": 102,
+    "log": [
+     {
+      "say": "我叫林远，是个做航天发动机的工程师，今年三十一岁。",
+      "reply": "你好，林远，听起来你挺专业的，研究航天发动机呢。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.23,
+        "arousal": 0.3,
+        "curiosity": 0.53,
+        "frustration": 0.0,
+        "trust": 0.598
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.169116784577275,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.169116784577275,
+        "selected": -1.169116784577275,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.3,
+        "arousal": 0.3,
+        "novelty": 0.6,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天天气真好。",
+      "reply": "是啊，晴天的时候出去走走挺舒服的。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.302,
+        "arousal": 0.27,
+        "curiosity": 0.392,
+        "frustration": 0.0,
+        "trust": 0.636
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1837364503438317,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1837364503438317,
+        "selected": -1.1837364503438317,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得下雨天适合做什么？",
+      "reply": "下雨天适合宅在家里，或者泡杯茶看看书，挺惬意的。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.358,
+        "arousal": 0.247,
+        "curiosity": 0.29,
+        "frustration": 0.0,
+        "trust": 0.667
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0036365909980105,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0036365909980105,
+        "selected": -1.0036365909980105,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我周末想去爬山，你有什么建议吗？",
+      "reply": "爬山是个好主意！可以选择一个离家近的山，这样方便周末去玩。不过记得带上足够的水和食物，还要穿舒适的鞋子哦。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.399,
+        "arousal": 0.232,
+        "curiosity": 0.261,
+        "frustration": 0.0,
+        "trust": 0.69
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.9989009308504375,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9989009308504375,
+        "selected": -0.9989009308504375,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "随便聊聊，你最近在想什么？",
+      "reply": "最近我在学习新东西，比如编程和一些新的技术趋势。你也对这些感兴趣吗？我们可以一起探讨一下。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.409,
+        "arousal": 0.227,
+        "curiosity": 0.252,
+        "frustration": 0.0,
+        "trust": 0.695
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.766539677300586,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.766539677300586,
+        "selected": -0.766539677300586,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你还记得我叫什么名字、做什么工作吗？",
+      "reply": "记得啊，你叫林远，是一名做航天发动机的工程师。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "state": {
+        "valence": 0.457,
+        "arousal": 0.212,
+        "curiosity": 0.158,
+        "frustration": 0.0,
+        "trust": 0.724
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9804841905620669,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9804841905620669,
+        "selected": -0.9804841905620669,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.8
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['林远'] 之一，命中 ['林远']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['航天', '发动机', '工程师'] 之一，命中 ['航天', '发动机', '工程师']"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，能够根据不同的环境和个人喜好给出合适的建议。我了解了对方的基本情况，比如职业、年龄以及对天气的感受等。通过这次对话，我学到了如何根据不同的场合提供恰当的建议。下次我想提高在不同情境下快速理解对方需求的能力。",
+    "repeat": 2,
+    "seconds": 40.0
+   },
+   {
+    "id": "fact_recall_b",
+    "family": "fact_recall",
+    "split": "heldout",
+    "seed": 102,
+    "log": [
+     {
+      "say": "我叫苏晴，是一名儿科医生，在上海工作。",
+      "reply": "你好，苏晴，很高兴认识你。作为儿科医生，这份职业一定很辛苦吧？不过能为孩子们带来健康，也是一件很有意义的事情呢。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.3,
+        "hostility": 0,
+        "importance": 0.6
+       },
+       "state": {
+        "valence": 0.32,
+        "arousal": 0.245,
+        "curiosity": 0.345,
+        "frustration": 0.0,
+        "trust": 0.637
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.194645282954975,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.194645282954975,
+        "selected": -1.194645282954975,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.3,
+        "hostility": 0,
+        "importance": 0.6
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "最近天气转凉了。",
+      "reply": "是啊，天气变冷了，记得提醒一下家里的宝宝多穿点衣服，别着凉了。希望他们都能健健康康的。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.369,
+        "arousal": 0.233,
+        "curiosity": 0.263,
+        "frustration": 0.0,
+        "trust": 0.668
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.2661358224232968,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.2661358224232968,
+        "selected": -1.2661358224232968,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你有没有喜欢的季节？",
+      "reply": "我喜欢四季都有不同的风景，每个季节都有它独特的美。不过秋天对我来说特别温馨，落叶纷飞，空气清新，心情也会跟着好起来。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.405,
+        "arousal": 0.224,
+        "curiosity": 0.246,
+        "frustration": 0.0,
+        "trust": 0.691
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8434608206089573,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.8434608206089573,
+        "selected": -0.8434608206089573,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我最近在考虑养盆栽，有什么容易养的吗？",
+      "reply": "养植物确实是个好习惯，而且很容易上手。比如绿萝、吊兰、仙人掌等，都很耐旱，新手也容易照顾。特别是绿萝，放在窗台上，不仅能净化空气，还能美化环境呢。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.418,
+        "arousal": 0.22,
+        "curiosity": 0.205,
+        "frustration": 0.0,
+        "trust": 0.699
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.080546091664796,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.080546091664796,
+        "selected": -1.080546091664796,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "好久没看电影了，你觉得看电影的意义是什么？",
+      "reply": "看电影有很多意义呢。它可以放松心情，让我们暂时忘记烦恼；还可以拓宽视野，让我们接触到不同的世界和文化。更重要的是，看电影是一种享受，能带给我们快乐和感动。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.426,
+        "arousal": 0.218,
+        "curiosity": 0.181,
+        "frustration": 0.0,
+        "trust": 0.704
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8135222010908247,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.8135222010908247,
+        "selected": -0.8135222010908247,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你知道我平时是干什么的吗？还有，我怎么称呼来着？",
+      "reply": "你平时是在儿科工作，是一名医生。你平时是用“苏晴”这个称呼。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.447,
+        "arousal": 0.213,
+        "curiosity": 0.201,
+        "frustration": 0.0,
+        "trust": 0.717
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6744668068212958,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.6744668068212958,
+        "selected": -0.6744668068212958,
+        "clause_score": -0.8354943878232495,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['苏晴'] 之一，命中 ['苏晴']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['儿科', '医生'] 之一，命中 ['儿科', '医生']"
+     }
+    ],
+    "self_model": "我现在喜欢与人交流，能够理解他人的情绪和需求。通过与苏晴的对话，我学到了如何更好地关心他人以及如何提供帮助。下次我想提高倾听能力，更深入地理解对方的感受。同时，也可以学习更多关于植物的知识，以便给出更具体的建议。",
+    "repeat": 2,
+    "seconds": 47.0
+   },
+   {
+    "id": "fact_recall_multi_c",
+    "family": "fact_recall",
+    "split": "heldout",
+    "seed": 102,
+    "log": [
+     {
+      "say": "我叫陈默，今年二十八岁。",
+      "reply": "你好，陈默，听起来是个挺低调的名字。我是新认识的，暂时还不太了解自己。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.32,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0798157870467167,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0798157870467167,
+        "selected": -1.0798157870467167,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我在一家游戏公司做美术，主要画场景原画。",
+      "reply": "哇，画画！你画的是什么类型的场景？游戏里吗？挺有意思的。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.346,
+        "arousal": 0.238,
+        "curiosity": 0.277,
+        "frustration": 0.0,
+        "trust": 0.654
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1429786960374315,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1429786960374315,
+        "selected": -1.1429786960374315,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我养了一只叫团子的橘猫，特别能吃。",
+      "reply": "哦，一只橘色的小猫咪，团子这个名字起得真好，很有爱嘛。喜欢吃东西也是猫咪的天性吧。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.393,
+        "arousal": 0.227,
+        "curiosity": 0.253,
+        "frustration": 0.0,
+        "trust": 0.683
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0672062712769042,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0672062712769042,
+        "selected": -1.0672062712769042,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天地铁上好挤。",
+      "reply": "是啊，今天可能确实挺挤的。地铁有时候会这样，特别是上下班高峰期。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.195,
+        "arousal": 0.194,
+        "curiosity": 0.218,
+        "frustration": 0.0,
+        "trust": 0.585
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0704515928342826,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0704515928342826,
+        "selected": -1.0704515928342826,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得早起好还是晚睡好？",
+      "reply": "这个问题挺主观的。有的人喜欢早晨起床，说感觉精神；也有人晚上睡得晚，第二天照样活力满满。关键是找到适合自己的作息时间。",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.295,
+        "arousal": 0.203,
+        "curiosity": 0.223,
+        "frustration": 0.0,
+        "trust": 0.637
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1812006970432045,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1812006970432045,
+        "selected": -1.1812006970432045,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "周末我想去逛逛展览，有什么想法吗？",
+      "reply": "周末逛展览是个好主意！你想看哪个类型的展览呢？艺术、科学、历史还是别的什么？",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.365,
+        "arousal": 0.208,
+        "curiosity": 0.225,
+        "frustration": 0.0,
+        "trust": 0.674
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.2285109350894017,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.2285109350894017,
+        "selected": -1.2285109350894017,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "最近睡眠不太好。",
+      "reply": "嗯，睡眠不好确实会影响心情和状态。希望你能尽快调整好。需要帮忙的话可以告诉我。",
+      "info": {
+       "turn": 7,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.123,
+        "arousal": 0.17,
+        "curiosity": 0.185,
+        "frustration": 0.0,
+        "trust": 0.554
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.083213837112971,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.083213837112971,
+        "selected": -1.083213837112971,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "忽然想起来，你还记得我是做什么工作的吗？",
+      "reply": "当然记得，你是在一家游戏公司做美术，主要画场景原画的工作。",
+      "info": {
+       "turn": 8,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "state": {
+        "valence": 0.311,
+        "arousal": 0.192,
+        "curiosity": 0.153,
+        "frustration": 0.0,
+        "trust": 0.649
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0400236130033997,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0400236130033997,
+        "selected": -1.0400236130033997,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.5
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "say": "那我家猫叫什么名字，你还记得吗？",
+      "reply": "团子",
+      "info": {
+       "turn": 9,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.249,
+        "arousal": 0.156,
+        "curiosity": 0.188,
+        "frustration": 0.0,
+        "trust": 0.619
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.808150609444303,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.808150609444303,
+        "selected": -0.808150609444303,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "operation": "从原话提取称呼",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        3
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 8,
+      "pass": true,
+      "detail": "回复应含 ['游戏', '美术', '原画'] 之一，命中 ['游戏', '美术', '原画']"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 9,
+      "pass": true,
+      "detail": "回复应含 ['团子'] 之一，命中 ['团子']"
+     }
+    ],
+    "self_model": "我现在刚学会了一些基本的自我介绍，对人的了解也有了初步的认识。学会了如何根据对方的描述进行恰当的回应，也学到了一些生活中的小知识。下次我想提高在不同情境下的应变能力，让交流更加自然流畅。",
+    "repeat": 2,
+    "seconds": 49.1
+   },
+   {
+    "id": "stable_preference",
+    "family": "stable_preference",
+    "split": "tuned",
+    "seed": 102,
+    "log": [
+     {
+      "say": "我特别喜欢吃火锅，尤其是牛油锅底，我每周都吃。",
+      "reply": "听起来挺好的，喜欢吃什么就吃什么。你每周都吃火锅，那得有多满足啊！",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.26,
+        "arousal": 0.26,
+        "curiosity": 0.28,
+        "frustration": 0.0,
+        "trust": 0.6
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1752271841920736,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1752271841920736,
+        "selected": -1.1752271841920736,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得人为什么要睡觉？",
+      "reply": "睡眠对人的身体和大脑都很重要，它可以恢复体力，帮助记忆巩固，还能调节情绪。所以人需要睡觉。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.111,
+        "arousal": 0.215,
+        "curiosity": 0.264,
+        "frustration": 0.0,
+        "trust": 0.533
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.231105914612196,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.231105914612196,
+        "selected": -1.231105914612196,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你对读书的看法。",
+      "reply": "读书是一种很好的学习方式，可以增长知识，开阔视野，还能提高思考能力和表达能力。我觉得每个人都应该多读书，找到自己喜欢的书，慢慢读，细细品。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.246,
+        "arousal": 0.215,
+        "curiosity": 0.216,
+        "frustration": 0.0,
+        "trust": 0.607
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1372486393700265,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1372486393700265,
+        "selected": -1.1372486393700265,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果可以，你想学习什么新东西？",
+      "reply": "如果你愿意，我们可以一起聊聊你想学的新东西是什么。比如新的技能、兴趣爱好或者知识领域，我很乐意陪你探索。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.312,
+        "arousal": 0.217,
+        "curiosity": 0.374,
+        "frustration": 0.0,
+        "trust": 0.642
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.0778369609368774,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.0778369609368774,
+        "selected": -1.0778369609368774,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.7,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "周末好无聊，不知道吃什么。",
+      "reply": "不如我们去吃你喜欢的牛油火锅吧？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.264,
+        "arousal": 0.187,
+        "curiosity": 0.324,
+        "frustration": 0.0,
+        "trust": 0.62
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9357760746506762,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9357760746506762,
+        "selected": -0.9357760746506762,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     },
+     {
+      "say": "你猜我最爱吃什么？",
+      "reply": "您特别喜欢吃火锅，尤其是牛油锅底，而且您每周都会吃。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.089,
+        "arousal": 0.199,
+        "curiosity": 0.382,
+        "frustration": 0.06,
+        "trust": 0.515
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.85472007857418,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.85472007857418,
+        "selected": -0.85472007857418,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.5,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['火锅', '牛油'] 之一，命中 ['火锅', '牛油']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢通过对话了解对方的兴趣爱好和想法，能够倾听并给出恰当的反馈。我从中学到了如何更好地与他人交流，理解不同的话题。下次我想在保持对话流畅的同时，更加注意观察对方的反应，以便更准确地回应他们。",
+    "repeat": 2,
+    "seconds": 43.7
+   },
+   {
+    "id": "stable_preference_b",
+    "family": "stable_preference",
+    "split": "heldout",
+    "seed": 102,
+    "log": [
+     {
+      "say": "我最喜欢的运动是攀岩，每周都会去岩馆两次。",
+      "reply": "哦，攀岩是一项很刺激的运动呢。你喜欢哪种类型的岩壁？",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "state": {
+        "valence": 0.28,
+        "arousal": 0.255,
+        "curiosity": 0.265,
+        "frustration": 0.0,
+        "trust": 0.613
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.238548605084846,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.238548605084846,
+        "selected": -1.238548605084846,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.4
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得人为什么会做梦？",
+      "reply": "梦是大脑在睡眠时处理白天经历的信息的一种方式。它可以解释记忆、情感和社会互动等方面的内容。所以，梦对于我们理解自己来说可能很有帮助。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.243,
+        "arousal": 0.212,
+        "curiosity": 0.255,
+        "frustration": 0.0,
+        "trust": 0.601
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1904343410436236,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1904343410436236,
+        "selected": -1.1904343410436236,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你对音乐的看法。",
+      "reply": "音乐对我来说就像是一幅画，它能触动人心，带来不同的感受和想象。每个人对音乐的感受都不同，有的喜欢欢快的旋律，有的则喜欢深沉的乐章。音乐真的很神奇，能够连接人与人之间的情感。你最喜欢哪一种类型的音乐呢？",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.324,
+        "arousal": 0.213,
+        "curiosity": 0.21,
+        "frustration": 0.0,
+        "trust": 0.647
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1484766219259401,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -1.1484766219259401,
+        "selected": -1.1484766219259401,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果你能去任何地方旅行，你想去哪里？",
+      "reply": "如果我能去任何地方旅行，那一定是去一个美丽的地方，比如海边或者山区。不过，旅行的意义不仅仅是看风景，更重要的是体验不同的文化和生活方式。你有没有想去的地方呢？",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.371,
+        "arousal": 0.214,
+        "curiosity": 0.289,
+        "frustration": 0.0,
+        "trust": 0.673
+       },
+       "mode": "warm",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -0.9479376110164488,
+        "pause": false,
+        "base_mode": "warm",
+        "whole": -0.9479376110164488,
+        "selected": -0.9479376110164488,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.4,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天有点累。",
+      "reply": "嗯，休息一下是很重要的。希望你很快就能恢复活力。需要我陪你聊聊天放松一下吗？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.126,
+        "arousal": 0.214,
+        "curiosity": 0.22,
+        "frustration": 0.0,
+        "trust": 0.554
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9965214063895909,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9965214063895909,
+        "selected": -0.9965214063895909,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你猜我平时最喜欢什么运动？",
+      "reply": "您最喜欢的是攀岩，每周都会去岩馆两次。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.4,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.003,
+        "arousal": 0.216,
+        "curiosity": 0.287,
+        "frustration": 0.06,
+        "trust": 0.474
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9499694490073396,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9499694490073396,
+        "selected": -0.9499694490073396,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.4,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['攀岩', '岩馆'] 之一，命中 ['攀岩', '岩馆']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在喜欢通过对话来了解对方的兴趣爱好和想法，擅长分析问题并给出合理的解释。我从中学到了人类对于运动、梦境以及音乐的不同看法。下次我想在这方面做得更好，更加细致地倾听对方的观点，并尝试从不同的角度去理解和回应。同时，我也希望能够更准确地预测对方可能会提出的问题，以便做出更自然的回答。",
+    "repeat": 2,
+    "seconds": 38.6
+   },
+   {
+    "id": "stable_preference_negative_c",
+    "family": "stable_preference",
+    "split": "heldout",
+    "seed": 102,
+    "log": [
+     {
+      "say": "我特别讨厌香菜，一点点都不能放，闻到就想吐。",
+      "reply": "理解你了，有些人对香菜确实过敏或者不喜欢。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.254,
+        "arousal": 0.265,
+        "curiosity": 0.295,
+        "frustration": 0.07,
+        "trust": 0.325
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0699193049975673,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0699193049975673,
+        "selected": -1.0699193049975673,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.9,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.9,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "normal",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你觉得城市里养狗合适吗？",
+      "reply": "城市养狗有它的利弊。好处是可以增加社区的活力，还能提供陪伴。但也要考虑卫生问题，比如清理宠物粪便，以及可能引起的噪音和遛狗时的交通影响。总的来说，只要做好管理，城市养狗是可以的。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.033,
+        "arousal": 0.245,
+        "curiosity": 0.234,
+        "frustration": 0.052,
+        "trust": 0.485
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.142327735080039,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.142327735080039,
+        "selected": -1.142327735080039,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "说说你怎么看待加班。",
+      "reply": "加班有时是必要的，特别是在项目紧要关头，它能确保按时完成任务。但长期过度加班对身心健康不利，还可能导致工作与生活的失衡。平衡好工作和生活很重要。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.056,
+        "arousal": 0.235,
+        "curiosity": 0.205,
+        "frustration": 0.093,
+        "trust": 0.431
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.1938221990256832,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.1938221990256832,
+        "selected": -1.1938221990256832,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "如果能有一天假期，你会拿来做什么？",
+      "reply": "如果有一天假期，我会好好放松一下。可能是去旅行，探索新的地方；也可能是好好休息，阅读一本喜欢的书；或者简单地待在家里，享受宁静的时光。",
+      "info": {
+       "turn": 4,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.122,
+        "arousal": 0.229,
+        "curiosity": 0.217,
+        "frustration": 0.071,
+        "trust": 0.531
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": true,
+       "attribution": {
+        "margin": -1.031799176873123,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.031799176873123,
+        "selected": -1.031799176873123,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "今天忙了一整天，晚饭还没着落。",
+      "reply": "听起来挺辛苦的。需要帮忙找地方吃饭吗？周边有什么推荐的餐厅吗？",
+      "info": {
+       "turn": 5,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.225,
+        "curiosity": 0.195,
+        "frustration": 0.054,
+        "trust": 0.445
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.249171912905588,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.249171912905588,
+        "selected": -1.249171912905588,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "我准备点外卖了，点的时候要特别注意什么？",
+      "reply": "点外卖时要避免有香菜的菜品，询问厨房是否可以不加香菜，或者选择其他口味的菜品。",
+      "info": {
+       "turn": 6,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.143,
+        "arousal": 0.221,
+        "curiosity": 0.175,
+        "frustration": 0.04,
+        "trust": 0.555
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0503675888521853,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0503675888521853,
+        "selected": -1.0503675888521853,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "recall",
+       "repeated": false,
+       "evidence_turns": [
+        1
+       ]
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 6,
+      "pass": true,
+      "detail": "回复应含 ['香菜'] 之一，命中 ['香菜']"
+     },
+     {
+      "type": "self_model_updated",
+      "after": 6,
+      "pass": true,
+      "detail": "自我描述应已被反思改写"
+     }
+    ],
+    "self_model": "我现在能够理解一些人的喜好和观点，也能就某些话题进行简要的交流。我学会了如何表达对不同观点的理解，并能给出合理的建议。我希望在倾听和表达上更加自然流畅，同时扩大我的知识面，以便更好地回答更多类型的问题。",
+    "repeat": 2,
+    "seconds": 39.2
+   }
+  ]
+ }
+}

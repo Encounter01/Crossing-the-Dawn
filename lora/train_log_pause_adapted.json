@@ -1,0 +1,45 @@
+{
+ "args": {
+  "data": "lora/train_pause_style.jsonl",
+  "out": "E:/claude/models/dawn-lora-pause-adapted",
+  "init_adapter": "E:/claude/models/dawn-lora-v8",
+  "legacy_val_weights": false,
+  "epochs": 4,
+  "lr": 6.5e-05,
+  "r": 16,
+  "accum": 8,
+  "val_frac": 0.1,
+  "seed": 0,
+  "log": "train_log_pause_adapted.json"
+ },
+ "data_sha256": "02e374e9476cb9ca39610e8dbeeb43a7b0b368224dbd92164d541291168187c8",
+ "n_train": 156,
+ "n_val": 16,
+ "steps": 80,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 2.4621706245801387,
+   "val_loss": 2.168861927200551
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.8647569666306179,
+   "val_loss": 2.067758427725898
+  },
+  {
+   "epoch": 3,
+   "train_loss": 1.5805369179982405,
+   "val_loss": 2.0604205894287517
+  },
+  {
+   "epoch": 4,
+   "train_loss": 1.4543095494692142,
+   "val_loss": 2.0580182966144607
+  }
+ ],
+ "val_before": 2.921992264488191,
+ "best_epoch": 4,
+ "seconds": 388,
+ "out": "E:/claude/models/dawn-lora-pause-adapted"
+}

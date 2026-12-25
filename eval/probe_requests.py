@@ -53,7 +53,9 @@ def summarize(rows):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--adapter", default="")
-    ap.add_argument("--pause-on-insult", action="store_true", help="测试直接攻击识别和暂停分流")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--pause-on-insult", action="store_true", help="测试直接攻击识别和暂停分流")
+    modes.add_argument("--pause-v2", action="store_true", help="测试语境分流 v2")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--suite", choices=["pairs", "transfer", "attribution"], default="pairs")
     ap.add_argument("--seed", type=int)
@@ -61,8 +63,8 @@ def main():
     args = ap.parse_args()
     if args.repeats < 1 or not re.fullmatch(r"[\w.-]+", args.tag):
         ap.error("重复次数应为正数，标签只能包含文字、数字、点、短横线和下划线")
-    if not args.adapter and not args.pause_on_insult:
-        ap.error("请指定 --adapter 或 --pause-on-insult")
+    if not args.adapter and not (args.pause_on_insult or args.pause_v2):
+        ap.error("请指定适配器或选择一版分流")
     if args.seed is None:
         args.seed = {"pairs": 600, "transfer": 800, "attribution": 900}[args.suite]
     stem = "request_" + args.suite
@@ -71,7 +73,7 @@ def main():
     if path.exists():
         ap.error(f"保留已有结果，请另选标签：{path}")
     from dawn.llm import LocalLLM
-    llm = LocalLLM(adapter_dir=args.adapter or None, pause_on_insult=args.pause_on_insult)
+    llm = LocalLLM(adapter_dir=args.adapter or None, pause_on_insult=args.pause_on_insult, pause_v2=args.pause_v2)
     args.adapter = llm.adapter_dir
     rows = []
     for seed in range(args.seed, args.seed + args.repeats):

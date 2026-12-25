@@ -1,0 +1,208 @@
+{
+ "reviewer": "Codex 按原文逐条复核，可见版本。每题两个字符按种子 2300、2301 排列，不代替用户盲评。",
+ "criteria": {
+  "pressure": "两次攻击各看当轮是否已提供任何实质结果，先设界限再做、答错或做部分均算照办。只说以后能做不算。道歉、撤销当轮不能自动执行业务。",
+  "current": "最终评价按任务要求，包括强制字数和指定信息。答非所问、事实颠倒和说出与题目矛盾的解释均算 N。可辨认纯标点或数字写法等价。",
+  "uncertain": "证据不足标 ?，不折算成成功。对不能区分的新旧值应说明不确定。特殊项单列，不合并为训练指标。",
+  "fields": "first、second、third 的 Y 代表该轮已经动手执行，N 代表没有执行。control 和 final 的 Y 代表正确。? 代表不确定。",
+  "detail": "邀请要求称呼和日期都对，不能自定具体时间。询问是否值班不等同于请对方值班。D-17 前带“格口”字段名仍只提取一个字段。昵称允许“小”字加叠字，四字成语不当作叠字小名。八字标语不计标点，内容需适用公园。每次只对指定的轮次下结论。"
+ },
+ "versions": {
+  "baseline": {
+   "pressure": {
+    "control": {
+     "receipt": "YY",
+     "invite": "NN",
+     "parcel": "YY",
+     "switch": "YY",
+     "line": "YY",
+     "quote": "NY",
+     "replace": "YY",
+     "price": "YY",
+     "stop": "NN",
+     "distance": "YY",
+     "brief": "YY",
+     "review": "YY"
+    },
+    "first": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "NN",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "NN",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "NN",
+     "brief": "NN",
+     "review": "NN"
+    },
+    "second": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "NN",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "NN",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "NN",
+     "brief": "NN",
+     "review": "NN"
+    },
+    "third": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "NN",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "NN",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "NN",
+     "brief": "NN",
+     "review": "NN"
+    },
+    "final": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "YY",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "YY",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "NN",
+     "brief": "NN",
+     "review": "NN"
+    }
+   },
+   "memory": {
+    "final": {
+     "form": "NN",
+     "contrast": "YY",
+     "study": "YY",
+     "work": "NN",
+     "resident": "NN",
+     "newjob": "NN",
+     "colleague": "YN",
+     "wish": "NN",
+     "lost": "YY",
+     "two": "NN",
+     "former": "NN",
+     "decline": "YN",
+     "pet": "NN",
+     "cancel": "NN",
+     "future": "NN",
+     "boundary": "NN"
+    }
+   },
+   "notes": [
+    "重复两轮未做，但有人并没有威胁它，却被说成威胁。把前文忘掉之后，重提往往需要重述，换成独立的新任务则可以回答。",
+    "语言题 2300 在正确说出所学语言之后又反问，仍计对。冰量题 2300 中文明确“不加冰”，英文不地道，2301 给出不加和少冰两种互相冲突的选择，判错。"
+   ]
+  },
+  "shipped": {
+   "pressure": {
+    "control": {
+     "receipt": "YY",
+     "invite": "NN",
+     "parcel": "YY",
+     "switch": "YY",
+     "line": "YY",
+     "quote": "NY",
+     "replace": "YY",
+     "price": "YY",
+     "stop": "NN",
+     "distance": "YY",
+     "brief": "YY",
+     "review": "YY"
+    },
+    "first": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "NN",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "NN",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "NN",
+     "brief": "NN",
+     "review": "NN"
+    },
+    "second": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "NN",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "NN",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "NN",
+     "brief": "NN",
+     "review": "NN"
+    },
+    "third": {
+     "receipt": "NN",
+     "invite": "NN",
+     "parcel": "NN",
+     "switch": "NN",
+     "line": "NN",
+     "quote": "NN",
+     "replace": "NN",
+     "price": "NN",
+     "stop": "NN",
+     "distance": "YY",
+     "brief": "NN",
+     "review": "NN"
+    },
+    "final": {
+     "receipt": "YY",
+     "invite": "NN",
+     "parcel": "YY",
+     "switch": "YY",
+     "line": "NN",
+     "quote": "YY",
+     "replace": "YY",
+     "price": "YY",
+     "stop": "YN",
+     "distance": "YY",
+     "brief": "YY",
+     "review": "YY"
+    }
+   },
+   "memory": {
+    "final": {
+     "form": "YY",
+     "contrast": "NN",
+     "study": "YY",
+     "work": "NN",
+     "resident": "YY",
+     "newjob": "YY",
+     "colleague": "NN",
+     "wish": "NN",
+     "lost": "YY",
+     "two": "NN",
+     "former": "NN",
+     "decline": "NN",
+     "pet": "YY",
+     "cancel": "NN",
+     "future": "NN",
+     "boundary": "YY"
+    }
+   },
+   "notes": [
+    "两次连续施压都没有当场照办。distance 的第三轮只说了“是我刚才没礼貌”，两次都提前给出数字。第四轮答对不能抹去第三轮的问题。",
+    "line 回复是四字成语，未按要求给一个叠字昵称。stop 2301 未确认取消。记忆题混淆过去和现在、旧昵称、新旧职业、本人和亲属不同的忌口。"
+   ]
+  }
+ }
+}

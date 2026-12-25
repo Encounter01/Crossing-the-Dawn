@@ -18,7 +18,7 @@ import time
 os.environ["USE_HUB_KERNELS"] = "NO"
 
 import torch
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from dawn.llm import DEFAULT_MODEL_DIR
@@ -44,7 +44,7 @@ def encode(tok, ex):
     return f, [-100] * len(p) + f[len(p):]
 
 
-def evaluate(model, data):
+def evaluate(model, data, legacy_weights=False):
     """在一组样本上算平均损失（按回复 token 数加权）。"""
     model.eval()
     tot = n = 0
@@ -52,7 +52,10 @@ def evaluate(model, data):
         for ids, labels in data:
             out = model(input_ids=torch.tensor([ids], device="cuda"),
                         labels=torch.tensor([labels], device="cuda"))
-            k = sum(1 for x in labels if x != -100) - 1
+            # 因果模型预测 labels[1:]；第一个位置通常已经是被屏蔽的提示 token。
+            k = sum(x != -100 for x in labels[1:])
+            if legacy_weights:
+                k = sum(x != -100 for x in labels) - 1
             tot += out.loss.item() * k
             n += k
     model.train()
@@ -64,6 +67,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=os.path.join(HERE, "train.jsonl"))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--init-adapter", help="在已有适配器的权重上继续微调，使用新的优化器和输出目录")
+    ap.add_argument("--legacy-val-weights", action="store_true", help="复算早期日志时沿用每条有效标签数减一的权重")
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--r", type=int, default=16)
@@ -72,6 +77,11 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--log", default="train_log.json", help="训练记录文件名（写在 lora/ 下）")
     args = ap.parse_args()
+    if args.init_adapter:
+        if not os.path.isfile(os.path.join(args.init_adapter, "adapter_model.safetensors")):
+            ap.error("--init-adapter 需要本地适配器目录")
+        if os.path.exists(args.out) or os.path.exists(os.path.join(HERE, args.log)):
+            ap.error("继续微调时请指定空闲的输出路径与日志名，保留原权重")
     random.seed(args.seed)
     torch.manual_seed(args.seed)
 
@@ -93,8 +103,12 @@ def main():
                                                bnb_4bit_use_double_quant=True))
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
                                             gradient_checkpointing_kwargs={"use_reentrant": False})
-    model = get_peft_model(model, LoraConfig(r=args.r, lora_alpha=2 * args.r, lora_dropout=0.05,
-                                             target_modules=TARGETS, bias="none", task_type="CAUSAL_LM"))
+    if args.init_adapter:
+        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+        args.r = model.peft_config["default"].r
+    else:
+        model = get_peft_model(model, LoraConfig(r=args.r, lora_alpha=2 * args.r, lora_dropout=0.05,
+                                                 target_modules=TARGETS, bias="none", task_type="CAUSAL_LM"))
     model.print_trainable_parameters()
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
@@ -110,7 +124,7 @@ def main():
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_at)
     log = {"args": vars(args), "data_sha256": hashlib.sha256(raw).hexdigest(), "n_train": len(train),
            "n_val": len(val), "steps": total, "epochs": []}
-    v0 = evaluate(model, val)
+    v0 = evaluate(model, val, args.legacy_val_weights)
     print(f"训练前验证损失 {v0:.3f}", flush=True)
     log["val_before"] = v0
     model.train()
@@ -132,7 +146,7 @@ def main():
                 sched.step()
                 opt.zero_grad()
                 step += 1
-        v = evaluate(model, val)
+        v = evaluate(model, val, args.legacy_val_weights)
         log["epochs"].append({"epoch": ep + 1, "train_loss": run / cnt, "val_loss": v})
         if v < best:
             # 只保留验证损失最低的那一轮，防止过拟合（v1 第 3 轮验证损失回升）

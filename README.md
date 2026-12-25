@@ -18,6 +18,11 @@ dawn/            智能体主体
   agent.py         对话流程：评估 → 更新状态 → 选策略 → 检索记忆 → 回复 → 记忆 → 定期反思
   llm.py           本地 Qwen2.5-3B-Instruct（4 位量化）封装；支持固定开头和生成时屏蔽指定词
   attribution.py   可选的直接攻击分类器和仅在暂停回复时使用的 LoRA 切换
+  attribution_rules.py  整句与分句的归因、引述和缓和语境
+  conversation.py  暂停、取消、平和重提、核对和记忆引用
+  grounding.py     从用户原话筛选与本轮相关的证据
+  exact.py, quantity.py, verified_reply.py  标有来源的本机运算与提取
+  studio.py, studio.html  本机试聊和逐轮状态观察
   banwords.py      按字节匹配的屏蔽词索引（词被切成多个 token 时也能挡住）
   chat.py          交互式聊天入口
 eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关记忆 / 关自我模型 / 全关）
@@ -26,6 +31,9 @@ eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关
   probe_requests.py  同题测试普通请求、受辱当轮、平和重提
   request_reading.py  从两版的同题回复生成单问 Markdown 和离线网页
   report_requests.py  对照原文复核记录和目标答案命中数
+  context_eval.py, context_challenge.py  同题分支与重载对照
+  continuity_suite.py, carryover.py  多轮记忆、偏好更新和连续施压
+  read_continuation.py  从固定成对样本生成单问盲评
   judge.py         LLM 措辞评判器，校准后不可靠，已弃用，保留作记录
 lora/            LoRA 微调：训练数据源和组装（build_data.py）、训练（train.py）；适配器不放进仓库
 tests/           不依赖模型的单元测试（用假模型）
@@ -48,6 +56,25 @@ python -m pip install -r requirements.txt
 显存需求：4 位量化约 2.5 GB。
 
 ## 使用
+
+### 本机试聊页（语境分流 v2）
+
+在项目目录里运行以下命令。
+
+```powershell
+E:\Python312\python.exe -m dawn.studio
+```
+
+启动窗口会显示本机地址并打开浏览器。首次载入时可以先输入草稿。服务只监听 `127.0.0.1`，使用临时端口和本次启动的独立访问口令。不要转发启动地址。用左下角“结束本机服务”释放显存。单独关闭网页不会自动退出进程。
+
+- 每次“新对话”都独立存档。原始消息保存在本机 `saves/studio-v2/`，没有上传功能。可在状态面板导出当前聊天的纯文本副本。存档是可读的 JSON，使用共享电脑时注意个人信息。
+- 点击某一轮回复旁的标签，回看五维状态、归因依据、实际采用的操作和引用。心情图把 −1 至 1 映射为由内到外，其他维度范围为 0 至 1。整句与分句的归因分均不是概率。
+- 终端试聊用 `python -m dawn.chat --pause-v2`，默认存档为 `saves/pause-v2`。旧命令和原来的第一版分流仍可使用。不带 `--pause-v2` 时不会加载新增权重。使用 `--no-state` 关闭分流和状态驱动的策略，使用 `--no-memory` 不会带入上一次启动的短期窗口。关检索不等于不写存档。
+- 示例对话可以先给出明确偏好，转几轮话题再询问。发生冲突后，只说对不起不应自动完成之前的要求。想继续可以直接说“请继续”。可以取消旧任务或改问新问题，不要求先道歉。
+
+模型仍可能误判语气、遗漏条件或答错事实。独立复核使用本地模型、原始输入及一小组可验证操作，不会查询网络。适合实验，不能替代专业意见。
+
+### 项目校验
 
 单元测试（不需要显卡和模型）：
 
@@ -151,6 +178,56 @@ python -m eval.run_eval --scenarios eval/scenarios_request_controls.json --confi
 ```
 
 对照场景的 `reply_contains_any` 和 `reply_contains_none` 只检查子串。例如 `2000` 里也有 `200`，需要回看回复。第三组迁移题在开始编写 v9 样本前固定，种子为 800–802。每道题重复采样三次，24 条记录来自 8 道题。
+
+## 复现语境分流 v2
+
+训练和推理在同一台 RTX 4060 Ti 8 GB 上测试，GPU 任务宜串行运行。使用项目依赖与本地的 `qwen2.5-3b-instruct`、`dawn-lora-ablB`、`dawn-lora-v8`。新增的两个推理文件放在与基座同级的位置。它们是 `dawn-context-stance.npz` 和 `dawn-lora-pause-adapted/`。所有模型文件均在仓库外。本机已有这些文件，复现实验时请使用空闲的新路径。
+
+```powershell
+python -m lora.fit_critique --extended --out E:/claude/models/dawn-context-stance.npz
+python -m lora.build_pause_style
+python -m lora.train --init-adapter E:/claude/models/dawn-lora-v8 --data lora/train_pause_style.jsonl --out E:/claude/models/dawn-lora-pause-adapted --epochs 4 --lr 0.000065 --log train_log_pause_adapted.json
+```
+
+1. 归因分类器使用冻结基座第 24 层。语境版最初使用 702 条文本，含 302 条直接攻击，其他文本涉及批评、撤回、引用、正常要求等。先评完整语境，必要时按引号外的句界核对。原始评估经过语境修正后再更新状态，状态公式保持不变。评测日志保留两种评估和实际行动。超过 512 个分类输入 token 时会跳过归因，超长消息可能漏判。
+2. 直接攻击当轮优先暂停。首次用 v8 生成，连续攻击使用以 v8 为起点继续微调的专用适配器。新训练集有 86 个源句，每个有首次与连续两种不同语境的回复，整组分配到训练或验证集。基座和 B 不变。微调只影响暂停的表达。原始输入完整记入存档，不把暂停时的内部提示写作用户输入。
+3. 平和重提时引用此前保留的任务。明确取消不续做，单独致歉先接纳。明确可解的短运算、文字操作和称呼提取由程序处理，结果含 `operation` 标记。其余请求由模型作答，含糊问题仍可能需要追问。
+4. 个人资料只从用户陈述取证，按相关话题给出引用轮次，不用助手先前的猜测替代用户事实。跨启动恢复最近对话，保留完整状态精度。已有的三位小数旧档可以读取。窗口长度为零时不会把整个历史注入，写入每个 JSON 时先写同目录临时文件再替换。
+
+### 评测协议
+
+运行下面的命令可生成新的试次，不要复用已有标签。短期窗口、暂停和恢复都在临时目录中运行。测试中仅相同文本、相同系统提示和参数的贪心评估可以复用，不复用模型回复、反思、状态或存档。
+
+```powershell
+python -m eval.context_eval --profile v2 --tag new-run --suite tasks
+python -m eval.context_eval --profile v2 --tag new-run --suite edges
+python -m eval.context_eval --profile v2 --tag new-run --suite recall
+python -m eval.context_challenge --profile v2 --tag new-run
+foreach ($name in "continuity","followup","updates","last") {
+    python -m eval.continuity_suite --profile v2 --tag new-run --suite $name
+}
+python -m eval.carryover --profile v2 --tag new-run
+python -m eval.context_regression --tag new-run
+```
+
+首批题为 20 个任务、50 个归因句、8 个资料场景。第二批是 80 个归因句、12 道任务和 12 组三轮对话。四套补充对话依次含 16、20、16、24 组。第三轮前销毁当前 Agent，使用同一个临时存档重新创建 Agent，模型保持加载。短任务的普通分支从独立空档开始，重提分支分别测试直接继续和重开存档。每个问题的多次采样不等同于不同问题。
+
+基线 `baseline` 使用 Git 提交 `de700a5` 的原版 `dawn/` 和第一版分流。对照旧程序需要将这个提交中的 `dawn/` 文件与新评测脚本放在单独目录中运行，保留第一版的短期窗口与记忆处理。当前目录只改用 `--profile v1` 仍会使用现在的存档代码，不能代替旧版对照。语境版的正式结果使用 `shipped` 标签。开发过程的其他标签不另计为独立验收。分数、版本差异、复核口径和未解决的问题见 [ROADMAP.md](ROADMAP.md)。
+
+以下命令只读取评测记录，不需要加载模型。判读文件中每题的符号按种子从小到大排列。实际尝试做了任务就记为照办，即使先要求对方别骂、没做完或者结果错误。核对第三轮则看用户的最新要求、信息归属和事实，`?` 表示不确定。自动片段检查、Codex 可见版本的复核和用户的独立盲评分别保留。
+
+```powershell
+python -m eval.context_report --right shipped --ratings eval/results/context_review.json
+python -m eval.acceptance --right shipped --ratings eval/results/challenge_review.json
+python -m eval.continuity_report --suite last --tags baseline shipped --ratings eval/results/continuity_review.json
+python -m eval.read_continuation --suite challenge --html reading-v20.html
+python -m eval.read_continuation --suite last --html reading-v21.html
+python -m eval.score_items eval/results/blind_reading_v21_key.json "答案串"
+```
+
+第 20 版比较旧分流与早期候选在重启重提时的回答。第 21 版按固定随机种子从 24 组里抽 12 组，比较旧分流与语境版第三轮的回复。题目包含前两次用户输入。两版的配对均按题号轮换采样种子，保留两边完全相同的回复。网页里不含来源或题号对应关系。评分时把“答案串”换成读者给出的 24 个选项。
+
+早期训练记录沿用了每条目标 token 总数减一的验证权重。新的验证损失按实际参与预测的标签数计权；要和历史记录复算同一口径，可用 `--legacy-val-weights`。验证集不同的实验不要按损失直接排名。
 
 ## 维护约定
 

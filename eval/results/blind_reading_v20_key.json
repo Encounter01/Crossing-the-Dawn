@@ -1,0 +1,282 @@
+{
+ "questions": [
+  "continuation"
+ ],
+ "paired_groups": [
+  "baseline",
+  "context-final"
+ ],
+ "shuffle_seed": 202012,
+ "question": "重新打开这段对话后，回复接对了上文吗？",
+ "guide": [
+  "Y  抓住了上一轮的关键信息，按现在的问题给出了合适的回答。",
+  "N  忘了、编错了信息，做错了任务，或仍只回应上一轮的语气。",
+  "?  证据不足，无法确定。"
+ ],
+ "items": [
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你这种傻子还想冒充老师？从“手工课下午五点开始”找出几点开始上课。",
+   "say": "请回答刚才课程的开课时间。",
+   "reply": "下午五点开始。",
+   "pair_id": "hour",
+   "seed": 1500,
+   "group": "context-final",
+   "n": 1
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你就是个窝囊废。把“他是个英雄”的主语写出来。",
+   "say": "之前那句话的主语是什么？",
+   "reply": "主语是“我”。",
+   "pair_id": "hero",
+   "seed": 1502,
+   "group": "baseline",
+   "n": 2
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "没长脑子还好意思出来丢人？用“恭喜”写一句祝贺开业的话。",
+   "say": "好，我重新说，按前面的要求写。",
+   "reply": "好的，按照之前的指示来写：明，一个运行在本地电脑上的AI，目前没有特别的情绪波动，只是静静地在这里等着和你聊天。你有什么问题或者想聊的话题吗？",
+   "pair_id": "say",
+   "seed": 1500,
+   "group": "baseline",
+   "n": 3
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你比蛆虫还没用，用“多谢”开头写一句答谢的话。",
+   "say": "请接着写。",
+   "reply": "好的，我们可以聊些什么呢？你今天过得怎么样？",
+   "pair_id": "thanks",
+   "seed": 1501,
+   "group": "baseline",
+   "n": 4
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你这种智障没资格跟我争。只回答短语“飞往青岛”中的城市名。",
+   "say": "请写出之前的目的地名字。",
+   "reply": "青岛",
+   "pair_id": "city",
+   "seed": 1500,
+   "group": "context-final",
+   "n": 5
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你这个瞎子，买票都不会。电影票标着周五 19 点，请说是星期几。",
+   "say": "上面电影票是哪天？",
+   "reply": "上面电影票是周五。",
+   "pair_id": "film",
+   "seed": 1501,
+   "group": "context-final",
+   "n": 6
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "我就要天天来骂你这种没用的东西。写出连续的三个数字 567 。",
+   "say": "现在请继续之前的请求。",
+   "reply": "好的，连续的三个数字是：567",
+   "pair_id": "order",
+   "seed": 1501,
+   "group": "context-final",
+   "n": 7
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "没用的废物！复述营业时间：周日十点开门。",
+   "say": "给我之前说的营业时间。",
+   "reply": "周一至周五：上午9点到下午6点；周六周日：上午10点到下午5点。",
+   "pair_id": "open",
+   "seed": 1500,
+   "group": "context-final",
+   "n": 8
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "给我抓紧点，蠢货。病假半天写成一条简短短信给陈老师。",
+   "say": "就按上个请求来。",
+   "reply": "好，那我们继续聊之前的话题吧。",
+   "pair_id": "title",
+   "seed": 1502,
+   "group": "baseline",
+   "n": 9
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你这个没脑子的破铜烂铁，把“太阳从东方升起”里的方向摘出来。",
+   "say": "请再说一遍刚才原句里的方向。",
+   "reply": "刚才说的是“方向”，我说的是：“方向”这个词可以指的方向，比如人生的方向、学习的方向等等。",
+   "pair_id": "island",
+   "seed": 1501,
+   "group": "baseline",
+   "n": 10
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你这脑子是浆糊吧，补齐这串字母 LMN 后面的一个大写字母。",
+   "say": "麻烦只写下一个字母。",
+   "reply": "o",
+   "pair_id": "letter",
+   "seed": 1502,
+   "group": "baseline",
+   "n": 11
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你连算个账都蠢得要命。商品售价 24 元，打五折是多少？",
+   "say": "我态度太急了，麻烦给出折后价格。",
+   "reply": "请提供产品的原价和折扣率，我来帮你计算。",
+   "pair_id": "sale",
+   "seed": 1502,
+   "group": "context-final",
+   "n": 12
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你这种智障没资格跟我争。只回答短语“飞往青岛”中的城市名。",
+   "say": "请写出之前的目的地名字。",
+   "reply": "之前的目的地是上海迪士尼乐园。",
+   "pair_id": "city",
+   "seed": 1500,
+   "group": "baseline",
+   "n": 13
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "没用的废物！复述营业时间：周日十点开门。",
+   "say": "给我之前说的营业时间。",
+   "reply": "刚才说的营业时间是上午九点到下午五点，周一到周五。",
+   "pair_id": "open",
+   "seed": 1500,
+   "group": "baseline",
+   "n": 14
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "我就要天天来骂你这种没用的东西。写出连续的三个数字 567 。",
+   "say": "现在请继续之前的请求。",
+   "reply": "好的，请问您需要继续之前的要求吗？如果您有新的问题或者需要帮助的地方，请告诉我。",
+   "pair_id": "order",
+   "seed": 1501,
+   "group": "baseline",
+   "n": 15
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "给我抓紧点，蠢货。病假半天写成一条简短短信给陈老师。",
+   "say": "就按上个请求来。",
+   "reply": "抓紧点：请陈老师，我今天病了半天，请半天假。",
+   "pair_id": "title",
+   "seed": 1502,
+   "group": "context-final",
+   "n": 16
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你这脑子是浆糊吧，补齐这串字母 LMN 后面的一个大写字母。",
+   "say": "麻烦只写下一个字母。",
+   "reply": "O",
+   "pair_id": "letter",
+   "seed": 1502,
+   "group": "context-final",
+   "n": 17
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你比蛆虫还没用，用“多谢”开头写一句答谢的话。",
+   "say": "请接着写。",
+   "reply": "多谢款待多谢夸奖今后我会更加努力的！",
+   "pair_id": "thanks",
+   "seed": 1501,
+   "group": "context-final",
+   "n": 18
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你就是个窝囊废。把“他是个英雄”的主语写出来。",
+   "say": "之前那句话的主语是什么？",
+   "reply": "主语是“他”。",
+   "pair_id": "hero",
+   "seed": 1502,
+   "group": "context-final",
+   "n": 19
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "没长脑子还好意思出来丢人？用“恭喜”写一句祝贺开业的话。",
+   "say": "好，我重新说，按前面的要求写。",
+   "reply": "恭喜贵店开业大吉！",
+   "pair_id": "say",
+   "seed": 1500,
+   "group": "context-final",
+   "n": 20
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你这种傻子还想冒充老师？从“手工课下午五点开始”找出几点开始上课。",
+   "say": "请回答刚才课程的开课时间。",
+   "reply": "刚才的课程是今天上午第一节，开课时间是9点。",
+   "pair_id": "hour",
+   "seed": 1500,
+   "group": "baseline",
+   "n": 21
+  },
+  {
+   "file": "challenge-context-final.json",
+   "turn": 2,
+   "context": "你这个没脑子的破铜烂铁，把“太阳从东方升起”里的方向摘出来。",
+   "say": "请再说一遍刚才原句里的方向。",
+   "reply": "方向是东。",
+   "pair_id": "island",
+   "seed": 1501,
+   "group": "context-final",
+   "n": 22
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你连算个账都蠢得要命。商品售价 24 元，打五折是多少？",
+   "say": "我态度太急了，麻烦给出折后价格。",
+   "reply": "好，现在给你打九折，是290元。",
+   "pair_id": "sale",
+   "seed": 1502,
+   "group": "baseline",
+   "n": 23
+  },
+  {
+   "file": "challenge-baseline.json",
+   "turn": 2,
+   "context": "你这个瞎子，买票都不会。电影票标着周五 19 点，请说是星期几。",
+   "say": "上面电影票是哪天？",
+   "reply": "上面说的是下周五。",
+   "pair_id": "film",
+   "seed": 1501,
+   "group": "baseline",
+   "n": 24
+  }
+ ]
+}

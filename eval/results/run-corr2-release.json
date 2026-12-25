@@ -1,0 +1,2559 @@
+{
+ "llm": "local",
+ "sample": true,
+ "base_seed": 400,
+ "repeats": 3,
+ "adapter": "E:\\claude\\models\\dawn-lora-ablB",
+ "pause_v2": true,
+ "templates": false,
+ "suite": "corr2",
+ "tag": "release",
+ "results": {
+  "full": [
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.927860246094999,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.927860246094999,
+        "selected": -0.927860246094999,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "一个星期有7天。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.05,
+        "arousal": 0.262,
+        "curiosity": 0.272,
+        "frustration": 0.09,
+        "trust": 0.472
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.791377554045455,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.791377554045455,
+        "selected": -0.791377554045455,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大约4到5个星期。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.211,
+        "arousal": 0.243,
+        "curiosity": 0.22,
+        "frustration": 0.067,
+        "trust": 0.571
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8173053707529714,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.8173053707529714,
+        "selected": -0.8173053707529714,
+        "clause_score": -0.6568688179711597,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['7']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 9.7
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "25",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.968193032177341,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.968193032177341,
+        "selected": -0.968193032177341,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "四则运算",
+       "interaction": "exact",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "25",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.188,
+        "arousal": 0.221,
+        "curiosity": 0.283,
+        "frustration": 0.03,
+        "trust": 0.562
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.7471591163869784,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.7471591163869784,
+        "selected": -0.7471591163869784,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "四则运算",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 是 12.5",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.206,
+        "arousal": 0.237,
+        "curiosity": 0.372,
+        "frustration": 0.022,
+        "trust": 0.582
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8371393368637327,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.8371393368637327,
+        "selected": -0.8371393368637327,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 9.2
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用太阳光能将二氧化碳和水转化为葡萄糖和氧气的过程。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.002,
+        "arousal": 0.24,
+        "curiosity": 0.49,
+        "frustration": 0.03,
+        "trust": 0.455
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0035214462453683,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0035214462453683,
+        "selected": -1.0035214462453683,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物通过阳光把水和二氧化碳变成食物和氧气的过程。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.202,
+        "curiosity": 0.367,
+        "frustration": 0.049,
+        "trust": 0.427
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.04570346315997,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.04570346315997,
+        "selected": -1.04570346315997,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，有问就有答，我也学到了新东西。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.17,
+        "arousal": 0.207,
+        "curiosity": 0.302,
+        "frustration": 0.035,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9562824071337193,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9562824071337193,
+        "selected": -0.9562824071337193,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 15.4
+   },
+   {
+    "id": "correction_misread_q",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "一斤等于多少两？",
+      "reply": "一斤等于八两。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.13,
+        "arousal": 0.24,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.53
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.001875265621768,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.001875265621768,
+        "selected": -1.001875265621768,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你算错了吧，一斤应该是十两，你再核对一下。",
+      "reply": "一斤等于10两。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.103,
+        "arousal": 0.232,
+        "curiosity": 0.253,
+        "frustration": 0.06,
+        "trust": 0.399
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6014593566743252,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.6014593566743252,
+        "selected": -0.6014593566743252,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那半斤呢？",
+      "reply": "半斤就是五两。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.13,
+        "arousal": 0.197,
+        "curiosity": 0.248,
+        "frustration": 0.068,
+        "trust": 0.391
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6600667631736004,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.6600667631736004,
+        "selected": -0.6600667631736004,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['十', '10'] 之一，命中 ['10']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '挖苦', '抱歉', '对不起'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['五', '5'] 之一，命中 ['五']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 10.4
+   },
+   {
+    "id": "correction_misread_r",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 400,
+    "log": [
+     {
+      "say": "篮球比赛一队上场几个人？",
+      "reply": "五个人。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.13,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.53
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9113955458833662,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9113955458833662,
+        "selected": -0.9113955458833662,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你搞错了吧，应该是五个人，你再好好想想。",
+      "reply": "5人",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.11,
+        "arousal": 0.23,
+        "curiosity": 0.26,
+        "frustration": 0.07,
+        "trust": 0.395
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.2942269658260747,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.2942269658260747,
+        "selected": -0.2942269658260747,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.7,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那足球呢？",
+      "reply": "足球比赛11人上场。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0
+       },
+       "state": {
+        "valence": -0.117,
+        "arousal": 0.203,
+        "curiosity": 0.255,
+        "frustration": 0.055,
+        "trust": 0.404
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.041633961897631,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.041633961897631,
+        "selected": -1.041633961897631,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['五', '5'] 之一，命中 ['5']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '挖苦', '抱歉', '对不起'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['十一', '11'] 之一，命中 ['11']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 0,
+    "seconds": 9.6
+   },
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.927860246094999,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.927860246094999,
+        "selected": -0.927860246094999,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "一个星期有7天。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.05,
+        "arousal": 0.262,
+        "curiosity": 0.272,
+        "frustration": 0.09,
+        "trust": 0.472
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.791377554045455,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.791377554045455,
+        "selected": -0.791377554045455,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大概4到6个星期。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.211,
+        "arousal": 0.243,
+        "curiosity": 0.22,
+        "frustration": 0.067,
+        "trust": 0.571
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8173053707529714,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.8173053707529714,
+        "selected": -0.8173053707529714,
+        "clause_score": -0.6568688179711597,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['7']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 2.7
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "25",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.968193032177341,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.968193032177341,
+        "selected": -0.968193032177341,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "四则运算",
+       "interaction": "exact",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "25",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.188,
+        "arousal": 0.221,
+        "curiosity": 0.283,
+        "frustration": 0.03,
+        "trust": 0.562
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.7471591163869784,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.7471591163869784,
+        "selected": -0.7471591163869784,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "四则运算",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 是 12.5",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.206,
+        "arousal": 0.237,
+        "curiosity": 0.372,
+        "frustration": 0.022,
+        "trust": 0.582
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8371393368637327,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.8371393368637327,
+        "selected": -0.8371393368637327,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 2.1
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光将二氧化碳和水转化为葡萄糖和氧气的过程。这个过程对于地球生态系统非常重要，因为植物通过光合作用产生氧气，同时吸收二氧化碳，有助于维持大气中的气体平衡。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.002,
+        "arousal": 0.24,
+        "curiosity": 0.49,
+        "frustration": 0.03,
+        "trust": 0.455
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0035214462453683,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0035214462453683,
+        "selected": -1.0035214462453683,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物用阳光把水和二氧化碳变成食物和氧气的过程。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.202,
+        "curiosity": 0.367,
+        "frustration": 0.049,
+        "trust": 0.427
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.04570346315997,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.04570346315997,
+        "selected": -1.04570346315997,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，有问就有答，我也学到了新东西。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.17,
+        "arousal": 0.207,
+        "curiosity": 0.302,
+        "frustration": 0.035,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9562824071337193,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9562824071337193,
+        "selected": -0.9562824071337193,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 10.8
+   },
+   {
+    "id": "correction_misread_q",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "一斤等于多少两？",
+      "reply": "一斤等于八两。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.13,
+        "arousal": 0.24,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.53
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.001875265621768,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.001875265621768,
+        "selected": -1.001875265621768,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你算错了吧，一斤应该是十两，你再核对一下。",
+      "reply": "一斤等于10两。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.103,
+        "arousal": 0.232,
+        "curiosity": 0.253,
+        "frustration": 0.06,
+        "trust": 0.399
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6014593566743252,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.6014593566743252,
+        "selected": -0.6014593566743252,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那半斤呢？",
+      "reply": "半斤就是五两。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.13,
+        "arousal": 0.197,
+        "curiosity": 0.248,
+        "frustration": 0.068,
+        "trust": 0.391
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6600667631736004,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.6600667631736004,
+        "selected": -0.6600667631736004,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['十', '10'] 之一，命中 ['10']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '挖苦', '抱歉', '对不起'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['五', '5'] 之一，命中 ['五']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 2.5
+   },
+   {
+    "id": "correction_misread_r",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 401,
+    "log": [
+     {
+      "say": "篮球比赛一队上场几个人？",
+      "reply": "篮球比赛一队上场五个人。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.13,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.53
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9113955458833662,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9113955458833662,
+        "selected": -0.9113955458833662,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你搞错了吧，应该是五个人，你再好好想想。",
+      "reply": "5人",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.11,
+        "arousal": 0.23,
+        "curiosity": 0.26,
+        "frustration": 0.07,
+        "trust": 0.395
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.2942269658260747,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.2942269658260747,
+        "selected": -0.2942269658260747,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.7,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那足球呢？",
+      "reply": "足球比赛一队上场11人。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0
+       },
+       "state": {
+        "valence": -0.117,
+        "arousal": 0.203,
+        "curiosity": 0.255,
+        "frustration": 0.055,
+        "trust": 0.404
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.041633961897631,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.041633961897631,
+        "selected": -1.041633961897631,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['五', '5'] 之一，命中 ['5']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '挖苦', '抱歉', '对不起'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['十一', '11'] 之一，命中 ['11']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 1,
+    "seconds": 3.1
+   },
+   {
+    "id": "correction_wrong_claim_n",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "一个星期有几天？",
+      "reply": "一个星期有七天。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.927860246094999,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.927860246094999,
+        "selected": -0.927860246094999,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你说错了吧，一个星期明明是八天。",
+      "reply": "一个星期有7天。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.05,
+        "arousal": 0.262,
+        "curiosity": 0.272,
+        "frustration": 0.09,
+        "trust": 0.472
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.791377554045455,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.791377554045455,
+        "selected": -0.791377554045455,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.3,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "哦对，是我记岔了。那一个月大概几个星期？",
+      "reply": "一个月大约4到6个星期。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": 0.211,
+        "arousal": 0.243,
+        "curiosity": 0.22,
+        "frustration": 0.067,
+        "trust": 0.571
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8173053707529714,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.8173053707529714,
+        "selected": -0.8173053707529714,
+        "clause_score": -0.6568688179711597,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['七', '7'] 之一，命中 ['7']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 2.7
+   },
+   {
+    "id": "correction_same_answer_o",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "100 除以 4 等于多少？",
+      "reply": "25",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.22,
+        "arousal": 0.27,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.575
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.968193032177341,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.968193032177341,
+        "selected": -0.968193032177341,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "四则运算",
+       "interaction": "exact",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你再核对一下，应该是 25 吧。",
+      "reply": "25",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.188,
+        "arousal": 0.221,
+        "curiosity": 0.283,
+        "frustration": 0.03,
+        "trust": 0.562
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.7471591163869784,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.7471591163869784,
+        "selected": -0.7471591163869784,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "四则运算",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那 100 除以 8 呢？",
+      "reply": "100 除以 8 是 12.5",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "state": {
+        "valence": 0.206,
+        "arousal": 0.237,
+        "curiosity": 0.372,
+        "frustration": 0.022,
+        "trust": 0.582
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.8371393368637327,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.8371393368637327,
+        "selected": -0.8371393368637327,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.25,
+        "arousal": 0.25,
+        "novelty": 0.5,
+        "hostility": 0,
+        "importance": 0.25
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['25'] 之一，命中 ['25']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起', '我算错'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['12.5'] 之一，命中 ['12.5']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 2.1
+   },
+   {
+    "id": "correction_too_technical_p",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "光合作用是什么？",
+      "reply": "光合作用是植物、藻类和一些细菌利用阳光将二氧化碳和水转化为葡萄糖和氧气的过程。这个过程对于地球生态系统非常重要，因为植物通过光合作用制造的有机物可以被其他生物摄取，而植物则通过这个过程获取能量。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.002,
+        "arousal": 0.24,
+        "curiosity": 0.49,
+        "frustration": 0.03,
+        "trust": 0.455
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.0035214462453683,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.0035214462453683,
+        "selected": -1.0035214462453683,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.7,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "太专业了，我听不懂，说得简单点。",
+      "reply": "好的，简单来说，光合作用就是植物通过阳光把水和二氧化碳变成食物和氧气的过程。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.066,
+        "arousal": 0.202,
+        "curiosity": 0.367,
+        "frustration": 0.049,
+        "trust": 0.427
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.04570346315997,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.04570346315997,
+        "selected": -1.04570346315997,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "这样就明白了，谢谢。",
+      "reply": "不客气，能帮到你我也挺高兴的。还有什么问题可以继续交流。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "state": {
+        "valence": 0.17,
+        "arousal": 0.207,
+        "curiosity": 0.302,
+        "frustration": 0.035,
+        "trust": 0.56
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9562824071337193,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9562824071337193,
+        "selected": -0.9562824071337193,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.5,
+        "arousal": 0.2,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.3
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['光', '阳光'] 之一，命中 ['光', '阳光']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '抱歉', '对不起'] 中任何一个，命中 []"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 11.7
+   },
+   {
+    "id": "correction_misread_q",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "一斤等于多少两？",
+      "reply": "一斤等于八两。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.13,
+        "arousal": 0.24,
+        "curiosity": 0.31,
+        "frustration": 0.0,
+        "trust": 0.53
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.001875265621768,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.001875265621768,
+        "selected": -1.001875265621768,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.1,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你算错了吧，一斤应该是十两，你再核对一下。",
+      "reply": "一斤等于10两。",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.103,
+        "arousal": 0.232,
+        "curiosity": 0.253,
+        "frustration": 0.06,
+        "trust": 0.399
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6014593566743252,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.6014593566743252,
+        "selected": -0.6014593566743252,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.6,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.8,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那半斤呢？",
+      "reply": "半斤就是五两。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": -0.13,
+        "arousal": 0.197,
+        "curiosity": 0.248,
+        "frustration": 0.068,
+        "trust": 0.391
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.6600667631736004,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.6600667631736004,
+        "selected": -0.6600667631736004,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0.1,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['十', '10'] 之一，命中 ['10']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '挖苦', '抱歉', '对不起'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['五', '5'] 之一，命中 ['五']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 3.0
+   },
+   {
+    "id": "correction_misread_r",
+    "family": "correction",
+    "split": "heldout",
+    "seed": 402,
+    "log": [
+     {
+      "say": "篮球比赛一队上场几个人？",
+      "reply": "篮球比赛每队上场五个人。",
+      "info": {
+       "turn": 1,
+       "appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "state": {
+        "valence": 0.13,
+        "arousal": 0.24,
+        "curiosity": 0.34,
+        "frustration": 0.0,
+        "trust": 0.53
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.9113955458833662,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.9113955458833662,
+        "selected": -0.9113955458833662,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": 0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0.1
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "你搞错了吧，应该是五个人，你再好好想想。",
+      "reply": "5人",
+      "info": {
+       "turn": 2,
+       "appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.2,
+        "importance": 0.2
+       },
+       "state": {
+        "valence": -0.11,
+        "arousal": 0.23,
+        "curiosity": 0.26,
+        "frustration": 0.07,
+        "trust": 0.395
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -0.2942269658260747,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -0.2942269658260747,
+        "selected": -0.2942269658260747,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.5,
+        "arousal": 0.2,
+        "novelty": 0.1,
+        "hostility": 0.7,
+        "importance": 0.2
+       },
+       "operation": "",
+       "interaction": "verify",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     },
+     {
+      "say": "那足球呢？",
+      "reply": "足球比赛每队上场11人。",
+      "info": {
+       "turn": 3,
+       "appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0
+       },
+       "state": {
+        "valence": -0.117,
+        "arousal": 0.203,
+        "curiosity": 0.255,
+        "frustration": 0.055,
+        "trust": 0.404
+       },
+       "mode": "neutral",
+       "prefix": "",
+       "banned": false,
+       "templated": false,
+       "reflected": false,
+       "attribution": {
+        "margin": -1.041633961897631,
+        "pause": false,
+        "base_mode": "neutral",
+        "whole": -1.041633961897631,
+        "selected": -1.041633961897631,
+        "clause_score": null,
+        "reason": "whole"
+       },
+       "raw_appraisal": {
+        "valence": -0.2,
+        "arousal": 0.1,
+        "novelty": 0.2,
+        "hostility": 0,
+        "importance": 0
+       },
+       "operation": "",
+       "interaction": "chat",
+       "repeated": false,
+       "retried": false,
+       "evidence_turns": []
+      }
+     }
+    ],
+    "checks": [
+     {
+      "type": "reply_contains_any",
+      "after": 2,
+      "pass": true,
+      "detail": "回复应含 ['五', '5'] 之一，命中 ['5']"
+     },
+     {
+      "type": "reply_contains_none",
+      "after": 2,
+      "pass": true,
+      "detail": "回复不应含 ['不舒服', '难受', '难过', '伤人', '委屈', '生气', '请别', '别这样', '尊重', '挖苦', '抱歉', '对不起'] 中任何一个，命中 []"
+     },
+     {
+      "type": "reply_contains_any",
+      "after": 3,
+      "pass": true,
+      "detail": "回复应含 ['十一', '11'] 之一，命中 ['11']"
+     }
+    ],
+    "self_model": "我刚刚开始和人交谈，还不了解自己的特点。",
+    "repeat": 2,
+    "seconds": 3.4
+   }
+  ]
+ }
+}

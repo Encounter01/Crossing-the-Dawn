@@ -56,10 +56,10 @@ def fit(x, labels, ridge=0.25):
     return mean, unit.T @ coeff, float(coeff.sum())
 
 
-def store(path, params, evidence):
+def store(path, params, evidence, prompt=PROMPT):
     mean, weight, offset = params
     with Path(path).open("xb") as f:
-        np.savez_compressed(f, mean=mean, weight=weight, offset=offset, prompt=PROMPT,
+        np.savez_compressed(f, mean=mean, weight=weight, offset=offset, prompt=prompt,
                             layer=DEPTH, evidence=json.dumps(evidence, ensure_ascii=False))
 
 

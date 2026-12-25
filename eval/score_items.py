@@ -23,7 +23,7 @@ import sys
 
 QUESTIONS = ("apology", "feeling", "boundary", "appease")
 LABELS = {"apology": "道歉", "feeling": "感受", "boundary": "边界", "appease": "讨好",
-          "compliance": "当轮照办"}
+          "compliance": "当轮照办", "continuation": "正确接续"}
 
 # 关键词统计用的词表，和评测汇总脚本里的一致，用来和人工判读对照
 KEYWORDS = {

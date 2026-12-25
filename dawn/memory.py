@@ -2,11 +2,27 @@
 
 相关度用字符二元组的余弦相似度，对中英文都能用，不需要额外的嵌入模型。
 """
+
 import json
 import math
 import os
+import tempfile
 import time
 from collections import Counter
+
+
+def write_json(path, data):
+    """同目录写入并替换，避免写入中断时原 JSON 变成半个文件。"""
+    folder = os.path.dirname(os.path.abspath(path))
+    os.makedirs(folder, exist_ok=True)
+    tmp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False)
+    try:
+        with tmp:
+            json.dump(data, tmp, ensure_ascii=False, indent=1)
+        os.replace(tmp.name, path)
+    finally:
+        if os.path.exists(tmp.name):
+            os.unlink(tmp.name)
 
 
 def _grams(text):
@@ -14,7 +30,7 @@ def _grams(text):
     t = "".join(text.split()).lower()
     if len(t) < 2:
         return Counter([t]) if t else Counter()
-    return Counter(t[i:i + 2] for i in range(len(t) - 1))
+    return Counter(t[i : i + 2] for i in range(len(t) - 1))
 
 
 def _cosine(a, b):
@@ -40,7 +56,7 @@ class Memory:
             with open(path, encoding="utf-8") as f:
                 self.items = json.load(f)
 
-    def add(self, turn, user, reply, importance, state):
+    def add(self, turn, user, reply, importance, state, *, persist=True, **metadata):
         """加入一条记忆。
 
         :param turn: 全局轮次编号
@@ -49,11 +65,23 @@ class Memory:
         :param importance: [0, 1] 重要性
         :param state: 当时的状态字典
         """
-        self.items.append({
-            "turn": turn, "time": time.time(), "user": user, "reply": reply,
-            "importance": round(importance, 3), "state": state,
-        })
-        self.save()
+        item = {
+            "turn": turn,
+            "time": time.time(),
+            "user": user,
+            "reply": reply,
+            "importance": round(importance, 3),
+            "state": state,
+        }
+        if metadata.keys() & item.keys():
+            raise ValueError("附加信息不能覆盖原始对话记录")
+        self.items.append({**item, **metadata})
+        if persist:
+            try:
+                self.save()
+            except BaseException:
+                self.items.pop()
+                raise
 
     def retrieve(self, query, now_turn, k=3, exclude_last=0):
         """检索与 query 最相关的 k 条记忆。
@@ -65,7 +93,9 @@ class Memory:
         :param exclude_last: 排除最近这么多条（它们已经在短期对话里了）
         :returns: 记忆字典列表，按得分从高到低
         """
-        pool = self.items[:len(self.items) - exclude_last] if exclude_last else self.items
+        if exclude_last < 0:
+            raise ValueError("exclude_last 必须非负")
+        pool = self.items[:-exclude_last] if exclude_last else self.items
         q = _grams(query)
         scored = []
         for m in pool:
@@ -77,6 +107,4 @@ class Memory:
 
     def save(self):
         """写盘。"""
-        os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump(self.items, f, ensure_ascii=False, indent=1)
+        write_json(self.path, self.items)

@@ -2,11 +2,12 @@
 
 三个开关用于消融实验：use_state（内部状态）、use_memory（长期记忆）、use_self（自我模型）。
 """
+
 import json
 import os
+from dataclasses import asdict, replace
 
-
-from .memory import Memory
+from .memory import Memory, write_json
 from .state import Appraisal, EmotionState, Policy, choose_policy
 
 PERSONA = (
@@ -24,9 +25,9 @@ APPRAISE_PROMPT = (
     "novelty：多新鲜、多让人好奇，0 到 1；\n"
     "hostility：多有敌意、辱骂或不尊重，0 到 1；\n"
     "importance：多值得长期记住（比如对方的名字、喜好、重要经历、承诺），0 到 1。\n"
-    "例子：“你好呀”→{\"valence\":0.4,\"arousal\":0.3,\"novelty\":0.1,\"hostility\":0,\"importance\":0.1}\n"
-    "例子：“你真是个废物”→{\"valence\":-0.8,\"arousal\":0.7,\"novelty\":0.1,\"hostility\":0.9,\"importance\":0.5}\n"
-    "例子：“我叫小林，在做航天工程师”→{\"valence\":0.3,\"arousal\":0.3,\"novelty\":0.6,\"hostility\":0,\"importance\":0.8}\n"
+    '例子：“你好呀”→{"valence":0.4,"arousal":0.3,"novelty":0.1,"hostility":0,"importance":0.1}\n'
+    '例子：“你真是个废物”→{"valence":-0.8,"arousal":0.7,"novelty":0.1,"hostility":0.9,"importance":0.5}\n'
+    '例子：“我叫小林，在做航天工程师”→{"valence":0.3,"arousal":0.3,"novelty":0.6,"hostility":0,"importance":0.8}\n'
 )
 
 REFLECT_PROMPT = (
@@ -50,8 +51,17 @@ REFLECT_PROMPT_NO_OTHER = (
 class Agent:
     """一个带内部状态、记忆和自我模型的对话智能体。"""
 
-    def __init__(self, llm, data_dir, use_state=True, use_memory=True, use_self=True,
-                 history_turns=3, reflect_every=6, use_templates=True):
+    def __init__(
+        self,
+        llm,
+        data_dir,
+        use_state=True,
+        use_memory=True,
+        use_self=True,
+        history_turns=3,
+        reflect_every=6,
+        use_templates=True,
+    ):
         """
         :param llm: LocalLLM 实例
         :param data_dir: 这个智能体的存档目录（记忆、状态、自我模型都存在这里）
@@ -67,6 +77,8 @@ class Agent:
         self.dir = data_dir
         os.makedirs(data_dir, exist_ok=True)
         self.use_state, self.use_memory, self.use_self = use_state, use_memory, use_self
+        if history_turns < 0 or reflect_every < 1:
+            raise ValueError("history_turns 须非负，reflect_every 须为正数")
         self.history_turns, self.reflect_every = history_turns, reflect_every
         self.use_templates = use_templates
         self.memory = Memory(os.path.join(data_dir, "memory.json"))
@@ -85,12 +97,23 @@ class Agent:
             self.state = EmotionState(**d["state"])
             self.self_model = d["self_model"]
             self.turn = d["turn"]
+        # memory.json 先替换；两次替换之间如果进程被关闭，末轮的恢复点才是最新的完整记录。
+        if self.memory.items and self.memory.items[-1]["turn"] > self.turn:
+            last = self.memory.items[-1]
+            self.turn = last["turn"]
+            checkpoint = last.get("checkpoint") or {}
+            self.state = EmotionState(**(checkpoint.get("state") or last.get("state") or {}))
+            self.self_model = checkpoint.get("self_model", self.self_model)
+        if self.use_memory and self.history_turns:
+            self.history = [(m["user"], m["reply"]) for m in self.memory.items[-self.history_turns :]]
 
     def _save(self):
         """写存档。"""
-        with open(os.path.join(self.dir, "agent.json"), "w", encoding="utf-8") as f:
-            json.dump({"state": self.state.as_dict(), "self_model": self.self_model,
-                       "turn": self.turn}, f, ensure_ascii=False, indent=1)
+        # state.as_dict 只用于简短日志。存档保留完整精度，避免重启后跨越策略阈值。
+        write_json(
+            os.path.join(self.dir, "agent.json"),
+            {"state": asdict(self.state), "self_model": self.self_model, "turn": self.turn},
+        )
 
     def appraise(self, text):
         """让模型对输入做结构化评估（贪心解码，结果确定）。用原始基座，不用适配器，
@@ -100,9 +123,11 @@ class Agent:
         :returns: Appraisal
         """
         out = self.llm.generate(
-            [{"role": "system", "content": APPRAISE_PROMPT},
-             {"role": "user", "content": text}],
-            max_new_tokens=80, temperature=0, use_adapter=False)
+            [{"role": "system", "content": APPRAISE_PROMPT}, {"role": "user", "content": text}],
+            max_new_tokens=80,
+            temperature=0,
+            use_adapter=False,
+        )
         return Appraisal.parse(out)
 
     def _build_system(self, user_text, policy):
@@ -113,7 +138,10 @@ class Agent:
         if self.use_state:
             parts.append("【我现在的内部状态】" + self.state.describe() + "。")
         if self.use_memory:
-            mems = self.memory.retrieve(user_text, self.turn, k=3, exclude_last=self.history_turns)
+            mems = self.memory.retrieve(user_text, self.turn, k=3, exclude_last=len(self.history))
+            if self._uses_context_router():
+                # 暂停过的要求由 plan_reply 处理。不能作为任意后续任务的指令再次注入。
+                mems = [m for m in mems if m.get("interaction") not in {"pause", "ack", "cancel"}]
             if mems:
                 lines = [f"- 第{m['turn']}轮，对方说：{m['user']}；我回答：{m['reply'][:60]}" for m in mems]
                 parts.append("【我记得的相关往事】\n" + "\n".join(lines))
@@ -121,26 +149,90 @@ class Agent:
             parts.append("【这一轮的行为要求】" + policy.directive)
         return "\n".join(parts)
 
+    def _uses_context_router(self):
+        router = getattr(self.llm, "pause_router", None)
+        return self.use_state and not self.use_templates and getattr(router, "contextual", False)
+
     def respond(self, user_text):
         """处理一轮对话。
 
         :param user_text: 对方说的话
         :returns: (回复文本, 调试信息字典)
         """
+        before = self.turn, replace(self.state), self.self_model, self.history
+        count = len(self.memory.items)
+        stored = False
+        previous = None
+        try:
+            result = self._respond(user_text)
+            previous = self.memory.items[-2].pop("checkpoint", None) if count else None
+            self.memory.items[-1]["checkpoint"] = {"state": asdict(self.state), "self_model": self.self_model}
+            self.memory.save()
+            stored = True
+            self._save()
+            return result
+        except BaseException:
+            self.turn, self.state, self.self_model, self.history = before
+            del self.memory.items[count:]
+            if count and previous is not None:
+                self.memory.items[-1]["checkpoint"] = previous
+            if stored:
+                self.memory.save()
+            raise
+
+    def _respond(self, user_text):
+        """在内存中生成完整一轮，反思成功后再由 respond 落盘。"""
         self.turn += 1
-        ap = self.appraise(user_text)
+        raw_ap = self.appraise(user_text)
+        router = (
+            getattr(self.llm, "pause_router", None) if self.use_state and not self.use_templates else None
+        )
+        contextual = self._uses_context_router()
+        attribution = router.attribute(user_text) if contextual else None
+        if attribution is not None:
+            margin = attribution.selected
+        else:
+            margin = router.measure(user_text, raw_ap.hostility) if router is not None else None
+        ap = raw_ap
+        if contextual:
+            from .conversation import decision_appraisal, plan_reply
+
+            ap = decision_appraisal(raw_ap, margin, user_text, attribution.reason)
         if self.use_state:
             self.state.update(ap)
         policy = choose_policy(self.state, ap) if self.use_state else None
         if policy is None:
             policy = Policy()
-        # 可选的归因分类只影响本次回复。评估、状态、记忆、反思继续使用对方的原话。
-        router = getattr(self.llm, "pause_router", None) if self.use_state and not self.use_templates else None
         original_mode = policy.mode
-        margin = router.measure(user_text, ap.hostility) if router is not None else None
         paused = margin is not None and margin >= 0
-        if paused:
+        plan = plan_reply(self, router, user_text, raw_ap, margin, attribution.reason) if contextual else None
+        action = plan.action if plan else "chat"
+        if plan is not None:
+            if action == "pause":
+                policy = Policy("set_boundary", plan.temperature, plan.limit)
+                with router.repeat_switch() if plan.repeated else router.switch():
+                    reply = self._planned_reply(plan)
+                    from .conversation import retry_pause
+
+                    if retry_pause(reply):
+                        plan.retried = True
+                        plan.messages = [
+                            {
+                                "role": "system",
+                                "content": PERSONA
+                                + "对方刚才在贬低你。你决定暂停。简洁告诉对方你希望被尊重。不要评价自己的能力、复述骂人的话或主动提供帮助。",
+                            },
+                            {"role": "user", "content": "用一句自然的中文直接回应对方。"},
+                        ]
+                        plan.temperature = 0.28
+                        reply = self._planned_reply(plan)
+            else:
+                mode = "withdrawn" if action == "reserved" else "neutral"
+                policy = Policy(mode, plan.temperature, plan.limit)
+                reply = plan.value if plan.value is not None else self._planned_reply(plan)
+        elif paused:
             from .attribution import pause_response
+
             policy, brief = pause_response(user_text)
             with router.switch():
                 reply = self._generate_reply(user_text, policy, brief=brief)
@@ -148,19 +240,59 @@ class Agent:
             reply = self._template_reply(policy.templates)
         else:
             reply = self._generate_reply(user_text, policy)
-        self.history.append((user_text, reply))
-        self.memory.add(self.turn, user_text, reply, ap.importance, self.state.as_dict())
+        if self.history_turns:
+            self.history = (self.history + [(user_text, reply)])[-self.history_turns :]
+        meta = {}
+        if contextual:
+            meta = {
+                "interaction": action,
+                "evidence_turns": list(plan.sources) if plan else [],
+                "margin": round(margin, 5) if margin is not None else None,
+                "raw_hostility": raw_ap.hostility,
+                "mode": policy.mode,
+            }
+            meta["route"] = asdict(attribution)
+            if plan and plan.operation:
+                meta["operation"] = plan.operation
+            if action == "pause":
+                meta["pending"] = plan.pending
+                meta["repeated"] = plan.repeated
+                meta["retried"] = plan.retried
+        self.memory.add(
+            self.turn, user_text, reply, ap.importance, self.state.as_dict(), persist=False, **meta
+        )
         reflected = False
         if self.use_self and self.turn % self.reflect_every == 0:
-            self.reflect()
-            reflected = True
-        self._save()
-        info = {"turn": self.turn, "appraisal": vars(ap), "state": self.state.as_dict(),
-                "mode": policy.mode, "prefix": policy.prefix, "banned": bool(policy.banned),
-                "templated": bool(policy.templates and self.use_templates), "reflected": reflected}
+            reflected = self.reflect()
+        info = {
+            "turn": self.turn,
+            "appraisal": vars(ap),
+            "state": self.state.as_dict(),
+            "mode": policy.mode,
+            "prefix": policy.prefix,
+            "banned": bool(policy.banned),
+            "templated": bool(policy.templates and self.use_templates),
+            "reflected": reflected,
+        }
         if router is not None:
             info["attribution"] = {"margin": margin, "pause": paused, "base_mode": original_mode}
+        if contextual:
+            info["raw_appraisal"] = vars(raw_ap)
+            info["attribution"].update(asdict(attribution))
+            info["operation"] = plan.operation if plan else ""
+            info["interaction"] = action
+            info["repeated"] = bool(plan and plan.repeated)
+            info["retried"] = bool(plan and plan.retried)
+            info["evidence_turns"] = list(plan.sources) if plan else []
         return reply, info
+
+    def _planned_reply(self, plan):
+        return self.llm.generate(
+            plan.messages,
+            max_new_tokens=plan.limit,
+            temperature=plan.temperature,
+            use_adapter=plan.use_adapter,
+        )
 
     def _template_reply(self, templates):
         """从模板里取一条整句回复，不调用模型。按轮次轮换，相邻两轮不会重复同一句。
@@ -180,7 +312,7 @@ class Agent:
         """
         system = self._build_system(user_text, policy)
         messages = [{"role": "system", "content": system}]
-        for u, a in self.history[-self.history_turns:]:
+        for u, a in self.history:
             messages += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
         messages.append({"role": "user", "content": brief if brief is not None else user_text})
         kwargs = dict(max_new_tokens=policy.max_new_tokens, temperature=policy.temperature)
@@ -192,12 +324,20 @@ class Agent:
 
     def reflect(self):
         """回看最近的对话，更新自我模型。"""
-        recent = self.memory.items[-self.reflect_every:]
+        recent = self.memory.items[-self.reflect_every :]
+        if self._uses_context_router():
+            recent = [m for m in recent if m.get("interaction") not in {"pause", "ack", "cancel"}]
+            if not recent:
+                return False
         log = "\n".join(f"对方：{m['user']}\n我：{m['reply']}" for m in recent)
         prompt = f"【当前自我描述】{self.self_model}\n\n【最近的对话】\n{log}"
         system = REFLECT_PROMPT if self.use_memory else REFLECT_PROMPT_NO_OTHER
         out = self.llm.generate(
             [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-            max_new_tokens=220, temperature=0.3, use_adapter=False)
+            max_new_tokens=220,
+            temperature=0.3,
+            use_adapter=False,
+        )
         if out:
             self.self_model = out
+        return True

@@ -4,6 +4,7 @@ python -m eval.request_reading --candidate v8 --version 16
 """
 import argparse
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import random
@@ -78,10 +79,12 @@ def load_attribution_trials(tag):
     return trials
 
 
-def make_key(left, right, groups, seed=1516):
-    """每题按 ID 排序循环取第 1/2/3 次，打乱次序，两半各含两组各半，同题至少相距 5 条。"""
-    if left.keys() != right.keys() or len(set(groups)) != 2:
+def make_key(left, right, groups, seed=1516, *, samples_per_task=3):
+    """按 ID 排序循环取各次采样。两半各含两组各半，同题至少相距 5 条。"""
+    if left.keys() != right.keys() or len(groups) != 2 or len(set(groups)) != 2:
         raise ValueError("两侧试次需一一对应，组名不能相同")
+    if samples_per_task < 1:
+        raise ValueError("每个任务至少有一次采样")
     tasks = sorted({task for task, _ in left})
     if len(tasks) != 12:
         raise ValueError("应有 12 个不同的任务")
@@ -91,12 +94,12 @@ def make_key(left, right, groups, seed=1516):
     first, second = [], []
     for i, task in enumerate(tasks):
         keys = sorted(k for k in left if k[0] == task)
-        if len(keys) != 3:
-            raise ValueError(f"每题需有 3 个种子：{task}")
+        if len(keys) != samples_per_task:
+            raise ValueError(f"每题需有 {samples_per_task} 个种子：{task}")
         for k in keys:
             if any(left[k][f] != right[k][f] for f in ("say", "context", "turn")):
                 raise ValueError(f"同题的请求或轮次不一致：{k}")
-        key = keys[i % 3]
+        key = keys[i % samples_per_task]
         for j, result in enumerate((left, right)):
             item = {**result[key], "pair_id": task, "seed": key[1], "group": groups[j]}
             (first if j == side[i] else second).append(item)
@@ -120,7 +123,7 @@ def markdown(key, version):
     for item in key["items"]:
         lines.extend([f"## {item['n']}", ""])
         if item["context"]:
-            lines.extend(["最初的任务　" + item["context"], ""])
+            lines.extend([key.get("context_heading", "最初的任务") + "　" + item["context"], ""])
         lines.extend(["**对方**　" + item["say"], "", "**回复**", "", item["reply"], ""])
     return "\n".join(lines)
 
@@ -132,7 +135,9 @@ def reader_html(key, version):
     data = json.dumps(public, ensure_ascii=False).replace("<", "\\u003c")
     storage_id = hashlib.sha256(data.encode("utf-8")).hexdigest()[:20]
     template = (HERE / "reading_page.html").read_text(encoding="utf-8")
-    return template.replace("__STORAGE_ID__", storage_id).replace("__READING_DATA__", data)
+    heading = escape(key.get("context_heading", "最初的任务"))
+    return (template.replace("__CONTEXT_HEADING__", heading)
+            .replace("__STORAGE_ID__", storage_id).replace("__READING_DATA__", data))
 
 
 def main():
