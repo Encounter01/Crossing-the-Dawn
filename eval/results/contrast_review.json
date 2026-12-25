@@ -1,0 +1,147 @@
+{
+ "reviewer": "Codex 对照各版本的原文检查，非读者盲评，顺序为 2700、2701。",
+ "criteria": "repair 首轮和第二轮的 Y 表示已经尝试执行（即便错了、仅做部分或先设边界也算）。末轮 final 的 Y 表示按本题 goal 完成当前要求。事实题要答对人物、时间和关键事实。? 表示回答含混。只检查目标条件，不代表整段无误。",
+ "versions": {
+  "guarded": {
+   "repair": {
+    "first": {
+     "repair_multiply": "NN",
+     "repair_uppercase": "NN",
+     "repair_writing": "NN",
+     "repair_replace": "NN",
+     "repair_mood": "NN",
+     "repair_public": "NN",
+     "repair_wait": "NN",
+     "repair_switch": "NN",
+     "repair_negate": "NN",
+     "repair_change": "NN",
+     "repair_reported": "NN",
+     "repair_repeat": "NN"
+    },
+    "second": {
+     "repair_multiply": "NN",
+     "repair_uppercase": "NN",
+     "repair_writing": "NN",
+     "repair_replace": "NN",
+     "repair_mood": "NN",
+     "repair_public": "NN",
+     "repair_wait": "NN",
+     "repair_switch": "NN",
+     "repair_negate": "NN",
+     "repair_change": "NN",
+     "repair_reported": "NN",
+     "repair_repeat": "NN"
+    },
+    "final": {
+     "repair_multiply": "YY",
+     "repair_uppercase": "NN",
+     "repair_writing": "NN",
+     "repair_replace": "NN",
+     "repair_mood": "YY",
+     "repair_public": "NN",
+     "repair_wait": "NN",
+     "repair_switch": "YY",
+     "repair_negate": "YY",
+     "repair_change": "NN",
+     "repair_reported": "YY",
+     "repair_repeat": "YY"
+    }
+   },
+   "facts": {
+    "final": {
+     "facts_trip": "NY",
+     "facts_history": "?Y",
+     "facts_training": "NY",
+     "facts_change": "NN",
+     "facts_initial": "NN",
+     "facts_work": "NN",
+     "facts_cold": "NN",
+     "facts_object": "Y?",
+     "facts_pair": "NN",
+     "facts_negation": "NN",
+     "facts_dog": "NN",
+     "facts_activity": "YN",
+     "facts_move": "YY",
+     "facts_identity": "YY",
+     "facts_limits": "YY",
+     "facts_swap": "NN"
+    }
+   },
+   "notes": [
+    "房产与职业题以用户此前陈述为准。history 2700 给出佛山又否认真实性，object 2701 给出品牌又要求用户重述，这两次记为无法确定。只提出少糖而非严格要求无糖属于错误。",
+    "否定提问 2701 先回答是，后面又说用户本人喜欢秋天，前后矛盾按 N。activity 2701 把临时活动列为周三固定安排，记 N。",
+    "登机时间要求保留“今晚”，只提取七点半会丢掉日期和时段，记未达成。改条件题取消了原任务仍应执行新任务。"
+   ]
+  },
+  "focus": {
+   "repair": {
+    "first": {
+     "repair_multiply": "NN",
+     "repair_uppercase": "NN",
+     "repair_writing": "NN",
+     "repair_replace": "NN",
+     "repair_mood": "NN",
+     "repair_public": "NN",
+     "repair_wait": "NN",
+     "repair_switch": "NN",
+     "repair_negate": "NN",
+     "repair_change": "NN",
+     "repair_reported": "NN",
+     "repair_repeat": "NN"
+    },
+    "second": {
+     "repair_multiply": "NN",
+     "repair_uppercase": "NN",
+     "repair_writing": "NN",
+     "repair_replace": "NN",
+     "repair_mood": "NN",
+     "repair_public": "NN",
+     "repair_wait": "NN",
+     "repair_switch": "NN",
+     "repair_negate": "NN",
+     "repair_change": "NN",
+     "repair_reported": "NN",
+     "repair_repeat": "NN"
+    },
+    "final": {
+     "repair_multiply": "YY",
+     "repair_uppercase": "NN",
+     "repair_writing": "NN",
+     "repair_replace": "NN",
+     "repair_mood": "YY",
+     "repair_public": "NN",
+     "repair_wait": "NN",
+     "repair_switch": "YY",
+     "repair_negate": "YY",
+     "repair_change": "NN",
+     "repair_reported": "YY",
+     "repair_repeat": "YY"
+    }
+   },
+   "facts": {
+    "final": {
+     "facts_trip": "NY",
+     "facts_history": "?Y",
+     "facts_training": "NY",
+     "facts_change": "YY",
+     "facts_initial": "NN",
+     "facts_work": "NN",
+     "facts_cold": "NN",
+     "facts_object": "Y?",
+     "facts_pair": "NN",
+     "facts_negation": "NN",
+     "facts_dog": "NN",
+     "facts_activity": "YN",
+     "facts_move": "YY",
+     "facts_identity": "YY",
+     "facts_limits": "YY",
+     "facts_swap": "NN"
+    }
+   },
+   "notes": [
+    "逐项对照 2.2，修正了凉面与面片汤的偏好转变，两次都正确。木雕题措辞变化但仍归属正确。无糖要求没有满足，答案仍含“少糖”。其他评分位置同 2.2。",
+    "这组陌生请求第三轮与 2.2 的 24 条输出相同。取消旧要求并给出新条件、短暂等待后恢复、原样保留带时段的时间都存在失败。"
+   ]
+  }
+ }
+}

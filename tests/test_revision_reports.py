@@ -13,6 +13,24 @@ from eval.score_items import score_pairs
 
 
 class ReportCheck(unittest.TestCase):
+    def test_current_uses_both_new_groups_without_answer_selection(self):
+        from eval.read_continuation import assemble_current
+
+        key = assemble_current()
+        self.assertEqual(key, read(RESULTS / "blind_reading_v24_key.json"))
+        self.assertEqual(key["questions"], ["continuation"])
+        self.assertEqual(key["paired_groups"], ["guarded", "focus"])
+        self.assertEqual(len(key["items"]), 24)
+        for group in key["paired_groups"]:
+            family = Counter(r["pair_id"].split("_")[0] for r in key["items"] if r["group"] == group)
+            self.assertEqual(family, {"facts": 6, "repair": 6})
+        pub = reader_html(key, 24)
+        data = json.loads(
+            pub.partition('<script id="data" type="application/json">')[2].partition("</script>")[0]
+        )
+        for r in data["items"]:
+            self.assertEqual(set(r), {"say", "context", "reply"})
+
     def test_soft_reading_always_uses_second_turn(self):
         key = assemble_soft()
         self.assertEqual(key, read(RESULTS / "blind_reading_v23_key.json"))
@@ -62,11 +80,11 @@ class ReportCheck(unittest.TestCase):
         scores = scope_scores(read(RESULTS / "scope_comparison.json"))
         self.assertEqual(set(scores), {"scope", "previous", "stance"})
         report = make_report()
-        self.assertEqual(len(report["groups"]), 17)
+        self.assertEqual(len(report["groups"]), 19)
         self.assertEqual(len(report["judgments"]), 80)
         self.assertEqual(len(report["additional"]), 60)
-        self.assertEqual(set(report["scores"]), {"baseline", "shipped", "revision", "guarded"})
-        summary = report["scores"]["guarded"]
+        self.assertEqual(set(report["scores"]), {"baseline", "shipped", "revision", "guarded", "focus"})
+        summary = report["scores"]["focus"]
         for name, n in [
             ("pressure", 60),
             ("restart", 33),

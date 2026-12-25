@@ -40,17 +40,29 @@ _TRAVEL = re.compile(
     r"出差|旅程|旅途|目的地|航班|车次|前往|搬到|住在|现在住|旅行|居住|现居|住处|住址|去的地方|(?:想|打算|计划|准备|决定|将要|预计)(?:在|下|今|明|后|上|周|个|月|年|一|二|三|四|五|六|日|天|要){0,8}去"
 )
 _JOB = re.compile(
+    r"任教|执教|授课|教书|任课|教哪|教什么|"
+    r"在[^，。；！\s]{1,24}(?:教(?!(?:我|他|她|你|别人|孩子|小孩))|负责|任职|带班|授课|坐诊|任[\u4e00-\u9fff]{1,6}职)|"
+    r"(?:在|去)[^，。；！\s]{1,16}(?:开过?|经营|管理|创办)[^，。；！\s]{0,12}(?:店|铺|厂|馆|公司|工作室|学校|班|站|客栈)|"
     r"从事|职业|工作(?!日|量|效率|计划|报告|场合)|上班|就职|转行|任职|实习|换(?:了)?工作|做.{1,10}(?:师|员|编辑|美术|经理)|"
     r"在[^，。；！\s]{1,15}(?:当|担任|做(?!饭|菜|题|什么|作业|运动)|工作)"
 )
-_LEARN = re.compile(r"自学|进修|在学|学习|学的(?:是|哪)|学过|练习|语言|外语|课程|上.{1,6}课|练的")
+_LEARN = re.compile(
+    r"自学|进修|在学|学习|学的(?:是|哪)|学过|练习|语言|外语|课程|上.{1,6}课|练的|哪门课|报.{0,12}[班课]|选.{0,8}课"
+)
+_OCCUPATION = re.compile(
+    r"我(?:平时|一直|原来|之前|那时|最近|现在|目前|本来|以前|过去|曾经|原先|自己|其实)?"
+    r"(?:本职|职业)?是(?!(?:不是|说|想|否|指|在|为了))[^，。！？]{1,20}"
+)
+_ORDERING = re.compile(
+    r"点单|点餐|不[要放加]糖|不加|少(?:油|盐|糖|冰|辣)|加冰|配料|店家|店员|备注|忌口|不放|口味|过敏|餐厅|外卖"
+)
 _TIME_LEAD = re.compile(
     r"^(?:在)?(?:搬来|搬家|入职|换工作|换城市|转行|辞职|结婚|上学|毕业|搬到[^，。；]{1,6})"
     r"(?:之)?(?:以前|之前|以后|之后|前|后)[，, ]*$"
 )
 _NOW = re.compile(r"现在|目前|如今|眼下|已经|换了|改为|后来|刚刚|从此|最近|改成|接下来")
 _EARLIER = re.compile(
-    r"曾经|那时候|当时|原先|原本|过去|从前|当年|以前|之前|此前|起初|老家|曾在|前年|去年|上个月|前几年"
+    r"曾经|那时候|当时|原先|原来|原本|过去|从前|当年|以前|之前|此前|起初|老家|曾在|前年|去年|上个月|前几年"
 )
 _PLANNED = re.compile(r"明年|后年|下月|下个月|将来|未来|打算|计划|准备|预计|想去")
 _HISTORY_QUERY = re.compile(
@@ -93,13 +105,13 @@ def topic(text):
         or re.search(r"我是|我在|我做|我姓|我从事|我.{0,7}(?:上班|职业|工作|出差)", text)
     ):
         kinds.add("identity")
-    if _FOOD.search(text) or _DIET.search(text):
+    if _FOOD.search(text) or _DIET.search(text) or _ORDERING.search(text):
         kinds.add("food")
     if _ROUTINE.search(text):
         kinds.add("preference")
         if re.search(r"(?:会|常|只|每次|一般|通常|是|时)点", text):
             kinds.add("food")
-    if _JOB.search(text):
+    if _JOB.search(text) or _OCCUPATION.search(text):
         kinds.add("identity")
     if _LEARN.search(text):
         kinds.add("study")
@@ -180,7 +192,8 @@ def shared_evidence(items, query, limit):
         if not text:
             continue
         owners = set(_RELATION.findall(text))
-        if compare and people.intersection(owners) and (topic(text) or overlaps(query, text)):
+        relevant = overlaps(_RELATION.sub(" ", query), text) or topic(query) & topic(text)
+        if compare and people.intersection(owners) and relevant:
             found[r["turn"]] = text
         if i and owners and _REATTRIBUTE.search(text):
             prior = statement(items[i - 1])
@@ -244,8 +257,12 @@ def evidence(items, query, limit=4):
         or _ID.search(query)
         or _PREF.search(query)
         or _PERSONAL_HABIT.search(query)
-        or "我" in query
-        and bool(_JOB.search(query) or _TRAVEL.search(query))
+        or (
+            "我" in query
+            and bool(
+                _JOB.search(query) or _TRAVEL.search(query) or _LEARN.search(query) or _ORDERING.search(query)
+            )
+        )
         or re.search(
             r"上次|之前|提过|记得|我的|我本人|我的偏好|目的地|目前我|按.{0,6}要求|我的喜好|我.{0,10}(?:在哪|哪座|做什么|工作|地点|住在|要去)|这次.{0,5}去|去哪[个里儿]|现在住|我住|我.{0,8}居住",
             query,
@@ -256,7 +273,7 @@ def evidence(items, query, limit=4):
         (_DECLARE.search(query) or _CALL.search(query))
         and _STABLE.search(query)
         and not re.search(
-            r"[?？]|什么|哪|多少|谁|记得|帮我|怎么|如何|请问|给我|介绍我|推荐|想知道|告诉我|猜",
+            r"[?？]|什么|哪|多少|谁|记得|帮我|怎么|如何|请问|给我|介绍我|推荐|想知道|告诉我|猜|按.{0,14}(?:喊我|叫我|称呼我)",
             _REMEMBER.sub("", query),
         )
     ):
@@ -267,7 +284,8 @@ def evidence(items, query, limit=4):
     if not (personal or food_choice or ("pet" in kinds and re.search(r"我|它|名牌|名字|狗牌|猫牌", query))):
         return []
     matches = []
-    for row in reversed(items):
+    for index in range(len(items) - 1, -1, -1):
+        row = items[index]
         raw = row["user"].strip()
         if (
             len(raw) > 220
@@ -276,13 +294,33 @@ def evidence(items, query, limit=4):
         ):
             continue
         text = personal_excerpt(raw)
+        implicit_owner = False
+        if (
+            not text
+            and index
+            and re.match(
+                r"^(?:现在|后来|目前|最近|从此|接下来|如今|以前|原先|目前已经)(?:更|又|最|也|还是|开始|已经|转而|改成|换成|改为|不再|很|比较|特别|有点)*"
+                r"(?:喜欢|爱吃|爱喝|讨厌|习惯|常去|想吃|想喝|偏爱|住在|搬到|在学|在做|在练)",
+                raw,
+            )
+        ):
+            previous = statement(items[index - 1])
+            if (
+                previous
+                and _DECLARE.search(previous)
+                and not _RELATION.search(previous)
+                and (topic(raw) & topic(previous) or _TRAVEL.search(raw) and _TRAVEL.search(previous))
+                and not _RELATION.search(raw)
+            ):
+                text = raw
+                implicit_owner = True
         speaker = _QUOTED.sub("…", text)
         if (
             row.get("interaction") in {"pause", "cancel", "ack"}
             or not text
             or "?" in text
             or "？" in text
-            or not (_DECLARE.search(speaker) or _CALL.search(speaker))
+            or not (_DECLARE.search(speaker) or _CALL.search(speaker) or implicit_owner)
             or not (
                 _STABLE.search(speaker)
                 or _CALL.search(speaker)
@@ -290,6 +328,8 @@ def evidence(items, query, limit=4):
                 or _TRAVEL.search(speaker)
                 or _JOB.search(speaker)
                 or _LEARN.search(speaker)
+                or _OCCUPATION.search(speaker)
+                or _ORDERING.search(speaker)
             )
         ):
             continue
@@ -297,12 +337,19 @@ def evidence(items, query, limit=4):
         if _JOB.search(query) and not (
             _JOB.search(speaker)
             or _NAME.search(speaker)
-            or re.search(
-                r"我(?:现在|之前|原来|以前|目前)?是(?:个|一名|一个|位|一位)?[^，。！？]{1,18}", speaker
-            )
+            or _OCCUPATION.search(speaker)
+            or overlaps(query, speaker)
         ):
             if not (tags & (kinds - {"identity"})):
                 continue
+        # “工作时叫我……”是称呼适用范围，不能当作职业或工作地点本身。
+        if (
+            _JOB.search(query)
+            and _CALL.search(speaker)
+            and not re.search(r"称呼|我叫|名字|姓名|大家叫|我是谁|介绍我", query)
+            and not _JOB.search(re.sub(r"工作(?:时|场合|期间|中)|上班(?:时|期间)", "", speaker))
+        ):
+            continue
         if "study" in kinds and "study" not in tags and not kinds & {"identity", "food", "preference"}:
             continue
         if "journey" in kinds and not ({"journey", "identity"} & tags):
@@ -350,12 +397,20 @@ def evidence(items, query, limit=4):
             and _JOB.search(speaker)
             and _NOW.search(speaker)
             and not _HISTORY_QUERY.search(query)
-            and not re.search("名字|叫|称呼|我是谁|介绍我|姓名|爱好|喜欢|习惯", query)
+            and not re.search("名字|叫|称呼|我是谁|介绍我|姓名|爱好|喜欢|习惯|活动|平时|业余", query)
         ):
             break
         if len(matches) >= limit:
             break
     selected = list(reversed(matches[:limit]))
+    if (
+        len(selected) > 1
+        and _EARLIER.search(query)
+        and not re.search(r"分别|比较|变化|区别|和现在|与现在|各自|现在|现在的|目前|之后|后来|更改", query)
+    ):
+        past = [m for m in selected if _EARLIER.search(m["text"]) or overlaps(query, m["text"])]
+        if past and any(overlaps(query, m["text"]) for m in past):
+            return past
     time_word = re.search(r"去年|前年|上个月|上周|前天|昨天|明年|下个月|下周", query)
     if time_word and not re.search(r"分别|比较|变化|区别|和现在|与现在|各自", query):
         exact_period = [m for m in selected if time_word[0] in m["text"]]
@@ -380,7 +435,8 @@ def recall_messages(facts, query):
         "只用与本轮有关的资料，若有更正，以最近的明确说法为准。"
         "推荐或选择时先考虑对方明确喜欢或想避开的内容。缺资料就坦白说不知道，不要猜测。\n"
     )
-    if any(f.get("roles") for f in facts):
+    multi = any(f.get("roles") for f in facts)
+    if multi:
         system += "这是涉及不同人物的原始记录。先确认各人分别做了什么，再答问题。如果用户纠正某条资料属于别人，应按更正后的归属来回答，不能把别人的特征当成用户的。"
     name = None
     for f in facts:
@@ -388,6 +444,10 @@ def recall_messages(facts, query):
         match = _NAME.search(_QUOTED.sub("…", f["text"]))
         if match and not match[1].startswith(("你", "他", "她")):
             name = match[1]
+    if multi and re.search(r"谁|还是|是我吗", query):
+        system += "只需指出与所问行为相符的人。先核对每一个分句中的主语。用户的亲友、同事不是用户本人。"
+    if "identity" in topic(query) and "preference" in topic(query) and _JOB.search(query):
+        system += "如果用户同时问了工作和业余活动，分别给出职业和活动，两部分都要回答。"
     if name and _ID.search(query) and not any(_CALL.search(f["text"]) for f in facts):
         system += f"用户自报的称呼是「{name}」。当询问用户名字和职业时，两项都要回答。"
     if any("过敏" in f["text"] for f in facts):

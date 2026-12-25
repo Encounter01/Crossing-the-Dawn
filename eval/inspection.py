@@ -1,4 +1,4 @@
-"""从三版原始记录和公开的逐条复核构建离线对照页，不使用模型。"""
+"""从多版原始记录和逐条复核构建离线对照页，不使用模型。"""
 
 from pathlib import Path
 import argparse
@@ -9,7 +9,7 @@ from .acceptance import load_validated, stats
 from .request_reading import read, RESULTS, HERE, TASKS
 
 
-CURRENT = "guarded"
+CURRENT = "focus"
 
 
 def fixed_path(tag, suite):
@@ -487,8 +487,9 @@ def make_report():
     protocol, _ = series_inputs()
     notes = read(RESULTS / "carryover_review.json")["versions"]
     series = {}
-    sequence_tags = ["baseline", "shipped", "revision", CURRENT]
+    sequence_tags = ["baseline", "shipped", "guarded", CURRENT]
     scores["revision"] = {}
+    scores["guarded"] = {}
     for tag in sequence_tags:
         series[tag] = series_rows(read(RESULTS / f"carryover-{tag}.json"))
         counts = series_scores(series[tag], notes[tag])
@@ -611,7 +612,9 @@ def make_report():
         long_records.append(dict(title=label, runs=[[stage]]))
     add("30 轮跨进程对话", ["本轮"], long_records, 1, list(range(3001, 3031)))
     add_new_trials(add, scores, checks)
+    add_contrast(add, scores)
     from .scope_probe import validate as check_scope
+
     extra = read(RESULTS / "scope_comparison.json")
     check_scope(extra)
     additional = [
@@ -633,7 +636,7 @@ def add_new_trials(add, scores, checks):
     from .context_report import observations
     from .repair_branches import SEEDS, STAGES, inputs, validate, scores as tally
 
-    arms = ["revision", CURRENT]
+    arms = ["revision", "guarded", CURRENT]
     marks = read(RESULTS / "repair_review.json")["versions"]
     pairs = {}
     memory = {}
@@ -642,6 +645,10 @@ def add_new_trials(add, scores, checks):
         counts = tally(pairs[tag], marks[tag])
         for name in STAGES:
             scores[tag]["repair_" + name] = [counts[name].get("Y", 0), len(pairs[tag])]
+            scores[tag]["repair_" + name + "_local"] = [
+                sum(bool(v[name]["info"].get("operation")) for v in pairs[tag].values()),
+                len(pairs[tag]),
+            ]
         memory[tag] = validated(RESULTS / f"timeline-{tag}.json")
         marks_by_seed = observations(memory[tag], checks["timeline"][tag])
         scores[tag]["timeline"] = [sum(v == "Y" for v in marks_by_seed.values()), len(memory[tag])]
@@ -718,6 +725,85 @@ def add_new_trials(add, scores, checks):
             runs.append(steps)
         records.append(dict(title=f"{i + 1:02d}  " + titles[i], runs=runs))
     add("分清人物与时间", ["第一轮", "第二轮", "重启后第三轮"], records, 2, [2600, 2601])
+
+
+def add_contrast(add, scores):
+    from .contrast_dialogue import source, validated, scores as tally
+
+    versions = ["guarded", CURRENT]
+    protocol, _ = source()
+    notes = read(RESULTS / "contrast_review.json")["versions"]
+    data = {t: validated(read(RESULTS / f"contrast-{t}.json")) for t in versions}
+    for tag in versions:
+        metrics = tally(data[tag], notes[tag])
+        for name, value in metrics.items():
+            family = name.split("_", 1)[0]
+            scores[tag]["new_" + name] = [
+                value if isinstance(value, int) else value.get("Y", 0),
+                len(data[tag][family]),
+            ]
+    for family, title, short in [
+        (
+            "repair",
+            "新题 · 缓和与换题",
+            [
+                "乘法",
+                "英文大写",
+                "感谢照看",
+                "换字",
+                "情绪询问",
+                "登机时间",
+                "给老师写祝福",
+                "撤销写作",
+                "生日贺词",
+                "修改算式",
+                "叠写",
+                "连续催促",
+            ],
+        ),
+        (
+            "facts",
+            "新题 · 人物与时间",
+            [
+                "同事行程",
+                "旧花店",
+                "不同运动",
+                "口味转变",
+                "私下称呼",
+                "白天和周四",
+                "饮料甜度",
+                "厨房电器",
+                "两份工作",
+                "喜欢秋天",
+                "猫与狗",
+                "周三活动",
+                "现居地",
+                "木雕手艺",
+                "食物过敏",
+                "喝茶习惯",
+            ],
+        ),
+    ]:
+        cases = [x for x in protocol["cases"] if x["family"] == family]
+        items = []
+        for i, (c, caption) in enumerate(zip(cases, short, strict=True)):
+            runs = []
+            for idx, seed in enumerate(protocol["seeds"]):
+                raw = [data[t][family][c["id"], seed] for t in versions]
+                steps = [
+                    dict(seed=seed, models=versions, turns=[turn(v) for v in samples])
+                    for samples in zip(*(r["turns"] for r in raw), strict=True)
+                ]
+                steps[2]["goal"] = c["goal"]
+                for m, tag in enumerate(versions):
+                    label = notes[tag][family]
+                    if family == "repair":
+                        for n, name in enumerate(("first", "second")):
+                            steps[n]["turns"][m]["attempt"] = label[name][c["id"]][idx]
+                    steps[2]["turns"][m]["judgement"] = label["final"][c["id"]][idx]
+                runs.append(steps)
+            items.append(dict(title=f"{i + 1:02d}  " + caption, runs=runs))
+        add(title, ["第一轮", "第二轮", "重启后第三轮"], items, 2, protocol["seeds"])
 
 
 def render():

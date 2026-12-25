@@ -181,16 +181,65 @@ def assemble_soft(left="revision", right="guarded", folder=RESULTS):
     return key
 
 
+def assemble_current(left="guarded", right="focus", folder=RESULTS):
+    """收尾用的单问。两类问题各取六对，抽样只依据预先写好的题号。"""
+    from .contrast_dialogue import source, validated
+
+    questions, _ = source()
+    rng = random.Random(2424)
+    selected = set()
+    for family in ("facts", "repair"):
+        names = sorted(c["id"] for c in questions["cases"] if c["family"] == family)
+        selected.update(rng.sample(names, 6))
+
+    def trials_for(tag):
+        path = folder / f"contrast-{tag}.json"
+        data = validated(read(path))
+        result = {}
+        for subset in data.values():
+            for key, trial in subset.items():
+                if key[0] not in selected:
+                    continue
+                x, y, z = trial["turns"]
+                result[key] = dict(
+                    file=path.name,
+                    turn=3,
+                    context=f"① {x['say']}\n② {y['say']}",
+                    say=z["say"],
+                    reply=z["reply"],
+                )
+        return result
+
+    key = make_key(trials_for(left), trials_for(right), [left, right], seed=2425, samples_per_task=2)
+    key.update(
+        questions=["continuation"],
+        selection_seed=2424,
+        context_heading="对方前两次说的话",
+        question="这次回复接对了对方最新的意思吗？",
+        guide=[
+            "Y  用对了上文，按最新要求答对了当前问题。",
+            "N  弄错人物、时间或条件，没做明确重提的任务，或仍在做已取消的事。",
+            "?  从前文和回复看不出来。",
+        ],
+    )
+    return key
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--left")
-    ap.add_argument("--suite", choices=("challenge", "last", "repeated", "soft"), default="challenge")
+    ap.add_argument(
+        "--suite", choices=("challenge", "last", "repeated", "soft", "current"), default="challenge"
+    )
     ap.add_argument("--right")
     ap.add_argument("--version", type=int)
     ap.add_argument("--html", type=Path)
     args = ap.parse_args()
-    args.left = args.left or ("revision" if args.suite == "soft" else "baseline")
-    if args.suite == "soft":
+    args.left = args.left or {"soft": "revision", "current": "guarded"}.get(args.suite, "baseline")
+    if args.suite == "current":
+        key = assemble_current(args.left, args.right or "focus")
+        args.version = 24 if args.version is None else args.version
+    elif args.suite == "soft":
         key = assemble_soft(args.left, args.right or "guarded")
         args.version = 23 if args.version is None else args.version
     elif args.suite == "repeated":

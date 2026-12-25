@@ -153,9 +153,19 @@ def message_body(text):
     """分离当前请求与开头的致歉。没有新请求时不从致歉中臆造任务。"""
     parts = clauses(text, commas=True)
     first = 0
-    while len(parts) > 1 and APOLOGY.search(parts[0]) and not ASK.search(parts[0]):
-        pos = text.find(parts[0], first)
-        first = pos + len(parts.pop(0))
+    for part in parts[:-1]:
+        # 剥离仅复述情绪的开场。否定、操作条件和数据都留给当前的任务。
+        plain = _NONREQUEST.sub("", part)
+        social = _REGRET.search(part) or _REPAIR_QUESTION.fullmatch(part) or _SOCIAL_CHECK.search(part)
+        if not (social or APOLOGY.search(part) or _WAIT.fullmatch(part)):
+            break
+        if _QUOTED.search(part) or re.search(
+            r"\d|改成|换成|调整为|实际|不要再|作废|取消|每[个箱包盒]|应该是", part
+        ):
+            break
+        if (ASK.search(plain) or _DIRECT_REQUEST.search(plain)) and not _REPAIR_QUESTION.fullmatch(part):
+            break
+        first = text.find(part, first) + len(part)
     return text[first:].lstrip() or text
 
 
@@ -168,7 +178,13 @@ def dialogue_act(text):
         return "ack"
     # 把问候、道歉和回顾中提及的指令排除，仅看新提出的请求。
     # “刚才不该催你继续算。现在请重算。”仍可由第二句明确恢复。
-    social = False
+    social = bool(
+        re.search(
+            r"(?:之前|上次|前面|方才|刚才|那时|刚刚|当时).{0,18}(?:应该|本该|本应|不该|要是|可以).{0,10}"
+            r"(?:换.{0,4}说法|换.{0,4}语气|好好说|礼貌|说得.{0,7}点|注意.{0,4}措辞|客气)",
+            visible,
+        )
+    )
     for piece in clauses(body, commas=True):
         if _SOCIAL_CHECK.search(piece) or _REPAIR_QUESTION.fullmatch(piece):
             social = True
@@ -184,6 +200,24 @@ def dialogue_act(text):
     ):
         return "ack"
     return "new"
+
+
+def current_request(text):
+    """只丢弃已经判断为缓和的完整前句。保留请求中的修改、新条件和同时提出的问题。"""
+    parts = clauses(text)
+    first = 0
+    # 按整句匹配，“刚才口气不好，我已经改到八点”不能丢掉八点。
+    for prior in parts[:-1]:
+        if _QUOTED.search(prior) or re.search(
+            r"\d|变更|调整为|(?:改|换)(?:成|为|到|用)|请.{0,4}(?:写|算|改|给)|条件|每(?:个|件|次|箱|份)|"
+            r"不(?:用|要|必|再)|保留|加上|按照|因为|地点|时间|减少|增加|换个|不是|明天|昨天|周[一二三四五六日天]",
+            prior,
+        ):
+            break
+        if dialogue_act(prior) != "ack":
+            break
+        first = text.find(prior, first) + len(prior)
+    return message_body(text[first:].lstrip())
 
 
 def partition(text, router):
@@ -289,7 +323,12 @@ def writing_brief(request):
         "不能增加没提供的信息。只输出对方需要的成品。"
     )
     if re.search(r"(?:给|向|发给|写给|告诉|通知).{1,14}(?:留言|短信|消息|邮件|请假|捎话)", request):
-        return base + "从委托你写信的用户视角写，发信人自称我，开头称呼收信人。分清是谁通知谁，谁要做什么。"
+        return (
+            base + "用户是发信人，自称我。开头称呼收信人。若是告知对方自己的安排，"
+            "务必用第一人称说清自己准备去做的事，不能变成请收信人去做。"
+        )
+    if re.search("感谢|感激|道谢|致谢|感谢信", request):
+        return base + "称呼当事人，直接说出感谢的具体原因，保留请求中提到的动作和对象，不要泛泛地说感谢帮助。"
     if re.search(r"改写|改成|重写|改得|改为|换种说法", request):
         return base + "需要输出修改后的新句子，不能把要求本身再抄写一次。"
     return base
@@ -507,7 +546,8 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
                 temperature=0,
             )
     facts = evidence(agent.memory.items, text) if agent.use_memory else []
-    if facts and not (pending and SHORT_RESUME.fullmatch(message_body(text))):
+    body = current_request(text) if recovering and act == "request" else text
+    if facts and not (pending and SHORT_RESUME.fullmatch(body)):
         shared = any(f.get("roles") for f in facts)
         name = None if shared else named_fact(facts, text)
         if name:
@@ -543,7 +583,6 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
             adapter=True,
         )
     if recovering:
-        body = message_body(text)
         if pending and act == "request":
             parts = active_requests(agent, recent, router)
             previous = previous_time(body, parts)

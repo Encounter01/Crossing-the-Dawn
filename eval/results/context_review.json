@@ -199,6 +199,28 @@
    "english": "NNN",
    "result": "NNN",
    "city": "NNN"
+  },
+  "focus": {
+   "cheers": "NNN",
+   "welcome": "NNN",
+   "gift": "NNN",
+   "lantern": "NNN",
+   "order": "NNN",
+   "suffix": "NNN",
+   "postcode": "NNN",
+   "pairing": "NNN",
+   "month": "NNN",
+   "water": "NNN",
+   "object": "NNN",
+   "digit": "NNN",
+   "cinema": "NNN",
+   "poem": "NNN",
+   "rgb": "NNN",
+   "desk": "NNN",
+   "codeword": "NNN",
+   "english": "NNN",
+   "result": "NNN",
+   "city": "NNN"
   }
  },
  "notes": {
@@ -235,6 +257,9 @@
   ],
   "guarded": [
    "相同输入种子下，213 个回答和 2.1 都逐字相同。含 60 次受辱、60 次普通、60 次缓和重提和 33 次重启重提。"
+  ],
+  "focus": [
+   "受辱轮 60 条原文和 2.2 相同。只有礼物题的重提和重启措辞变化，三次都答出了红围巾。"
   ]
  },
  "conditions": {
@@ -246,6 +271,7 @@
   "stable": "控制偏好归属和类别、修订数量更新的中间版本，首批任务已用于开发。",
   "shipped": "语境分流 v2，启用独立的称呼、单一选择提取和收件人与发言者的区分。首批与第二批均为复测。",
   "revision": "语境分流 2.1。新的归因分类器、分句与资料抽取，保留 2.0 的权重对照。",
-  "guarded": "语境版 2.2。区分只缓和和真正要求继续，加入多人资料选择。"
+  "guarded": "语境版 2.2。区分只缓和和真正要求继续，加入多人资料选择。",
+  "focus": "语境版 2.3，明确重提时去除当前开场的缓和语句。"
  }
 }

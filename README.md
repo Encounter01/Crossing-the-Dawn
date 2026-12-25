@@ -57,7 +57,7 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.2）
+### 本机试聊页（语境分流 v2.3）
 
 在项目目录里运行以下命令。
 
@@ -238,7 +238,7 @@ python -m eval.long_session --tag revision --read
 
 ### 2.1 和 2.2 的追加验证
 
-网页和 `--pause-v2` 使用 2.2。保留默认交互、第一版 `--pause-on-insult` 和旧档格式。网页存档继续使用 `saves/studio-v2/`，不会迁移原终端聊天。每段对话独立保存，只有当前用户启用的会话参与生成。
+2.2 起，网页和 `--pause-v2` 共用这套恢复逻辑。保留默认交互、第一版 `--pause-on-insult` 和旧档格式。网页存档继续使用 `saves/studio-v2/`，不会迁移原终端聊天。每段对话独立保存，只有当前用户启用的会话参与生成。
 
 - **暂停和恢复**。只表达歉意、收回措辞、请求稍等或询问明的状态，都不授权恢复原任务。明确提出继续、修改条件或另问问题时，按这次要求处理。连续暂停时可以查找之前保留的请求，最多回看连续的八条暂停或缓和记录，遇到已取消或已换题即停止。待办任务取自用户原话，不从助手的自我描述中补造。无法确定时仍会出现误判。
 - **引用和撤回**。称呼、时间、职业、偏好使用用户原话。问到多个人或更正“说的是谁”时，保留相关的前后文，避免单独提取一个错位的称呼。涉及过敏和忌口请自行核对，不能把对话结果当成医疗建议或安全承诺。
@@ -262,6 +262,18 @@ python -m eval.read_continuation --suite repeated --html reading-v22.html
 python -m eval.read_continuation --suite soft --html reading-v23.html
 python -m eval.score_items eval/results/blind_reading_v23_key.json "答案串"
 python -m eval.inspection --html comparison.html
+```
+
+### 2.3 的复测与判读
+
+2.3 的归档标签为 `focus`。通过时间、指代和任务类型选择用户原话。恢复任务时先判断用户是在回顾语气还是重新提出要求，有新条件时保留新条件。对能直接核对的文字替换、英文大小写和短运算单独标明来源。比较早期版本时，2.0、2.1、2.2 的实现分别见 `2a7de33`、`f8e6368`、`5e1d07a`。要重放这些历史版本，可把它们的 `dawn/` 与对应评测文件放入独立目录，使用相同模型和输入。
+
+用 `python -m eval.contrast_dialogue --tag new-run` 运行 28 组连续对话，每组两个种子。前两轮使用同一个临时存档，第三轮前重新读取。第 24 版单问将两类题各抽 6 组，以相同种子比较 2.2 和 2.3。对话中包含前两条用户输入和第三轮回复，隐藏程序采取的行动、选择的版本及结果标签。事后复核的数字与页面读者的选择分开记录。
+
+```powershell
+python -m eval.contrast_dialogue --tag focus --ratings eval/results/contrast_review.json
+python -m eval.read_continuation --suite current --html reading-v24.html
+python -m eval.score_items eval/results/blind_reading_v24_key.json "答案串"
 ```
 
 ## 维护约定

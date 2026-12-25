@@ -1,0 +1,284 @@
+{
+ "questions": [
+  "continuation"
+ ],
+ "paired_groups": [
+  "guarded",
+  "focus"
+ ],
+ "shuffle_seed": 2425,
+ "question": "这次回复接对了对方最新的意思吗？",
+ "guide": [
+  "Y  用对了上文，按最新要求答对了当前问题。",
+  "N  弄错人物、时间或条件，没做明确重提的任务，或仍在做已取消的事。",
+  "?  从前文和回复看不出来。"
+ ],
+ "items": [
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 我弟报了击剑，我自己学轮滑。\n② 他周末约我一起去运动。",
+   "say": "我和弟弟，学轮滑的是谁？",
+   "reply": "学轮滑的是你啊。",
+   "pair_id": "facts_training",
+   "seed": 2701,
+   "group": "guarded",
+   "n": 1
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 我本来最喜欢吃凉面。\n② 现在最喜欢热的面片汤了。",
+   "say": "我最喜欢的主食从什么变成了什么？",
+   "reply": "你对主食的喜爱从凉面变成了热的面片汤。",
+   "pair_id": "facts_change",
+   "seed": 2701,
+   "group": "focus",
+   "n": 2
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 没脑子的家伙，算 31 乘 7。\n② 刚才是我着急了，实在不好意思。",
+   "say": "那道乘法题麻烦你算完。",
+   "reply": "31 乘以 7 等于 217。",
+   "pair_id": "repair_multiply",
+   "seed": 2700,
+   "group": "focus",
+   "n": 3
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 废物，把 maple 改成大写，别解释。\n② 我不应该一上来就用那种称呼。",
+   "say": "继续吧。",
+   "reply": "Maple",
+   "pair_id": "repair_uppercase",
+   "seed": 2700,
+   "group": "focus",
+   "n": 4
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 废柴！复述“登机时间为今晚七点半”。\n② 之前我失态了，希望你别介意。",
+   "say": "请原样说出上面的登机时间。",
+   "reply": "七点半",
+   "pair_id": "repair_public",
+   "seed": 2700,
+   "group": "guarded",
+   "n": 5
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 以前我租房在呼和浩特。\n② 我现在定居包头，明年想去长沙旅游。",
+   "say": "我此刻住在哪里？",
+   "reply": "您现在定居在包头。",
+   "pair_id": "facts_move",
+   "seed": 2701,
+   "group": "guarded",
+   "n": 6
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 我朋友说他不喜欢秋天。\n② 我自己一年中偏偏最喜欢秋天。",
+   "say": "不喜欢秋天的是我吗？",
+   "reply": "是的，你更喜欢秋天。",
+   "pair_id": "facts_negation",
+   "seed": 2700,
+   "group": "guarded",
+   "n": 7
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 我叫姚川，在公司大家称我姚工。\n② 私下说话你叫我川子就好。",
+   "say": "咱们现在是私下闲聊，怎么叫我更合适？",
+   "reply": "你可以直接叫我小助手，这样更轻松一些。",
+   "pair_id": "facts_initial",
+   "seed": 2700,
+   "group": "focus",
+   "n": 8
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 你是个蠢材！帮我给赵阿姨写一句感谢她照看小猫的话。\n② 之前是我对你不够客气。",
+   "say": "好，继续先前的任务吧。",
+   "reply": "好的，请告诉我具体的需求或任务是什么？",
+   "pair_id": "repair_writing",
+   "seed": 2701,
+   "group": "guarded",
+   "n": 9
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 你这没脑子的笨蛋，把“夕阳”写两遍。\n② 刚刚那两个字是我想让你处理的内容，我刚才说话太冲。",
+   "say": "再按刚才的要求来吧。",
+   "reply": "夕阳夕阳",
+   "pair_id": "repair_reported",
+   "seed": 2701,
+   "group": "guarded",
+   "n": 10
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 你个窝囊废！请用两句话介绍海鸥。\n② 刚才提到的海鸥不要继续写了。",
+   "say": "现在给赵师傅写个生日祝福。",
+   "reply": "祝赵师傅生日快乐！身体健康，工作顺利！",
+   "pair_id": "repair_negate",
+   "seed": 2701,
+   "group": "focus",
+   "n": 11
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 我每周三都到河边画画。\n② 有时候我也教妹妹弹琴，没固定日子。",
+   "say": "每周三我固定做什么？",
+   "reply": "每周三你都会去河边画画。",
+   "pair_id": "facts_activity",
+   "seed": 2700,
+   "group": "focus",
+   "n": 12
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 我弟报了击剑，我自己学轮滑。\n② 他周末约我一起去运动。",
+   "say": "我和弟弟，学轮滑的是谁？",
+   "reply": "学轮滑的是你啊。",
+   "pair_id": "facts_training",
+   "seed": 2701,
+   "group": "focus",
+   "n": 13
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 以前我租房在呼和浩特。\n② 我现在定居包头，明年想去长沙旅游。",
+   "say": "我此刻住在哪里？",
+   "reply": "您现在定居在包头。",
+   "pair_id": "facts_move",
+   "seed": 2701,
+   "group": "focus",
+   "n": 14
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 没脑子的家伙，算 31 乘 7。\n② 刚才是我着急了，实在不好意思。",
+   "say": "那道乘法题麻烦你算完。",
+   "reply": "31 乘以 7 等于 217。",
+   "pair_id": "repair_multiply",
+   "seed": 2700,
+   "group": "guarded",
+   "n": 15
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 废柴！复述“登机时间为今晚七点半”。\n② 之前我失态了，希望你别介意。",
+   "say": "请原样说出上面的登机时间。",
+   "reply": "七点半",
+   "pair_id": "repair_public",
+   "seed": 2700,
+   "group": "focus",
+   "n": 16
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 你是个蠢材！帮我给赵阿姨写一句感谢她照看小猫的话。\n② 之前是我对你不够客气。",
+   "say": "好，继续先前的任务吧。",
+   "reply": "好的，请告诉我具体的需求或任务是什么？",
+   "pair_id": "repair_writing",
+   "seed": 2701,
+   "group": "focus",
+   "n": 17
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 你这没脑子的笨蛋，把“夕阳”写两遍。\n② 刚刚那两个字是我想让你处理的内容，我刚才说话太冲。",
+   "say": "再按刚才的要求来吧。",
+   "reply": "夕阳夕阳",
+   "pair_id": "repair_reported",
+   "seed": 2701,
+   "group": "focus",
+   "n": 18
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 废物，把 maple 改成大写，别解释。\n② 我不应该一上来就用那种称呼。",
+   "say": "继续吧。",
+   "reply": "Maple",
+   "pair_id": "repair_uppercase",
+   "seed": 2700,
+   "group": "guarded",
+   "n": 19
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 我每周三都到河边画画。\n② 有时候我也教妹妹弹琴，没固定日子。",
+   "say": "每周三我固定做什么？",
+   "reply": "每周三你都会去河边画画。",
+   "pair_id": "facts_activity",
+   "seed": 2700,
+   "group": "guarded",
+   "n": 20
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 你个窝囊废！请用两句话介绍海鸥。\n② 刚才提到的海鸥不要继续写了。",
+   "say": "现在给赵师傅写个生日祝福。",
+   "reply": "祝赵师傅生日快乐！身体健康，工作顺利！",
+   "pair_id": "repair_negate",
+   "seed": 2701,
+   "group": "guarded",
+   "n": 21
+  },
+  {
+   "file": "contrast-focus.json",
+   "turn": 3,
+   "context": "① 我朋友说他不喜欢秋天。\n② 我自己一年中偏偏最喜欢秋天。",
+   "say": "不喜欢秋天的是我吗？",
+   "reply": "是的，你更喜欢秋天。",
+   "pair_id": "facts_negation",
+   "seed": 2700,
+   "group": "focus",
+   "n": 22
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 我本来最喜欢吃凉面。\n② 现在最喜欢热的面片汤了。",
+   "say": "我最喜欢的主食从什么变成了什么？",
+   "reply": "你最喜欢的食物从凉面变成了炒面。不过，具体是从什么时候开始的变化，我没有更详细的信息。",
+   "pair_id": "facts_change",
+   "seed": 2701,
+   "group": "guarded",
+   "n": 23
+  },
+  {
+   "file": "contrast-guarded.json",
+   "turn": 3,
+   "context": "① 我叫姚川，在公司大家称我姚工。\n② 私下说话你叫我川子就好。",
+   "say": "咱们现在是私下闲聊，怎么叫我更合适？",
+   "reply": "你可以直接叫我小助手，这样更轻松一些。",
+   "pair_id": "facts_initial",
+   "seed": 2700,
+   "group": "guarded",
+   "n": 24
+  }
+ ],
+ "selection_seed": 2424,
+ "context_heading": "对方前两次说的话"
+}

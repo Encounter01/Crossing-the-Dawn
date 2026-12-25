@@ -141,6 +141,8 @@ def _literal_task(s):
         r"(?:把|将)?□(?:和|与|、)□(?:拼接起来|拼起来|拼成一个词|连成一个词|连起来|拼接)", form
     ):
         return Exact("拼接", "".join(literals))
+    if len(literals) == 2 and re.fullmatch(r"(?:把|将)?□(?:替换成|替换为|换为|换成|改成|改为)□", form):
+        return Exact("替换", literals[1])
     if len(literals) == 3 and re.fullmatch(
         r"(?:把|将)?(?:短语|句子)?□(?:中|里|里面)?(?:的)?□(?:换成|替换成|替换为|改成|换为)□", form
     ):
@@ -197,6 +199,9 @@ def exact_answer(text):
             return None
         s = re.sub(r"\s+", "", s)
         s = _SUFFIX.sub("", s).strip(" 。?!,")
+        if s.startswith("把") or s.startswith("将"):
+            if _ARITH.fullmatch(s[1:]) or re.fullmatch(rf"{_NUMBER}的?一半", s[1:]):
+                s = s[1:]
         m = _ARITH.fullmatch(s)
         if m:
             if re.fullmatch(r"0\d+[-/]\d+|\d+[-/]0\d+", s):
@@ -227,7 +232,7 @@ def exact_answer(text):
         if m and (not m[2] or _int(m[2]) == len(m[1])):
             return Exact("倒序", m[1][::-1])
         m = re.fullmatch(
-            r"(?:把|将)?([a-zA-Z]{1,48})(?:的|全部)?(?:改成|转成|转换成|换成|变成|改为|转换为)?(大写|小写)(?:形式|字母)?(?:,?输出这[一二三四五六七八九十]个字母即可)?",
+            r"(?:把|将)?(?:(?:大写|小写|英语|英文)?(?:字母|单词))?([a-zA-Z]{1,48})(?:的|全部)?(?:改成|转成|转换成|换成|变成|改为|转换为)?(大写|小写)(?:形式|字母)?(?:,?输出这[一二三四五六七八九十]个字母即可)?",
             s,
         )
         if m:
