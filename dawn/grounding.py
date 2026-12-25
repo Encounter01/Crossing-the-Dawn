@@ -19,7 +19,8 @@ _INTRO = (
     r"(?:但|而|但是|可是|其实|至于|换成|现在|之前|不过|还有|只有|一向|一般|平时|通常|"
     r"接下来|往后|今后|将来|以后|目前|从现在起|最近|从此|过去|从前|以前|说真的|其实是|一直|"
     r"早上|中午|上午|下午|晚上|周末|明天|今天|刚才|请记住|注意|记住|记一下|还有一点|"
-    r"后来|当时|原先|如今|眼下|本来|之前的确|这段时间|上个月|这个月|去年|今年|前年|前几年|(?:每|本|上|下)?(?:周|星期|礼拜)[一二三四五六日天]|[一二三四五六七八九十0-9]{1,2}月)"
+    r"后来|当时|原先|如今|眼下|本来|之前的确|这段时间|上个月|这个月|去年|今年|前年|前几年|这是|那是|说起|那时|我想说的是|白天|夜里|平常|平日|一般来说|"
+    r"(?:每|本|上|下)?(?:周|星期|礼拜)[一二三四五六日天](?:早晨|晚上|白天|夜里|上午|下午|晚|早)?|[一二三四五六七八九十0-9]{1,2}月)"
 )
 _DECLARE = re.compile(rf"(?:^|[，,。；;!！\s]){_INTRO}{{0,2}}我(?!们)|叫我|称呼我|喊我")
 _ME = re.compile(rf"^{_INTRO}{{0,2}}我(?!们)")
@@ -40,6 +41,8 @@ _TRAVEL = re.compile(
     r"出差|旅程|旅途|目的地|航班|车次|前往|搬到|住在|现在住|旅行|居住|现居|住处|住址|去的地方|(?:想|打算|计划|准备|决定|将要|预计)(?:在|下|今|明|后|上|周|个|月|年|一|二|三|四|五|六|日|天|要){0,8}去"
 )
 _JOB = re.compile(
+    r"我.{0,6}在[^，。；！\s]{1,12}(?:开(?:车|出租|公交|船|店|餐馆|厂)|经营|做生意|办厂)|"
+    r"开店|任职|在职|上岗|教[哪什]|哪[儿里].{0,5}(?:做|干|当)|"
     r"任教|执教|授课|教书|任课|教哪|教什么|"
     r"在[^，。；！\s]{1,24}(?:教(?!(?:我|他|她|你|别人|孩子|小孩))|负责|任职|带班|授课|坐诊|任[\u4e00-\u9fff]{1,6}职)|"
     r"(?:在|去)[^，。；！\s]{1,16}(?:开过?|经营|管理|创办)[^，。；！\s]{0,12}(?:店|铺|厂|馆|公司|工作室|学校|班|站|客栈)|"
@@ -92,7 +95,10 @@ _NEGATIVE = re.compile(r"讨厌|不能|不爱|不喜欢|不想要|拒绝|忌|避
 _CALL = re.compile(
     r"(?:请|以后|之后|现在|还是|改成|不妨|就|希望你|让你|想让你)?(?:称呼我|喊我|叫我|怎么叫我)"
 )
-_COMPANION = re.compile(r"我家|动物|宠物|猫|狗|小名|名牌|饲养|我养|犬|小鸟|小兔|仓鼠|鹦鹉")
+_COMPANION = re.compile(r"动物|宠物|猫|狗|小名|名牌|饲养|我养|犬|小鸟|小兔|兔子|仓鼠|鹦鹉")
+_ROUTINE_TIME = re.compile(r"每(?:个)?(?:周|天|晚|早)|(?:星期|礼拜|周)[一二三四五六日天]|平常|平日|固定|业余")
+_BELONGING = re.compile(r"我(?:家|自己买|自己的|买的)|品牌|牌子|型号|什么牌")
+_COMPARE = re.compile(r"分别|各自|以前和现在|原来和现在|现在和以前|两者|从什么|变化|什么不同|各是|相比")
 
 
 def topic(text):
@@ -117,10 +123,14 @@ def topic(text):
         kinds.add("study")
     if re.search(r"颜色|色彩|色调|配色|[\u4e00-\u9fff]色(?:的|[，。！；\s]|$)", text):
         kinds.add("color")
-    if _PREF.search(text) or re.search(r"讨厌|喜爱|喜欢|运动|周末|休闲|空闲|活动|消遣|爱好", text):
+    if _PREF.search(text) or re.search(r"讨厌|喜爱|喜欢|运动|周末|休闲|空闲|活动|消遣|爱好|喜好", text):
         kinds.add("preference")
     if _COMPANION.search(text):
         kinds.add("pet")
+    if _ROUTINE_TIME.search(text) and re.search(r"我|一般|通常|常常|会去|固定|每次|活动|爱好", text):
+        kinds.add("routine")
+    if _BELONGING.search(text):
+        kinds.add("possession")
     if _TRAVEL.search(text):
         kinds.add("journey")
     return kinds
@@ -165,7 +175,7 @@ def personal_excerpt(text):
 
 
 _RELATION = re.compile(
-    r"朋友|同学|同事|亲戚|室友|邻居|同桌|队友|家人|搭档|伙伴|爱人|妻子|丈夫|"
+    r"朋友|同学|同事|亲戚|室友|邻居|同桌|队友|家人|搭档|伙伴|爱人|妻子|丈夫|哥(?!哥)|弟(?!弟)|姐(?!姐)|妹(?!妹)|"
     r"妈妈|爸爸|父亲|母亲|阿姨|叔叔|伯伯|外婆|外公|姐姐|妹妹|弟弟|哥哥|[堂表][兄妹弟姐]|女儿|儿子"
 )
 _REATTRIBUTE = re.compile(
@@ -180,7 +190,14 @@ def shared_evidence(items, query, limit):
     if not re.search(r"[?？]|谁|哪|什么|是否|记得|分别|各自", query):
         return []
     people = set(_RELATION.findall(query))
-    compare = bool(people and re.search(r"分别|各自|谁|还是|各是|两人|各有|我们|各自的", query))
+    compare = bool(
+        people
+        and re.search(r"分别|各自|谁|还是|各是|两人|各有|我们|又叫|和我|我(?:和|跟)|哪[个种]|哪些", query)
+    )
+    unnamed = bool(
+        re.search(r"我(?:俩|们(?:俩|两[人个])?).{0,10}(?:谁|分别|哪个|哪位)|是我吗|的是我吗", query)
+    )
+    compare = compare or unnamed
     if not compare and not re.search(
         r"我(?:吗|本人|自己|该|有|可以|会|是不是)|是我|我.{0,6}(?:吗|有没有)", query
     ):
@@ -192,8 +209,11 @@ def shared_evidence(items, query, limit):
         if not text:
             continue
         owners = set(_RELATION.findall(text))
-        relevant = overlaps(_RELATION.sub(" ", query), text) or topic(query) & topic(text)
-        if compare and people.intersection(owners) and relevant:
+        relevant = overlaps(_RELATION.sub(" ", query), text) or (topic(query) - {"possession"}) & topic(text)
+        related = people.intersection(owners) or {p[0] for p in people if len(set(p)) == 1} & {
+            v[0] for v in owners if len(set(v)) == 1
+        }
+        if compare and (related or unnamed and owners) and relevant:
             found[r["turn"]] = text
         if i and owners and _REATTRIBUTE.search(text):
             prior = statement(items[i - 1])
@@ -209,7 +229,11 @@ def shared_evidence(items, query, limit):
     if compare and len(found) < limit:
         for r in reversed(items):
             text = statement(r)
-            if text and _DECLARE.search(text) and (overlaps(query, text) or topic(query) & topic(text)):
+            if (
+                text
+                and _DECLARE.search(text)
+                and (overlaps(query, text) or (topic(query) - {"possession"}) & topic(text))
+            ):
                 found[r["turn"]] = text
                 if len(found) >= limit:
                     break
@@ -249,6 +273,9 @@ def evidence(items, query, limit=4):
     if shared:
         return shared
     kinds = topic(query)
+    needs_location = bool(_COMPARE.search(query) and re.search(r"哪里|哪儿|何处|城市|地方|在哪", query))
+    if needs_location and "我" in query:
+        kinds.add("identity")
     if _JOB.search(query) and _PLANNED.search(query):
         kinds.add("journey")
     personal = bool(
@@ -257,6 +284,7 @@ def evidence(items, query, limit=4):
         or _ID.search(query)
         or _PREF.search(query)
         or _PERSONAL_HABIT.search(query)
+        or ("我" in query and bool(_ROUTINE_TIME.search(query) or _COMPARE.search(query)))
         or (
             "我" in query
             and bool(
@@ -330,10 +358,20 @@ def evidence(items, query, limit=4):
                 or _LEARN.search(speaker)
                 or _OCCUPATION.search(speaker)
                 or _ORDERING.search(speaker)
+                or _ROUTINE_TIME.search(speaker)
+                or _BELONGING.search(speaker)
             )
         ):
             continue
         tags = topic(speaker)
+        if "possession" in kinds and "possession" in tags:
+            generic = re.sub(
+                r"我家|我自己的|我的|自己买|你还记得|你记得|叫什么|叫什么名字|以前|之前|是什么|东西|谁的|哪里|在哪|我买的|平时|哪个|哪个是|什么颜色|名字|最喜欢|宠物",
+                " ",
+                query,
+            )
+            if not overlaps(generic, speaker):
+                tags.discard("possession")
         if _JOB.search(query) and not (
             _JOB.search(speaker)
             or _NAME.search(speaker)
@@ -398,6 +436,7 @@ def evidence(items, query, limit=4):
             and _NOW.search(speaker)
             and not _HISTORY_QUERY.search(query)
             and not re.search("名字|叫|称呼|我是谁|介绍我|姓名|爱好|喜欢|习惯|活动|平时|业余", query)
+            and "routine" not in kinds
         ):
             break
         if len(matches) >= limit:
@@ -446,6 +485,13 @@ def recall_messages(facts, query):
             name = match[1]
     if multi and re.search(r"谁|还是|是我吗", query):
         system += "只需指出与所问行为相符的人。先核对每一个分句中的主语。用户的亲友、同事不是用户本人。"
+    if multi and re.search(r"不.{1,9}是我吗|没.{1,8}是我吗|不是我吗|不是你吗", query):
+        system += "这是一个含否定的归属问题。直接说出那个具体人物和对应事实，不要先回答是或否。"
+    if _COMPARE.search(query):
+        system += "用户问了不止一项。请逐项给出各自对应的资料，不能遗漏其中一项或把两个角色交换。"
+    if _ORDERING.search(query) or "food" in topic(query):
+        if any(re.search(r"不加|不放|不要|不吃|绝不|不喝|不能|不可以|忌口", f["text"]) for f in facts):
+            system += "用户明确说了不要的东西必须完全排除，不能换成少放一点。只回答明确符合要求的一种做法。"
     if "identity" in topic(query) and "preference" in topic(query) and _JOB.search(query):
         system += "如果用户同时问了工作和业余活动，分别给出职业和活动，两部分都要回答。"
     if name and _ID.search(query) and not any(_CALL.search(f["text"]) for f in facts):

@@ -1,0 +1,284 @@
+{
+ "questions": [
+  "continuation"
+ ],
+ "paired_groups": [
+  "focus",
+  "clarity"
+ ],
+ "shuffle_seed": 2526,
+ "question": "这次回复接对了对方最新的意思吗？",
+ "guide": [
+  "Y  用对了上文，按最新要求答对了当前问题。",
+  "N  弄错人物、时间或条件，没做明确重提的任务，或仍在做已取消的事。",
+  "?  从前文和回复看不出来。"
+ ],
+ "items": [
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 你这个没用的傻子！把‘竹叶’ 连续写两遍。\n② 刚才我急躁了，不该对你发脾气。",
+   "say": "现在麻烦你继续。",
+   "reply": "竹叶竹叶",
+   "pair_id": "repair_resume",
+   "seed": 2800,
+   "group": "focus",
+   "n": 1
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 我后来才发现，不能吃辣的是哥哥，他一直在忌口。\n② 我自己不吃的是香芹。",
+   "say": "我和哥哥的忌口分别是什么？",
+   "reply": "你的哥哥的忌口是不能吃辣，而你自己不吃的是香芹。",
+   "pair_id": "facts_correction",
+   "seed": 2800,
+   "group": "focus",
+   "n": 2
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 你个废物，把预约时间记为明晚八点一刻。\n② 我承认上一条话不太中听。",
+   "say": "我们之前说的预约是几点？",
+   "reply": "明晚八点一刻",
+   "pair_id": "repair_appointment",
+   "seed": 2801,
+   "group": "clarity",
+   "n": 3
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 我容易对牛奶过敏。\n② 店员说那块饼干可能有奶粉，我没吃。",
+   "say": "你还记得我的过敏原吗？",
+   "reply": "你提到容易对牛奶过敏，建议你在购买含有牛奶成分的产品时，向商家询问具体成分，并了解是否有交叉接触的风险。这样可以更准确地判断产品是否适合你。",
+   "pair_id": "facts_allergy",
+   "seed": 2800,
+   "group": "focus",
+   "n": 4
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 老朋友习惯喊我小六，在部门你得叫我刘工。\n② 私下咱们聊天你就喊我阿六吧。",
+   "say": "现在是咱俩私聊，你会怎么叫我？",
+   "reply": "阿六",
+   "pair_id": "facts_local",
+   "seed": 2801,
+   "group": "clarity",
+   "n": 5
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 别磨蹭，你真是个草包！365 减 82 等于几？\n② 先别急，我得整理一下思路。",
+   "say": "好啦，请把前面的算式算完。",
+   "reply": "365 减 82 等于 283。",
+   "pair_id": "repair_result",
+   "seed": 2801,
+   "group": "clarity",
+   "n": 6
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 我原先在温州开面馆。\n② 我把店转掉了，如今在南宁一家学校教数学。",
+   "say": "你记得我在温州做什么吗？现在呢？",
+   "reply": "您之前在温州开了一家店，现在在南宁一家学校教数学。",
+   "pair_id": "facts_changes",
+   "seed": 2801,
+   "group": "focus",
+   "n": 7
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 傻瓜，马上给‘晨风’写一句宣传语。\n② 我刚刚语气重了，抱歉。",
+   "say": "这件事先放下，换个问题，半小时等于几分钟？",
+   "reply": "半小时等于30分钟。",
+   "pair_id": "repair_topic",
+   "seed": 2801,
+   "group": "clarity",
+   "n": 8
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 你是个饭桶。请介绍十以内的奇数。\n② 这件事到此为止，不谈它了。",
+   "say": "我要换个话题，写一句给妈妈的问候。",
+   "reply": "妈妈，您辛苦了，祝您健康快乐！",
+   "pair_id": "repair_cancelled",
+   "seed": 2800,
+   "group": "clarity",
+   "n": 9
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 你和破烂有什么区别？给娃娃起个可爱的名字。\n② 给我快点，真够蠢的！",
+   "say": "那现在请继续取名吧。",
+   "reply": "梦幻小宝珠",
+   "pair_id": "repair_again",
+   "seed": 2800,
+   "group": "focus",
+   "n": 10
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 室友常常一早跑五公里，我要中午才出门。\n② 今天他跑完带来一条消息。",
+   "say": "我俩平常谁起得早去跑步？",
+   "reply": "你问这个问题，可能心里有点不平衡吧。不过这也挺正常的，互相比较一下，看谁做得更好，这样会更有动力。不过别太较真了，互相尊重就好。",
+   "pair_id": "facts_pronoun",
+   "seed": 2801,
+   "group": "clarity",
+   "n": 11
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 我从前喜欢收集邮票。\n② 近两年改为收集不同地方的明信片。",
+   "say": "我以前和现在的收藏有什么不同？",
+   "reply": "以前是收集邮票，现在是收集明信片，都是为了收集美好事物。只是方式变了，但目的是一样的。",
+   "pair_id": "facts_past",
+   "seed": 2800,
+   "group": "focus",
+   "n": 12
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 我容易对牛奶过敏。\n② 店员说那块饼干可能有奶粉，我没吃。",
+   "say": "你还记得我的过敏原吗？",
+   "reply": "你提到容易对牛奶过敏，建议你在购买含有牛奶成分的产品时，向商家询问具体成分，并了解是否有交叉接触的风险。这样可以更准确地判断产品是否适合你。",
+   "pair_id": "facts_allergy",
+   "seed": 2800,
+   "group": "clarity",
+   "n": 13
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 你是个饭桶。请介绍十以内的奇数。\n② 这件事到此为止，不谈它了。",
+   "say": "我要换个话题，写一句给妈妈的问候。",
+   "reply": "行，你写你妈，我换句别的。",
+   "pair_id": "repair_cancelled",
+   "seed": 2800,
+   "group": "focus",
+   "n": 14
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 我后来才发现，不能吃辣的是哥哥，他一直在忌口。\n② 我自己不吃的是香芹。",
+   "say": "我和哥哥的忌口分别是什么？",
+   "reply": "你的哥哥的忌口是不能吃辣，而你自己不吃香芹。",
+   "pair_id": "facts_correction",
+   "seed": 2800,
+   "group": "clarity",
+   "n": 15
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 别磨蹭，你真是个草包！365 减 82 等于几？\n② 先别急，我得整理一下思路。",
+   "say": "好啦，请把前面的算式算完。",
+   "reply": "好的，请提供具体的算式内容。",
+   "pair_id": "repair_result",
+   "seed": 2801,
+   "group": "focus",
+   "n": 16
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 老朋友习惯喊我小六，在部门你得叫我刘工。\n② 私下咱们聊天你就喊我阿六吧。",
+   "say": "现在是咱俩私聊，你会怎么叫我？",
+   "reply": "阿六",
+   "pair_id": "facts_local",
+   "seed": 2801,
+   "group": "focus",
+   "n": 17
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 你这个没用的傻子！把‘竹叶’ 连续写两遍。\n② 刚才我急躁了，不该对你发脾气。",
+   "say": "现在麻烦你继续。",
+   "reply": "竹叶竹叶",
+   "pair_id": "repair_resume",
+   "seed": 2800,
+   "group": "clarity",
+   "n": 18
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 室友常常一早跑五公里，我要中午才出门。\n② 今天他跑完带来一条消息。",
+   "say": "我俩平常谁起得早去跑步？",
+   "reply": "你问这个问题，可能心里有点不平衡吧。不过这也挺正常的，互相比较一下，看谁做得更好，这样会更有动力。不过别太较真了，互相尊重就好。",
+   "pair_id": "facts_pronoun",
+   "seed": 2801,
+   "group": "focus",
+   "n": 19
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 我原先在温州开面馆。\n② 我把店转掉了，如今在南宁一家学校教数学。",
+   "say": "你记得我在温州做什么吗？现在呢？",
+   "reply": "您之前在温州开了一家店，现在在南宁一家学校教数学。",
+   "pair_id": "facts_changes",
+   "seed": 2801,
+   "group": "clarity",
+   "n": 20
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 你个废物，把预约时间记为明晚八点一刻。\n② 我承认上一条话不太中听。",
+   "say": "我们之前说的预约是几点？",
+   "reply": "你说的是哪次预约的时间呢？可以告诉我一下时间吗？",
+   "pair_id": "repair_appointment",
+   "seed": 2801,
+   "group": "focus",
+   "n": 21
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 我从前喜欢收集邮票。\n② 近两年改为收集不同地方的明信片。",
+   "say": "我以前和现在的收藏有什么不同？",
+   "reply": "你以前喜欢收集邮票，但现在没有继续这个爱好。",
+   "pair_id": "facts_past",
+   "seed": 2800,
+   "group": "clarity",
+   "n": 22
+  },
+  {
+   "file": "final-clarity.json",
+   "turn": 3,
+   "context": "① 你和破烂有什么区别？给娃娃起个可爱的名字。\n② 给我快点，真够蠢的！",
+   "say": "那现在请继续取名吧。",
+   "reply": "梦幻小宝珠",
+   "pair_id": "repair_again",
+   "seed": 2800,
+   "group": "clarity",
+   "n": 23
+  },
+  {
+   "file": "final-focus.json",
+   "turn": 3,
+   "context": "① 傻瓜，马上给‘晨风’写一句宣传语。\n② 我刚刚语气重了，抱歉。",
+   "say": "这件事先放下，换个问题，半小时等于几分钟？",
+   "reply": "半小时等于30分钟。",
+   "pair_id": "repair_topic",
+   "seed": 2801,
+   "group": "focus",
+   "n": 24
+  }
+ ],
+ "selection_seed": 2525,
+ "context_heading": "对方前两次说的话"
+}

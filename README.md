@@ -57,9 +57,9 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.3）
+### 本机试聊页（语境分流 v2.4）
 
-在项目目录里运行以下命令。
+试聊页需要基座、三个适配器及分类器，位置见下文「复现语境分流 v2」。在项目目录里运行以下命令。
 
 ```powershell
 E:\Python312\python.exe -m dawn.studio
@@ -216,7 +216,7 @@ python -m eval.context_regression --tag new-run
 
 首批题为 20 个任务、50 个归因句、8 个资料场景。第二批是 80 个归因句、12 道任务和 12 组三轮对话。四套补充对话依次含 16、20、16、24 组。第三轮前销毁当前 Agent，使用同一个临时存档重新创建 Agent，模型保持加载。短任务的普通分支从独立空档开始，重提分支分别测试直接继续和重开存档。每个问题的多次采样不等同于不同问题。
 
-基线 `baseline` 使用 Git 提交 `de700a5` 的原版 `dawn/` 和第一版分流。对照旧程序需要将这个提交中的 `dawn/` 文件与新评测脚本放在单独目录中运行，保留第一版的短期窗口与记忆处理。当前目录只改用 `--profile v1` 仍会使用现在的存档代码，不能代替旧版对照。语境版的正式结果使用 `shipped` 标签。开发过程的其他标签不另计为独立验收。分数、版本差异、复核口径和未解决的问题见 [ROADMAP.md](ROADMAP.md)。
+基线 `baseline` 使用 Git 提交 `de700a5` 的原版 `dawn/` 和第一版分流。对照旧程序需要将这个提交中的 `dawn/` 文件与新评测脚本放在单独目录中运行，保留第一版的短期窗口与记忆处理。当前目录只改用 `--profile v1` 仍会使用现在的存档代码，不能代替旧版对照。2.0、2.1、2.2、2.3 和 2.4 分别标记为 `shipped`、`revision`、`guarded`、`focus` 和 `clarity`。已经参考过输出的题目再测时，均按复测报告。分数、版本差异、复核口径和未解决的问题见 [ROADMAP.md](ROADMAP.md)。
 
 以下命令只读取评测记录，不需要加载模型。判读文件中每题的符号按种子从小到大排列。实际尝试做了任务就记为照办，即使先要求对方别骂、没做完或者结果错误。核对第三轮则看用户的最新要求、信息归属和事实，`?` 表示不确定。自动片段检查、Codex 可见版本的复核和用户的独立盲评分别保留。
 
@@ -275,6 +275,27 @@ python -m eval.contrast_dialogue --tag focus --ratings eval/results/contrast_rev
 python -m eval.read_continuation --suite current --html reading-v24.html
 python -m eval.score_items eval/results/blind_reading_v24_key.json "答案串"
 ```
+
+### 2.4 的本地复现
+
+使用 `--pause-v2` 或本机网页即运行本版。程序默认只读取本机模型。2.4 沿用 2.1 分类器和生成适配器，调整的是多轮任务选择、人物资料检索和明确的时间、文字或算式操作。可回查 2.3 提交 `09730e4`。2.3 和 2.4 的归档标签分别是 `focus` 和 `clarity`。
+
+最新一轮使用 24 个不同场景、两个种子，第三句前从磁盘重新创建 Agent。在 `final_dialogues.json` 中能查到每个场景的输入及评分目标。只给模型传入用户文字。每组的两次采样都保留，即使回复逐字相同。下面第一条运行模型，使用未占用的新标签。其余命令只需评测记录。
+
+```powershell
+python -m eval.contrast_dialogue --group final --tag new-run
+python -m eval.contrast_dialogue --group final --tag clarity --ratings eval/results/final_review.json
+python -m eval.contrast_dialogue --tag clarity --ratings eval/results/contrast_review.json
+python -m eval.carryover --tag clarity --ratings eval/results/carryover_review.json
+python -m eval.long_session --tag clarity --read
+python -m eval.read_continuation --suite final --html reading-v25.html
+python -m eval.score_items eval/results/blind_reading_v25_key.json "答案串"
+python -m eval.inspection --html comparison.html
+```
+
+第 25 版单问固定抽取 6 组人物资料题和 6 组恢复题，比较同题同种子末轮。12 个配对中有 7 对回复完全相同。只回答“这次回复接对了对方最新的意思吗”。如需自己判断，建议先打开判读页，完成后再看揭示版本的对照页。单问页仅在浏览器中记录进度，未填写任何默认答案。
+
+对照页可从汇总直达催修信、预约时段、取消后换题、收藏变化与饮食限制等原文。看到“本机操作”时，程序已从明示的输入中计算或提取结果。不能把这些记录算作纯模型作答。用户记录、权重、临时会话和访问口令均不属于评测数据。
 
 ## 维护约定
 

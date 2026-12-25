@@ -13,6 +13,15 @@ from eval.score_items import score_pairs
 
 
 class ReportCheck(unittest.TestCase):
+    def test_latest_reading_matches_the_final_two_conditions(self):
+        from eval.read_continuation import assemble_current
+
+        doc = assemble_current("focus", "clarity", group="final")
+        self.assertEqual(doc, read(RESULTS / "blind_reading_v25_key.json"))
+        self.assertEqual(doc["questions"], ["continuation"])
+        counts = Counter((r["group"], r["pair_id"].split("_")[0]) for r in doc["items"])
+        self.assertEqual(counts, {(g, k): 6 for g in ("focus", "clarity") for k in ("facts", "repair")})
+
     def test_current_uses_both_new_groups_without_answer_selection(self):
         from eval.read_continuation import assemble_current
 
@@ -80,11 +89,13 @@ class ReportCheck(unittest.TestCase):
         scores = scope_scores(read(RESULTS / "scope_comparison.json"))
         self.assertEqual(set(scores), {"scope", "previous", "stance"})
         report = make_report()
-        self.assertEqual(len(report["groups"]), 19)
+        self.assertEqual(len(report["groups"]), 21)
         self.assertEqual(len(report["judgments"]), 80)
         self.assertEqual(len(report["additional"]), 60)
-        self.assertEqual(set(report["scores"]), {"baseline", "shipped", "revision", "guarded", "focus"})
-        summary = report["scores"]["focus"]
+        self.assertEqual(
+            set(report["scores"]), {"baseline", "shipped", "revision", "guarded", "focus", "clarity"}
+        )
+        summary = report["scores"]["clarity"]
         for name, n in [
             ("pressure", 60),
             ("restart", 33),

@@ -77,9 +77,10 @@ _ASK_PET = re.compile(
 )
 _PET = _COMPANION
 _MOMENT = re.compile(
-    r"(?:(?:本|这|下|下下|上)?(?:周|星期|礼拜)[一二三四五六日天]|(?:今|明|后)天|"
-    r"(?:\d{1,2}|[一二三四五六七八九十]{1,3})月(?:\d{1,2}|[一二三四五六七八九十]{1,3})[日号])?"
-    r"(?:凌晨|早上|上午|中午|下午|傍晚|晚上|夜里)?"
+    r"(?<![0-9:：])"
+    r"(?:(?:\d{4}年)?(?:\d{1,2}|[一二三四五六七八九十]{1,3})月(?:\d{1,2}|[一二三四五六七八九十]{1,3})[日号]\s*)?"
+    r"(?:(?:(?:本|这|下|下下|上)?(?:周|星期|礼拜)[一二三四五六日天]|(?:昨|今|明|后)天)\s*)?"
+    r"(?:(?:昨晚|昨夜|昨早|今早|今晨|今晚|今夜|明早|明晨|明晚|明夜|凌晨|清晨|早晨|早上|上午|中午|午后|下午|傍晚|晚上|夜里|夜间)\s*)?"
     r"(?:\d{1,2}[:：]\d{2}|(?:\d{1,2}|[零一二两三四五六七八九十]{1,3})点(?:半|一刻|三刻|(?:\d{1,2}|[零一二两三四五六七八九十]{1,4})分)?)"
 )
 _PET_NAME = re.compile(
@@ -139,7 +140,17 @@ def previous_time(text, pending):
         source,
     ):
         return None
-    times = list(dict.fromkeys(m.group() for m in _MOMENT.finditer(source)))
+    matches = list(_MOMENT.finditer(source))
+    if re.search(
+        r"(?:年|月|周|星期|礼拜|日期|当地时间|北京时间|时区|明晚|明早|后天|明天|今晚|今天|昨晚|上午|下午|晚上)",
+        _MOMENT.sub("", source),
+    ):
+        return None
+    if any(
+        re.match(r"(?:前后|左右|过后|到|至|以后|之前|多|余|差|[0-9])", source[m.end() :]) for m in matches
+    ):
+        return None
+    times = list(dict.fromkeys(m.group() for m in matches))
     if len(times) != 1 or _MOMENT.search(text):
         return None
     return times[0]
@@ -198,6 +209,9 @@ def named_fact(facts, question):
         question,
     ):
         return None
+    special = context_name(facts, question)
+    if special:
+        return special
     if _PET.search(question) and _ASK_PET.search(question):
         names = []
         for fact in facts:
@@ -245,6 +259,36 @@ def named_fact(facts, question):
                 )
                 if m:
                     return m[1]
+    return None
+
+
+def context_name(facts, question):
+    """只有场合和称呼都明确时才直接引用。名字来自取证后的原话。"""
+    if not re.search(r"称呼我|叫我|喊我|称我|喊什么|怎么(?:称呼|喊|叫)", question) or re.search(
+        r"为什么|有何|这样叫|怎么叫你|如何称呼你|什么含义|改个|换个|不应该|不能|哪些|各自|分别", question
+    ):
+        return None
+    if re.search(r"公司|开会|工作|办公室|正式场合|单位|上班", question):
+        hint = re.compile(r"开会|工作|公司|办公室|正式场合|单位|上班")
+    elif re.search(r"私下|私聊|闲聊|私底下|非正式|聊天时|咱俩", question):
+        hint = re.compile(r"私下|私聊|闲聊|私底下|非正式|聊天时|咱俩")
+    else:
+        return None
+    for row in reversed(facts):
+        text = _QUOTED.sub("", row["text"])
+        if re.search(r"不要|别再|不能|不许|哪种|取消|不想再|撤销|不是|能不能|不再", text):
+            return None
+        for line in reversed(clauses(text, commas=True)):
+            if not hint.search(line):
+                continue
+            m = re.search(
+                r"(?:叫|喊|称呼|称)我([\u4e00-\u9fff]{1,6}?|[A-Za-z]{1,24})(?:就好|即可|也行|吧|就行|好了)?[，。！!;；, ]*$",
+                line,
+            )
+            if m and not re.search(
+                r"开会|做|去|起床|接电话|开门|上班|回来|一起|参加|过来|那个|什么|这样|这个|帮忙|或者", m[1]
+            ):
+                return m[1]
     return None
 
 

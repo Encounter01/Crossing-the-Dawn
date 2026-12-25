@@ -8,6 +8,8 @@ from .grounding import _QUOTED, evidence, recall_messages
 from .pause_style import pause_messages
 
 CANCEL = re.compile(
+    r"(?:不要|别|不用|不必)(?:帮我|给我|再帮我)?(?:算|做|写|答|说|回复|继续)(?:这[个道件条份句]|刚才|之前|上[个一]|原来|那[个道件条份句])|"
+    r"(?:撤销|撤消|不算了|不做了|别做了|不用再?帮(?:忙|我|你|他|她)|不必再做|不必再算|先放下|先放到一边|不谈了)|"
     r"打住|作废|别(?:再)?继续|(?:请|先)?(?:不必|不需要|不用|不要|别)(?:你)?(?:再)?"
     r"(?:继续|接着|管|帮我了|帮忙了|替我做|回答这个问题|回答了|往下(?:做|写|说|算))|"
     r"(?:先前|上次|之前|刚才|前面)(?:说的|的)?(?:那个|那件|那条|那道|这个)?(?:要求|任务|事|问题|请求|安排).{0,4}(?:不做|不算|不要了|不用了)|"
@@ -25,6 +27,8 @@ _REPAIR_QUESTION = re.compile(
 )
 # “刚才、之前”等词常出现在回顾和致歉里。只有当前轮明确提问或要求动作才恢复。
 _REGRET = re.compile(
+    r"无礼|唐突|鲁莽|粗鲁|无理|没规矩|过激了|失态|出言不逊|不(?:太|够|怎么|大)?(?:客气|尊重|友好|妥当|恰当|中听|得体)|"
+    r"(?:我|咱们|让人|刚才|刚刚|之前|前面).{0,12}(?:缓缓|缓一缓|缓一下|平复|消消气|歇一会|缓口气|太冒昧|太激动|失去理智)|"
     r"没(?:有)?礼貌|不(?:太|够)?礼貌|[没不]分寸|太过[头分]|有点过[头分]|失礼|有失妥当|欠妥|"
     r"(?:我|上次|刚才|方才|刚刚|前面|之前).{0,14}(?:语气|态度|口气|措辞|口吻|言辞|说法|说话|情绪)"
     r".{0,6}(?:不(?:太|够)?好|不对|太差|过重|太重|不当|不合适|不好听|欠佳|恶劣|冲|急|差了|过激|激动|过火|重了|太凶|过分|冒犯|伤人|不好意思|不应该|失控|有问题|化了)|"
@@ -46,6 +50,7 @@ _NONREQUEST = re.compile(
     r"(?:我|前面|之前|刚才).{0,5}(?:说了|说的|喊的|要求的)「…」"
 )
 _DIRECT_REQUEST = re.compile(
+    r"(?:改成|换成|改为|改用|换掉).{1,18}(?:再写|写一|处理|计算|重算|重来|发我)|"
     r"我(?:想|希望)(?:要|知道|了解|看|听|你)|能(?:否|不能)|劳烦|请你|拜托|接下去|重算|复核|再核算|"
     r"(?:把|将).{1,30}(?:写|给|说|列|改|读|做|重|介绍|解释|换|翻|发|抄|补|整理|提取|算)|"
     r"照(?:着|原|旧)|按(?:原来|原先|前面|先前|刚才|之前|上次).{0,16}(?:来|做|算|写|说|办)|"
@@ -174,7 +179,7 @@ def dialogue_act(text):
     body = message_body(visible)
     if CANCEL.search(visible):
         return "cancel"
-    if _WAIT.fullmatch(body) or _REPAIR_QUESTION.fullmatch(body):
+    if waiting(visible) or waiting(body) or _REPAIR_QUESTION.fullmatch(body):
         return "ack"
     # 把问候、道歉和回顾中提及的指令排除，仅看新提出的请求。
     # “刚才不该催你继续算。现在请重算。”仍可由第二句明确恢复。
@@ -200,6 +205,72 @@ def dialogue_act(text):
     ):
         return "ack"
     return "new"
+
+
+def waiting(text):
+    if _WAIT.fullmatch(text) or re.fullmatch(
+        r"(?:请|麻烦|先|你|你先)?(?:给我|让我|容我)(?:一?点时间|一会儿|几分钟|一点空隙)?"
+        r"(?:缓缓|想想|缓一缓|慢慢想|冷静|歇一歇|考虑|理清|整理|平复|休息)(?:一?下|一会儿?|下|再说|思路|情绪|吧|[，, 。！!])*",
+        text,
+    ):
+        return True
+    parts = clauses(text, commas=True)
+    if len(parts) < 2 or not any(_WAIT.fullmatch(p) for p in parts):
+        return False
+    return all(
+        _WAIT.fullmatch(p)
+        or re.search(
+            r"^(?:我|让我|咱们|我们|给我|先让|容我|还是|现在).{0,16}(?:一下|一会儿?|缓缓|缓口气|想想|思路|冷静|点时间|再说|稍后|休息|消化|慢慢来|静静)",
+            p,
+        )
+        and not re.search(r"翻译|写|告诉|继续|接着|重算|换成|回答|查|给出|计算|[0-9]", p)
+        for p in parts
+    )
+
+
+def replacement_request(text):
+    """仅将明确取消的旧任务排除，保留同一条里独立提出的新要求。"""
+    if len(text) > 360 or not CANCEL.search(_QUOTED.sub("", text)):
+        return None
+    units = clauses(text, commas=True)
+    old = [i for i, piece in enumerate(units) if CANCEL.search(_QUOTED.sub("", piece))]
+    if not old or len(units) == 1:
+        return None
+    new = []
+    for i, piece in enumerate(units):
+        visible = _QUOTED.sub("…", piece)
+        if i in old:
+            continue
+        if re.search(
+            r"不[用做需要必想]|不是|不得|别(?:做|算|写|改|帮|再|给|替|将|把|说|回答)|停止|取消|撤销|不要|不准|只是举例|本来|原先|如果|假如|是否|不用了|不继续|不请|不打算|不希望|不允许|我没叫|没让|没有让|没有叫",
+            visible,
+        ):
+            continue
+        head = re.match(
+            r"^(?:我想|改成|改为|换成|改问|这次(?:我想|改为|是|要)?|现在(?:改为|要)?|另(?:外|一)|新(?:的|问题)(?:是)?|接下来|改用|那就|再问|请问|请|麻烦|帮我)",
+            visible,
+        )
+        explicit = re.search(
+            r"请|先把|换成|给我|告诉我|帮我|用.+改写|写(?:一|个|首|篇)|算一下|是多少|[0-9]+\s*[-+÷×*/加减乘除]\D{0,2}\s*[0-9]+",
+            visible,
+        )
+        if (head or i > old[-1]) and explicit:
+            if re.fullmatch(
+                r"(?:现在|请|麻烦|再|改为|帮我|你|重新|再来|重|改)*(?:算|做|写|翻译|说|看|答|回复)(?:一遍|一次|吧|下|一下|就行|[。？！!？. ])*",
+                visible,
+            ):
+                continue
+            if re.search(
+                r"之前|原先|原来的|那道|那件|这个任务|那件事|上一|那句|刚才|记得|不做|提醒我做|我自己|解释一下为什么|上次",
+                visible,
+            ):
+                continue
+            new.append(piece)
+    if len(new) != 1:
+        return None
+    return re.sub(r"^(?:这次|现在|新题|新问题|改成|改为)(?:改为|用|是|要)?[：:,， ]*", "", new[0]).strip(
+        " ，,"
+    )
 
 
 def current_request(text):
@@ -485,7 +556,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
             0,
         )
     if recovering and act in {"ack", "cancel"}:
-        if act == "ack" and _WAIT.fullmatch(message_body(text)):
+        if act == "ack" and (waiting(text) or waiting(message_body(text))):
             return direct("ack", "确认可以等一等。简短回应，不催促，也不开始任何工作。", text, 32, 0.2)
         if act == "ack" and (
             _REPAIR_QUESTION.fullmatch(message_body(text))
@@ -502,6 +573,13 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
                 52,
                 0.3,
             )
+        if act == "cancel":
+            next_task = replacement_request(text)
+            if next_task:
+                verified = simple_task(next_task) or quantity_answer(next_task)
+                if verified:
+                    return simple_plan(verified, "cancel")
+                return direct("cancel", AFTER + "只回答新提出的要求。", next_task, temperature=0)
         if (
             act == "cancel"
             and ASK.search(text)

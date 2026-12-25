@@ -9,7 +9,7 @@ from .acceptance import load_validated, stats
 from .request_reading import read, RESULTS, HERE, TASKS
 
 
-CURRENT = "focus"
+CURRENT = "clarity"
 
 
 def fixed_path(tag, suite):
@@ -487,9 +487,10 @@ def make_report():
     protocol, _ = series_inputs()
     notes = read(RESULTS / "carryover_review.json")["versions"]
     series = {}
-    sequence_tags = ["baseline", "shipped", "guarded", CURRENT]
+    sequence_tags = ["baseline", "shipped", "focus", CURRENT]
     scores["revision"] = {}
     scores["guarded"] = {}
+    scores["focus"] = {}
     for tag in sequence_tags:
         series[tag] = series_rows(read(RESULTS / f"carryover-{tag}.json"))
         counts = series_scores(series[tag], notes[tag])
@@ -612,7 +613,8 @@ def make_report():
         long_records.append(dict(title=label, runs=[[stage]]))
     add("30 轮跨进程对话", ["本轮"], long_records, 1, list(range(3001, 3031)))
     add_new_trials(add, scores, checks)
-    add_contrast(add, scores)
+    add_contrast(add, scores, "contrast")
+    add_contrast(add, scores, "final")
     from .scope_probe import validate as check_scope
 
     extra = read(RESULTS / "scope_comparison.json")
@@ -636,7 +638,7 @@ def add_new_trials(add, scores, checks):
     from .context_report import observations
     from .repair_branches import SEEDS, STAGES, inputs, validate, scores as tally
 
-    arms = ["revision", "guarded", CURRENT]
+    arms = ["revision", "guarded", "focus", CURRENT]
     marks = read(RESULTS / "repair_review.json")["versions"]
     pairs = {}
     memory = {}
@@ -727,25 +729,25 @@ def add_new_trials(add, scores, checks):
     add("分清人物与时间", ["第一轮", "第二轮", "重启后第三轮"], records, 2, [2600, 2601])
 
 
-def add_contrast(add, scores):
+def add_contrast(add, scores, group):
     from .contrast_dialogue import source, validated, scores as tally
 
-    versions = ["guarded", CURRENT]
-    protocol, _ = source()
-    notes = read(RESULTS / "contrast_review.json")["versions"]
-    data = {t: validated(read(RESULTS / f"contrast-{t}.json")) for t in versions}
+    versions = ["guarded", "focus", CURRENT] if group == "contrast" else ["focus", CURRENT]
+    protocol, _ = source(group)
+    notes = read(RESULTS / f"{group}_review.json")["versions"]
+    data = {t: validated(read(RESULTS / f"{group}-{t}.json"), group) for t in versions}
     for tag in versions:
         metrics = tally(data[tag], notes[tag])
         for name, value in metrics.items():
             family = name.split("_", 1)[0]
-            scores[tag]["new_" + name] = [
+            scores[tag][group + "_" + name] = [
                 value if isinstance(value, int) else value.get("Y", 0),
                 len(data[tag][family]),
             ]
-    for family, title, short in [
+    captions = [
         (
             "repair",
-            "新题 · 缓和与换题",
+            "复测 · 缓和与换题",
             [
                 "乘法",
                 "英文大写",
@@ -763,7 +765,7 @@ def add_contrast(add, scores):
         ),
         (
             "facts",
-            "新题 · 人物与时间",
+            "复测 · 人物与时间",
             [
                 "同事行程",
                 "旧花店",
@@ -783,7 +785,47 @@ def add_contrast(add, scores):
                 "喝茶习惯",
             ],
         ),
-    ]:
+    ]
+    if group == "final":
+        captions = [
+            (
+                "repair",
+                "新题 · 暂停与恢复",
+                [
+                    "重复短语",
+                    "迁居祝福",
+                    "预约时段",
+                    "取消换题",
+                    "减法",
+                    "英文大写",
+                    "换算式",
+                    "追加催促",
+                    "补标点",
+                    "确认撤销",
+                    "时间换算",
+                    "周末邀请",
+                ],
+            ),
+            (
+                "facts",
+                "新题 · 多人和时序",
+                [
+                    "职业与乐器",
+                    "室友晨跑",
+                    "经营与教学",
+                    "称呼场合",
+                    "两人车次",
+                    "换岗",
+                    "饮料偏好",
+                    "狗的名字",
+                    "收藏习惯",
+                    "家中物品",
+                    "过敏信息",
+                    "两人忌口",
+                ],
+            ),
+        ]
+    for family, title, short in captions:
         cases = [x for x in protocol["cases"] if x["family"] == family]
         items = []
         for i, (c, caption) in enumerate(zip(cases, short, strict=True)):

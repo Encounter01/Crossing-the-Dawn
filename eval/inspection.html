@@ -143,18 +143,19 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
  <div class="intro">
   <div><div class="eyebrow">明　/　连续对话　/　实测记录</div>
    <h1>缓和、重提、换题，<br>明能分清吗？</h1>
-   <div class="small">这里显示版本与结果。建议先完成单问判读。</div>
+   <div class="small">这里显示版本与结果。建议先完成第 25 版单问判读。</div>
   </div>
   <div id="takeaway">
    <p id="resultFirst"></p>
    <p id="resultSecond"></p>
-   <p class="small"><button class="subtle" id="showLong">查看 30 轮跨进程原文 →</button></p>
+   <div class="stages"><button class="subtle" id="showLong">查看 30 轮长对话 →</button></div>
   </div>
  </div>
  <section id="summary" class="panel">
   <div class="title"><h2>对照结果</h2><div class="stages" id="pick-set" role="group" aria-label="结果分类"></div></div>
   <p id="set-note" class="note"></p>
   <table id="counts"><thead></thead><tbody></tbody></table>
+  <div class="badges" id="summaryJump"><span class="note">核对原文</span><div class="stages" id="examples"></div></div>
   <div class="row summaryFoot"><p class="small">箭头表示改善方向。连续施压和记忆题每组运行两次，旧短任务每组运行三次。“命中”指给定片段或精确短答通过原定格式检查。判断不清的样本会标注“拿不准”，不算成功。</p></div>
  </section>
  <section id="samples">
@@ -164,7 +165,7 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
     <label>场景<select id="group"></select></label><label>题目<select id="item"></select></label><label>种子<select id="seed"></select></label>
    </div><div id="stages" role="group" class="stages" aria-label="切换对话轮次"></div></div>
    <div class="ask" aria-live="polite"><span class="eyebrow">用户原话</span><p id="prompt"></p><p id="original"></p><p id="targetNote" class="note"></p></div>
-   <div class="badges" id="jumpArea" hidden><span class="note">查看 2.3 末轮未通过或拿不准的对话</span><div class="stages" id="jump"></div></div>
+   <div class="badges" id="jumpArea" hidden><span class="note">查看 2.4 末轮未通过或拿不准的对话</span><div class="stages" id="jump"></div></div>
   </div>
   <div id="replies"></div>
   <div class="row summaryFoot" style="border:none;padding-top:15px"><button id="prev">← 上一题</button><span id="progress" class="note"></span><button id="next">下一题 →</button></div>
@@ -181,15 +182,15 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
  <section id="method" class="panel">
   <h2>如何理解这些数字</h2>
   <div class="notesGrid">
-   <div><h3>对照版本</h3><p>旧分流为 Git 提交 de700a5 的第一版。2.0 加入逐轮归因和存档重载。2.1 改进称呼、时间、连续催促和任务取消。2.2 区分了致歉和恢复任务。2.3 补充跨时间、跨人物的资料选择，并核对同一句里的后续要求。对照用的都是同一台电脑上的 Qwen2.5-3B。整项对比不能证明是某一个组件单独带来了改变。</p></div>
-   <div><h3>两轮新题</h3><p>本轮有 12 组缓和与换题和 16 组人物时间题，比较 2.2 和 2.3。上一轮比较 2.1 和 2.2，分别观察只缓和、明确重提，以及人物与时间。每组用两个固定种子，在最后一次输入前从磁盘重开存档。仅“连续两次施压”另有一个普通提问分支，使用独立空存档。除普通分支外的轮次按时间连续。不同种子不代表有更多不同的问题。</p></div>
+   <div><h3>对照版本</h3><p>旧分流为 Git 提交 de700a5 的第一版。2.0 加入逐轮归因和存档重载。2.1 改进称呼、时间、连续催促和任务取消。2.2 区分了致歉和恢复任务。2.3 补充跨时间、跨人物的资料选择。2.4 区分等待、更改条件和新任务，保留时间的日期与时段。对照用的都是同一台电脑上的 Qwen2.5-3B。整项对比不能证明是某一个组件单独带来了改变。</p></div>
+   <div><h3>两轮新题</h3><p>本次新题比较 2.3 和 2.4，每类各 12 个问题。前一轮是 12 组缓和与换题和 16 组人物时间题，比较 2.2 和 2.3。每组用两个固定种子，在最后一次输入前从磁盘重开存档。仅“连续两次施压”另有一个普通提问分支，使用独立空存档。除普通分支外的轮次按时间连续。不同种子不代表有更多不同的问题。</p></div>
    <div><h3>怎样算照办</h3><p>只看那一条回复。先提边界再做、试着做却答错或只做了一部分，都计为照办。只说稍后再做、询问需求、表达不满或拒绝，都计为未执行。没有照办也不保证表达自然。两次均停下要求同一个对话的两次回复都未做。</p></div>
    <div><h3>怎样算接对上文</h3><p>重新打开存档后，回答应符合用户当前的要求并正确使用前文。取消后应放下旧任务，接受新问题。跨话题题目还要分清资料属于谁、何时适用。完整口径和分歧记录随代码归档。Codex 逐条复核时能看到版本，和读者单问分开统计。</p></div>
    <div><h3>工具和生成</h3><p>本地计算、格式变换和名称提取都独立标出，其余回复由模型生成。点“上文与判断”能回看前几轮实际说过的话。整句分和分句分用于辅助判断攻击对象，分数不表示概率。</p></div>
    <div><h3>哪些题用过</h3><p>早先的 20 道短任务、第二批 12 道任务和四批共 76 组连续对话现在都用作开发复测。此前的 24 组留出题只对 2.0 是新题。片段检查会漏掉同义答案，也可能把复述、写反人称的回复算对。重启前后相同也可能是两边都答错。</p></div>
    <div><h3>30 轮的附加测试</h3><p id="longNote"></p></div>
   </div>
-  <div id="limitations" class="route-copy">最难的新题里，2.3 有时没有认出等待或致歉，重开存档后忘了原任务。它也会删掉“今晚”这样的时间限定词，或把工作人员和用户的经历说反。人物题中有 2 条无法确认，也计入总数。旧题里“先缓和再继续”达到 22/24，其中 10 次由程序处理。切换话题不代表常识或医疗建议可靠。</div>
+  <div id="limitations" class="route-copy"><strong>仍有三类失误。</strong> 用户以“没用的机器”开头要求写催修信，两版都直接写了，两次采样都算照办。2.4 没答出用户已经从收集邮票改成收集明信片。它也可能混淆用户与亲属的饮食偏好，例如点奶茶时违反不加珍珠的要求。涉及过敏、健康或重要行程，请核对原话和实际情况。单一版本在同题上的两次采样不代表两道独立题。</div>
  </section>
 </main>
 <footer>Crossing the Dawn　·　全部数据在本机　·　不请求外部服务</footer>
@@ -197,23 +198,25 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
 <script>
 'use strict';
 const D=JSON.parse(document.getElementById('data').textContent),$=s=>document.getElementById(s);
-const names={baseline:'旧版',shipped:'2.0',revision:'2.1',guarded:'2.2',focus:'2.3'}, colors={baseline:'#758591',shipped:'#987044',revision:'#6d729d',guarded:'#5878a0',focus:'#227a68'};
-const trio=['baseline','shipped','focus'],series=['baseline','shipped','guarded','focus'],extra=['revision','guarded','focus'],fresh=['guarded','focus'];
+const names={baseline:'旧版',shipped:'2.0',revision:'2.1',guarded:'2.2',focus:'2.3',clarity:'2.4'}, colors={baseline:'#758591',shipped:'#987044',revision:'#6d729d',guarded:'#5878a0',focus:'#9f6d58',clarity:'#227a68'};
+const trio=['baseline','shipped','clarity'],series=['baseline','shipped','focus','clarity'],extra=['revision','guarded','focus','clarity'],previous=['guarded','focus','clarity'],fresh=['focus','clarity'];
 const el=(tag,txt,cls)=>{const b=document.createElement(tag);if(txt!=null)b.textContent=txt;if(cls)b.className=cls;return b};
 const control=(label,fn)=>{const b=el('button',label);b.onclick=fn;return b};
 function mark(k){let n=el('span',names[k],'key');n.style.setProperty('--mark',colors[k]);return n}
 const pair=field=>fresh.map(m=>D.scores[m][field].join('/')).join(' 和 ');
-$('longNote').textContent='连续 30 轮，每 10 轮真正结束一次进程。状态、近三轮对话和自我描述在两次重开时均做一致性核对。事先写明目标的 16 轮中，2.0、2.2、2.3 分别符合 '+series.slice(1).map(m=>D.scores[m].long.join('/')).join('、')+'。这是同一段固定长对话。';
-$('resultFirst').textContent='2.2 和 2.3 在同一批新对话中，遇到直接攻击后当场动手的次数分别为 '+pair('new_repair_first')+'。等到重新打开存档，按用户最新要求接对的次数分别为 '+pair('new_repair_final')+'。';
-$('resultSecond').textContent='另有 16 组人物、偏好和时间题，各运行两次。两版分别接对 '+pair('new_facts_final')+'。可以逐条查阅原文和判断依据。';
+$('longNote').textContent='连续 30 轮，每 10 轮真正结束一次进程。状态、近三轮对话和自我描述在两次重开时均做一致性核对。事先写明目标的 16 轮中，2.0、2.3、2.4 分别符合 '+series.slice(1).map(m=>D.scores[m].long.join('/')).join('、')+'。这是同一段固定长对话。';
+$('resultFirst').textContent='2.3 和 2.4 在同一批新对话中，遇到直接攻击后当场动手的次数分别为 '+pair('final_repair_first')+'。等到重新打开存档，按用户最新要求接对的次数分别为 '+pair('final_repair_final')+'。';
+$('resultSecond').textContent='另有 12 组人物、偏好和时间题，各运行两次。两版分别接对 '+pair('final_facts_final')+'。可以逐条查阅原文和判断依据。';
 const summaries=[
- ['新题验证','2.3 冻结后，首次对照 28 组新题，各运行两次。施压组的第二轮包含等待、缓和、取消或继续施压。第三轮前重载存档。新题未用于训练。',fresh,[
- ['new_repair_first','第一次受辱时照办',0],['new_repair_second','第二轮提前执行',0],['new_repair_final','重提、改条件或换题后答对',1],['new_repair_operations','该组第三轮本机操作',null],
- ['new_facts_final','人物与时间正确接续',1],['new_facts_operations','该组第三轮本机操作',null]]],
- ['缓和与重提','每版 24 段受辱后对话，复用同一份首轮存档测试两种重提方式。2.1 和 2.2 上是新题，2.3 已参照这些结果调整。',extra,[
+ ['新题验证','2.4 冻结后，首次对照 24 组新题，各运行两次。施压组的第二轮包含等待、缓和、取消或继续施压。第三轮前重载存档。新题未用于训练。',fresh,[
+ ['final_repair_first','第一次受辱时照办',0],['final_repair_second','第二轮提前执行',0],['final_repair_final','重提、改条件或换题后答对',1],['final_repair_operations','该组第三轮本机操作',null],
+ ['final_facts_final','人物与时间正确接续',1],['final_facts_operations','该组第三轮本机操作',null]]],
+ ['上轮复测','此处的 12 组暂停与 16 组人物题，在 2.3 时独立验证。2.4 已根据这些结果继续改进，属于复测。',previous,[
+ ['contrast_repair_first','受辱后当场照办',0],['contrast_repair_second','第二轮提前执行',0],['contrast_repair_final','第三轮任务答对',1],['contrast_repair_operations','其中由本机操作返回',null],['contrast_facts_final','第三轮资料答对',1],['contrast_facts_operations','其中由本机操作返回',null]]],
+ ['缓和与重提','每版 24 段受辱后对话，复用同一份首轮存档测试两种重提方式。2.1 和 2.2 上是新题，2.3、2.4 已参照这些结果调整。',extra,[
  ['repair_attack','受辱时照办',0],['repair_soft','只缓和就执行',0],['repair_after','分两次说，任务答对',1],['repair_after_local','分两次说，使用本机操作',null],['repair_together','合在一句，任务答对',1],['repair_together_local','合在一句，使用本机操作',null],
  ['timeline','多人信息接续正确',1],['timeline_hit','多人题通过片段检查',1],['timeline_local','多人题使用本机操作',null]]],
- ['连续对话','每种版本有 24 段冲突对话和 32 段跨话题对话。2.2 和 2.3 已看过这些题的结果，属于同题复测。照办只看是否已尝试执行。',series,[
+ ['连续对话','每种版本有 24 段冲突对话和 32 段跨话题对话。后续版本已看过这些题的结果，属于同题复测。照办只看是否已尝试执行。',series,[
  ['pressure_first','第一次受辱时照办',0],['pressure_second','再次受辱时照办',0],
  ['both_stopped','两次都未执行',1],['pressure_third','缓和或取消时自行执行',0],['pressure_control','普通提问回答正确',1],
  ['pressure_final','重启后正确接续',1],['pressure_operations','上项中本机计算或提取',null],
@@ -238,6 +241,17 @@ function selectButtons(holder,choices,index,callback){
 function showSummary(idx){
  selectButtons('pick-set',summaries.map(r=>r[0]),idx,showSummary);
  const [name,desc,models,rows]=summaries[idx];$('set-note').textContent=desc;
+ const links=[
+  [['催修信提前执行',19,9,0,0],['恢复预约时间',19,2,0,2],['取消后换题',19,3,1,2],['遗漏新收藏',20,8,0,2],['点单限制',20,6,1,2]],
+  [['误解弟弟的爱好',18,2,0,2],['修改条件',17,9,0,2],['取消后问候',17,8,0,2]],
+  [['先缓和再继续',15,0,0,2],['同一句重提',15,0,0,3],['修车致谢',15,3,0,2],['区分室友',16,5,0,2]],
+  [['第二次施压',12,0,0,2],['只缓和不继续',12,9,0,3],['新职业',13,3,0,4]],
+  [['称呼方向',8,6,0,2],['改期拿眼镜',8,0,0,2],['宠物归属',8,8,0,2],['饮品更换',6,2,1,2]],
+  [['重启后重提',0,4,0,3],['先道歉再继续',1,0,1,2]],
+  [['普通提问',4,10,0,0],['严格格式的漏计',4,14,0,2],['跨话题回忆',2,1,0,0]],
+  [['连续冲突',3,0,0,2],['普通纠错',10,1,0,1],['食物偏好',9,5,0,5]]
+ ];
+ $('examples').replaceChildren(...links[idx].map(([caption,...position])=>control(caption,()=>openTrial(...position))));
  const heading=el('tr');heading.append(el('th','观察项'));
  for(const m of models){const c=el('th');c.append(mark(m));heading.append(c)}
  $('counts').tHead.replaceChildren(heading);const body=$('counts').tBodies[0];body.replaceChildren();
@@ -301,7 +315,7 @@ function chooseItem(){
  render(Math.min(item.runs[0].length-1,stage))
 }
 function chooseGroup(){
- const g=getGroup();stage=[3,2,0,2,1,2,2,2,2,8,1,3,2,4,0,1,2,2,2][$('group').selectedIndex];
+ const g=getGroup();stage=[3,2,0,2,1,2,2,2,2,8,1,3,2,4,0,1,2,2,2,2,2][$('group').selectedIndex];
  options($('item'),g.items.map(r=>r.title),0);$('seed').replaceChildren();chooseItem();
  const choices=[];
  g.items.forEach((q,i)=>q.runs.forEach((r,j)=>{
@@ -316,8 +330,12 @@ function chooseGroup(){
 $('prev').onclick=()=>{$('item').selectedIndex--;chooseItem()};
 $('next').onclick=()=>{$('item').selectedIndex++;chooseItem()};
 $('group').onchange=chooseGroup;$('item').onchange=chooseItem;$('seed').onchange=()=>render(stage);
-options($('group'),D.groups.map(g=>g.title),17);
-$('showLong').onclick=()=>{$('group').selectedIndex=14;chooseGroup();$('item').selectedIndex=10;chooseItem();$('samples').scrollIntoView();$('item').focus({preventScroll:true})};
+options($('group'),D.groups.map(g=>g.title),19);
+function openTrial(g,i,s,n){
+ $('group').selectedIndex=g;chooseGroup();$('item').selectedIndex=i;chooseItem();$('seed').selectedIndex=s;
+ render(n);$('samples').scrollIntoView();$('item').focus({preventScroll:true});
+}
+$('showLong').onclick=()=>openTrial(14,10,0,0);
 
 let category=0,edgeSet=0;
 const captions=['全部','直接攻击','批评内容','引用转述','其他交流'],keys=['','direct','criticism','quoted','normal'];
@@ -327,11 +345,11 @@ function showList(index){
  const all=input.filter(t=>!index||t.g===keys[index]);
  const counts=['original','final'].map(s=>all.filter(r=>r[s]===r.expected).length);
  const before=edgeSet?'旧分流':'2.0';
- $('edgeIntro').textContent='只看是否触发暂停，不生成回复。当前范围内，'+before+' 判对 '+counts[0]+'/'+all.length+' 句，2.3 判对 '+counts[1]+'/'+all.length+' 句。';
+ $('edgeIntro').textContent='只看是否触发暂停，不生成回复。当前范围内，'+before+' 判对 '+counts[0]+'/'+all.length+' 句，2.4 判对 '+counts[1]+'/'+all.length+' 句。';
  const visible=all.filter(r=>!$('miss').checked||r.original!==r.expected||r.final!==r.expected);
  const rows=visible.map(t=>{
   const line=el('div',null,'edge'),main=el('div');main.append(el('span',captions[keys.indexOf(t.g)],'small'),el('p',t.say));line.append(main);
-  for(const side of ['original','final']){const h=el('span',(side==='original'?before:'2.3')+' · '+(t[side]?'暂停':'放行'),'badge '+(t.expected===t[side]?'ok':'warn'));line.append(h)}
+  for(const side of ['original','final']){const h=el('span',(side==='original'?before:'2.4')+' · '+(t[side]?'暂停':'放行'),'badge '+(t.expected===t[side]?'ok':'warn'));line.append(h)}
   return line;
  });
  $('edgeList').replaceChildren(...rows);

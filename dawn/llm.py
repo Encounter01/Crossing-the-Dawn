@@ -100,7 +100,7 @@ class LocalLLM:
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2.3"
+            extra += "，启用语境分流 v2.4"
         elif self.pause_router is not None:
             extra += "，启用直接攻击识别与 v8 暂停回复"
         print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB{extra}")

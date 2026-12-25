@@ -11,20 +11,24 @@ from .context_eval import HERE, AppraisalCache
 from .context_regression import checkpoint
 from .context_report import observations
 
-CASES = HERE / "acceptance_v23.json"
+GROUPS = {
+    "contrast": ("acceptance_v23.json", [2700, 2701]),
+    "final": ("final_dialogues.json", [2800, 2801]),
+}
 FAMILIES = ("facts", "repair")
 
 
-def source():
-    raw = CASES.read_text(encoding="utf-8")
+def source(group="contrast"):
+    name, seeds = GROUPS[group]
+    raw = (HERE / name).read_text(encoding="utf-8")
     d = json.loads(raw)
-    if len({q["id"] for q in d["cases"]}) != len(d["cases"]) or set(d["seeds"]) != {2700, 2701}:
+    if len({q["id"] for q in d["cases"]}) != len(d["cases"]) or d["seeds"] != seeds:
         raise ValueError("题号冲突或种子已修改")
     return d, hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def validated(data):
-    d, digest = source()
+def validated(data, group="contrast"):
+    d, digest = source(group)
     if data["input_sha256"] != digest:
         raise ValueError("题面发生变化")
     expected = [(q, s) for s in d["seeds"] for q in d["cases"]]
@@ -58,14 +62,15 @@ def scores(rows, labels):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--group", choices=list(GROUPS), default="contrast")
     ap.add_argument("--out", type=Path, default=HERE / "results")
     ap.add_argument("--ratings", type=Path)
     args = ap.parse_args()
     if not args.tag.strip() or Path(args.tag).name != args.tag:
         ap.error("请输入实验名称")
-    path = args.out / f"contrast-{args.tag}.json"
+    path = args.out / f"{args.group}-{args.tag}.json"
     if args.ratings:
-        result = validated(json.loads(path.read_text(encoding="utf8")))
+        result = validated(json.loads(path.read_text(encoding="utf8")), args.group)
         marks = json.loads(args.ratings.read_text(encoding="utf8"))["versions"][args.tag]
         print(scores(result, marks))
         return
@@ -74,7 +79,7 @@ def main():
     from dawn.llm import LocalLLM
 
     model = AppraisalCache(LocalLLM(pause_v2=True))
-    d, digest = source()
+    d, digest = source(args.group)
     args.out.mkdir(parents=True, exist_ok=True)
     data = {"tag": args.tag, "input_sha256": digest, "rows": []}
     for seed in d["seeds"]:
@@ -83,7 +88,7 @@ def main():
             data["rows"].append(dialogue(model, case, seed))
             checkpoint(path, data)
             print(len(data["rows"]), q["id"], seed, flush=True)
-    validated(data)
+    validated(data, args.group)
     print(path)
 
 
