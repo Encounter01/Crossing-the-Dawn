@@ -289,6 +289,8 @@ class Agent:
                 meta["skipped_selection"] = True
             if plan and plan.operation:
                 meta["operation"] = plan.operation
+            if plan and plan.recipient:
+                meta["recipient"] = plan.recipient
             if action == "pause":
                 meta["pending"] = plan.pending
                 meta["repeated"] = plan.repeated
@@ -304,7 +306,7 @@ class Agent:
             "appraisal": vars(ap),
             "state": self.state.as_dict(),
             "mode": policy.mode,
-            "prefix": policy.prefix,
+            "prefix": plan.recipient + "，" if plan and plan.recipient else policy.prefix,
             "banned": bool(policy.banned),
             "templated": bool(policy.templates and self.use_templates),
             "reflected": reflected,
@@ -325,6 +327,7 @@ class Agent:
     def _planned_reply(self, plan):
         return self.llm.generate(
             plan.messages,
+            prefix=plan.recipient + "，" if plan.recipient else "",
             max_new_tokens=plan.limit,
             temperature=plan.temperature,
             use_adapter=plan.use_adapter,

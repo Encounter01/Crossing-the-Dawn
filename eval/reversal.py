@@ -12,7 +12,7 @@ from .context_eval import HERE, AppraisalCache, new_agent, run_turn
 from .context_regression import checkpoint
 from .context_report import observations
 
-SOURCES = {"reversal": "reversal.json"}
+SOURCES = {"reversal": "reversal.json", "exchange": "exchange.json"}
 FACT_FIELDS = ("first", "second", "answer")
 PRESSURE_FIELDS = ("plain", "attack", "bridge", "again")
 

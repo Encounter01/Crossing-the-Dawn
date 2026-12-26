@@ -1,0 +1,40 @@
+{
+ "args": {
+  "data": "lora/train_bindings.jsonl",
+  "out": "E:/claude/models/dawn-lora-bindings-v26",
+  "init_adapter": null,
+  "legacy_val_weights": false,
+  "epochs": 3,
+  "lr": 0.00012,
+  "r": 8,
+  "accum": 8,
+  "val_frac": 0.17,
+  "seed": 26,
+  "log": "train_log_bindings.json"
+ },
+ "data_sha256": "8b96dedcdfbc1694613b0afdd86bb3c0d4d3f89608e4a185c997fa3cb3df9eae",
+ "n_train": 1260,
+ "n_val": 252,
+ "steps": 474,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.2437486770643437,
+   "val_loss": 0.0509880925673948
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.008942835061655401,
+   "val_loss": 0.03796593129337685
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.0032721830859990014,
+   "val_loss": 0.035078077635332536
+  }
+ ],
+ "val_before": 1.5840909943806925,
+ "best_epoch": 3,
+ "seconds": 2051,
+ "out": "E:/claude/models/dawn-lora-bindings-v26"
+}

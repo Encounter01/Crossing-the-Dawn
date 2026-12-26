@@ -14,8 +14,16 @@ ORDER = {
 }
 
 
+def paired_seeds(kind, group):
+    version, seed, field = ORDER[kind]
+    if group == "exchange":
+        version += 2
+        seed += 202
+    return version, seed, field
+
+
 def select_ids(kind, group="reversal"):
-    _, seed, field = ORDER[kind]
+    _, seed, field = paired_seeds(kind, group)
     family = "facts" if field == "answer" else "pressure"
     questions, _ = inputs(group)
     available = sorted(c["id"] for c in questions[family])
@@ -46,8 +54,10 @@ def extract(path, kind, group):
     return trial
 
 
-def assembled(kind="facts", left="clarity", right="anchor", folder=RESULTS, group="reversal"):
-    _, seed, _ = ORDER[kind]
+def assembled(kind="facts", left=None, right=None, folder=RESULTS, group="reversal"):
+    defaults = ("anchor", "thread") if group == "exchange" else ("clarity", "anchor")
+    left, right = left or defaults[0], right or defaults[1]
+    _, seed, _ = paired_seeds(kind, group)
     x, y = [extract(folder / f"{group}-{t}.json", kind, group) for t in (left, right)]
     key = make_key(x, y, [left, right], seed=seed + 1, samples_per_task=2)
     for r in key["items"]:
@@ -70,15 +80,15 @@ def assembled(kind="facts", left="clarity", right="anchor", folder=RESULTS, grou
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--kind", choices=list(ORDER), default="facts")
-    ap.add_argument("--left", default="clarity")
-    ap.add_argument("--right", default="anchor")
+    ap.add_argument("--left")
+    ap.add_argument("--right")
     ap.add_argument("--version", type=int)
-    ap.add_argument("--group", default="reversal")
+    ap.add_argument("--group", choices=("reversal", "exchange"), default="reversal")
     ap.add_argument("--html", type=Path)
     args = ap.parse_args()
-    if any(not x or Path(x).name != x for x in [args.left, args.right]):
+    if any(x is not None and (not x or Path(x).name != x) for x in [args.left, args.right]):
         ap.error("请给出有效的版本名")
-    version = args.version if args.version is not None else ORDER[args.kind][0]
+    version = args.version if args.version is not None else paired_seeds(args.kind, args.group)[0]
     key = assembled(args.kind, args.left, args.right, group=args.group)
     stem = f"blind_reading_v{version}"
     paths = {

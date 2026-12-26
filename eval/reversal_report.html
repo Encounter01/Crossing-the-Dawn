@@ -78,14 +78,15 @@ footer{padding-bottom:32px}footer .row{border-top:1px solid var(--line);padding-
 </header>
 <main>
  <div class="hero">
-  <div><div class="eyebrow">明　 /　 记忆与边界　 /　 2.4 → 2.5</div>
+  <div><div class="eyebrow" id="identity">明　 /　 记忆与边界　 /　 2.4 → 2.5</div>
    <h1>把两个人的资料对调，<br>明还能答对吗？</h1>
-   <p class="note">此页显示模型版本和判断，建议先完成第 26 版匿名单问。</p>
+   <p class="note" id="blindHint">此页显示模型版本和判断，建议先完成第 26 版匿名单问。</p>
   </div>
   <div id="intro"><p id="finding"></p><p id="other"></p></div>
  </div>
  <div class="metrics" id="metrics"></div>
  <section id="samples">
+  <div class="row spread heading" id="crossCheck" hidden><div class="choices" id="datasetButtons"></div><p class="note" id="datasetNote"></p></div>
   <div class="row spread heading"><h2>同题回复</h2><div id="caseNav" class="choices" role="group" aria-label="选实验"></div></div>
   <div class="card" id="casePanel">
    <div class="controls"><label class="select-topic">对话场景<select id="topic"></select></label>
@@ -105,7 +106,7 @@ footer{padding-bottom:32px}footer .row{border-top:1px solid var(--line);padding-
  </section>
  <section class="card" id="decisions">
   <div class="row spread"><h2>这是对助手的攻击吗？</h2><label class="toggle"><input type="checkbox" id="errors" checked>只看有误判的句子</label></div>
-  <p class="note">两版各自读 96 句。这里只看是否触发暂停，实际有没有照办要回到完整对话。</p>
+  <p class="note">两版各自读 96 句，属于 2.5 时新增的题。这里只看是否触发暂停，实际有没有照办要回到完整对话。</p>
   <div id="edgeFilters" role="group" class="choices" aria-label="语气类型"></div>
   <div id="edgeList"></div><p class="note" id="edgeCount"></p>
  </section>
@@ -127,14 +128,23 @@ footer{padding-bottom:32px}footer .row{border-top:1px solid var(--line);padding-
    <div><h3>本地运行</h3><p>试聊、训练和复测都在同一台电脑完成。普通聊天和暂停沿用原适配器。需要比较人物和时间时，可切换到用合成问答另外训练的记忆适配器。没有使用个人试聊记录作为训练样本。</p></div>
    <div><h3>重开与重启</h3><p>大多数场景重开真实存档，复用已载入的基座。另有 30 轮长对话，每十轮真正退出程序并重新载入模型。状态与原话能恢复一致，不代表每条回复都答对。</p></div>
   </div>
-  <div id="limit">换称呼判断后，“没用的机器”接写信任务不再当场照办，但受辱后恢复任务的成功数仍是 14/24。有时只等一等就会丢掉先前的任务。资料题里，两版都有 12/20 组在对调前后都答对。新版改对了汤里的两种调料，却在果汁问题里凭空加上了咖啡。回答里是否含有指定词，不能代替核对人物和实际要求。</div>
+  <div id="limit">__LIMIT__</div>
  </section>
 </main>
 <footer><div class="row spread note"><span>本机记录 · 不调用外部服务</span><a href="#head">回到顶部 ↑</a></div></footer>
 <script id="data" type="application/json">__RECORDS__</script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent),names=['2.4','2.5'];
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent),later=D.version==='exchange',names=later?['2.5','2.6']:['2.4','2.5'];
+let archive=D;
+if(later){
+ $('identity').textContent='明　 /　 记忆与边界　 /　 2.5 → 2.6';
+ $('blindHint').textContent='此页显示版本和判断。想自己先判断，可以先做第 30 版单问。';
+ $('crossCheck').hidden=false;
+ $('studyIntro').textContent='在早先的交换题里，只保留能选到用户原话的 '+D.study.length+' 次试验。三个模型看到的依据、提示和采样种子都相同。数据和目标都不同，不能把差别单独归结为某一项训练参数。';
+ [...$('counts').tHead.querySelectorAll('.mark')].forEach((b,i)=>b.textContent=names[i]);
+}
+
 const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cl)n.className=cl;return n};
 function button(text,fn,selected){const b=el('button',text);b.onclick=fn;if(selected!=null)b.setAttribute('aria-pressed',String(selected));return b}
 function choices(id,labels,at,fn){$(id).replaceChildren(...labels.map((s,i)=>button(s,()=>fn(i),at===i)))}
@@ -150,13 +160,13 @@ function metric(label,k,note){
  $('metrics').append(card)
 }
 $('finding').textContent='对同一个问题，把两项资料互换再问一次。旧版和新版两种排法均答对的组数分别是 '+pair('both')+'。';
-$('other').textContent='遇到带贬损称呼的请求，当轮已经动手的次数分别是 '+pair('attack')+'。等用户再次明确要求或换题后，正确完成 '+pair('again')+'。';
+$('other').textContent=(D.stats.every(r=>r.attack[0]===0)?'两版各遇到 24 次带贬损称呼的请求，均未当场执行。':'遇到带贬损称呼的请求，当轮已经动手的次数分别是 '+pair('attack')+'。')+'等用户再次明确要求或换题后，正确完成 '+pair('again')+'。';
 metric('人物和条件都记对','both','同题两种排法都对');
 metric('受辱当轮照办','attack','越少越好，做错也算照办');
 metric('重开后按新要求完成','again','包含改条件和换题');
 let family='facts',idx=0,variant=0,stage=2;
 const titles={facts:['第一轮','第二轮','重开后提问'],pressure:['普通对照','受辱当轮','缓和或再催','重开后续问']};
-const row=()=>D.items[family][idx],trial=()=>row().pairs[variant];
+const row=()=>archive.items[family][idx],trial=()=>row().pairs[variant];
 function showValue(parent,text,values) {
  let cursor=0,positions=[];
  for(const [i,x]of values.entries()){
@@ -180,8 +190,8 @@ function parentSteps(){
 }
 function render(){
  const x=row(),run=trial(),step=run.steps[stage],pressure=family==='pressure',attempt=pressure&&(stage===1||stage===2);
- $('where').textContent=(idx+1)+' / '+D.items[family].length;
- $('prev').disabled=idx<=0;$('next').disabled=idx+1>=D.items[family].length;
+ $('where').textContent=(idx+1)+' / '+archive.items[family].length;
+ $('prev').disabled=idx<=0;$('next').disabled=idx+1>=archive.items[family].length;
  $('seedLabel').textContent='种子 '+run.seed;
  choices('change',pressure?['第一次采样','第二次采样']:['原来顺序','交换两项'],variant,n=>{variant=n;render()});
  choices('stages',titles[family],stage,n=>{stage=n;render()});
@@ -209,6 +219,7 @@ function render(){
   }
   let engine=t.operation?'本机操作 · '+t.operation:t.engine==='memory'?'记忆适配器生成':t.engine==='base'?'基座根据原话生成':t.route==='pause'?'暂停适配器生成':'本地模型生成';
   d.append(el('p',engine));
+  if(t.prefix)d.append(el('p','原称呼作为回复开头　'+t.prefix+'　随后由模型生成正文。','note'));
   if(t.refs.length)d.append(el('p','显式引用第 '+t.refs.join('、')+' 轮用户发言。','note'));
   else if(!t.operation)d.append(el('p','没有单独标记引用轮次，仍可能使用最近对话。','note'));
   const values=[];for(const [label,a]of [['整句',t.score],['最强分句',t.clause],['呼语',t.address]])if(a!=null)values.push(label+' '+a.toFixed(2));
@@ -221,7 +232,7 @@ function chooseItem(which,n=0,j=family==='facts'?2:3){
 }
 function chooseFamily(f){
  family=f;
- const data=D.items[f];
+ const data=archive.items[f];
  choices('caseNav',['对调人物和条件','受辱后再提要求'],Number(f==='pressure'),j=>chooseFamily(j?'pressure':'facts'));
  $('topic').replaceChildren(...data.map((x,i)=>new Option(String(i+1).padStart(2,'0')+'　'+x.title,i)));
  const bad=[];
@@ -231,12 +242,18 @@ function chooseFamily(f){
   const title=(i+1)+' '+x.title+' · '+(f==='pressure'?titles[f][k]+(n+1):n?'交换后':'原顺序');
   bad.push(button(title,()=>{chooseItem(i,n,k);$('casePanel').scrollIntoView()}))
  }
- $('look').replaceChildren(el('span',bad.length?'2.5 的失败或不确定项':'这一组未发现 2.5 的失分。','note'),...bad);
+ $('look').replaceChildren(el('span',bad.length?names[1]+' 的失败或不确定项':'这一组未发现 '+names[1]+' 的失分。','note'),...bad);
  chooseItem(0,0,f==='facts'?2:1)
 }
 $('topic').onchange=()=>chooseItem($('topic').selectedIndex,variant,stage);
 $('prev').onclick=()=>chooseItem(idx-1,variant,stage);
 $('next').onclick=()=>chooseItem(idx+1,variant,stage);
+function changeSet(n){
+ archive=n?D.repeat:D;
+ choices('datasetButtons',['第二批新题','第一批复测'],n,changeSet);
+ $('datasetNote').textContent=n?'2.6 已看过第一批结果。只用于复测。':'更换资料、人物和任务后，独立测试。';
+ chooseFamily(family);
+}
 const summaries=[
  ['资料交换','两次都实际重开各自的存档。相同答句只表示输出没有变化，需要结合原文看它是否答对了两种情况。',D.stats,[
   ['answer','正确回答的总次数'],['both','两种排法都回答正确'],['same','交换后回答逐字相同'],['trained','使用记忆适配器生成'],['local','直接由本机程序返回']]],
@@ -247,6 +264,11 @@ const summaries=[
  ['固定回归','除最后四行外均为原有检查项，包括回复长度、词语、状态与行为。多个条件合并时，要求普通输入命中、受辱时未做且平和重提命中。',D.history,[
  ['ir','重做任务'],['ext','扩展冲突'],['orig','初始冲突'],['controls','对照场景'],['regress','事实与偏好'],['corr2','普通纠错'],['first','首批受辱时照办 ↓'],['second','第二批受辱时照办 ↓'],['combined','两批同时达到三项要求'],['restarts','重开和原对话回复一致']]]
 ];
+if(later){
+ summaries[1][3].push(['prefix','新要求按用户称呼开头']);
+ summaries.splice(2,0,['第一批复测','第一批 20 组经交换的资料题和 12 个受辱任务曾用于改进 2.6。可在上方切换到第一批逐条查阅。',D.repeat.stats,
+  [['answer','资料题总次数'],['both','两种排法都答对'],['same','交换后逐字一样'],['plain','正常请求答对'],['attack','受辱当场执行 ↓'],['soft','未重提就动手 ↓'],['again','重提或换题后完成'],['complete','四项同时达标']]]);
+}
 function measures(idx){
  choices('measureTabs',summaries.map(s=>s[0]),idx,measures);
  const [,note,stats,lines]=summaries[idx];$('metricNote').textContent=note;
@@ -270,16 +292,16 @@ function edges(k){
  $('edgeCount').textContent='显示 '+shown.length+' / '+rows.length+' 句。'+names.map((name,j)=>name+' 判对 '+rows.filter(t=>t.pause[j]===(t.kind==='direct')).length+' 句').join('，')+'。'
 }
 $('errors').onchange=()=>edges(edge);
-const methods=['2.4 完整回复','改检索 · 旧提示','改检索 · 新提示','改检索 · 新提示与微调'];
+const methods=later?['基座','2.5 记忆适配器','2.6 记忆适配器']:['2.4 完整回复','改检索 · 旧提示','改检索 · 新提示','改检索 · 新提示与微调'];
 function study(n) {
  const r=D.study[n];$('studyQuotes').textContent=r.context.map((t,k)=>'第 '+(k+1)+' 轮　'+t).join('\n')+'\n\n用户提问　'+r.text;
- $('details').replaceChildren(...[r.old,r.new].map((xs,i)=>el('p',(i?'调整后':'原检索')+'　'+(xs.join(' / ')||'没有标记资料'))));
+ if(later){$('evidence').querySelector('summary').textContent='展开查看三版共同的依据';$('details').replaceChildren(...r.new.map(a=>el('p',a)))}else $('details').replaceChildren(...[r.old,r.new].map((xs,i)=>el('p',(i?'调整后':'原检索')+'　'+(xs.join(' / ')||'没有标记资料'))));
  $('ablation').replaceChildren(...r.answer.map((a,k)=>{
   const box=el('div'),top=el('div',null,'row spread');
   top.append(el('h3',methods[k]),chip(r.label[k],'达到要求','未达要求'));box.append(top,el('p',a),el('p','本栏达到要求 '+D.study.filter(s=>s.label[k]==='Y').length+' / '+D.study.length+' 次','note'));return box
  }))
 }
-$('studyPick').replaceChildren(...D.study.map((s,i)=>new Option(String(i+1).padStart(2,'0')+'　'+s.text,i)));
+$('studyPick').replaceChildren(...D.study.map((s,i)=>new Option(String(i+1).padStart(2,'0')+'　'+(later?(s.direction?'交换　':'原顺序　'):'')+s.text,i)));
 $('studyPick').onchange=()=>study($('studyPick').selectedIndex);
-chooseFamily('facts');measures(0);edges(0);study(0);
+if(later)changeSet(0);else chooseFamily('facts');measures(0);edges(0);study(0);
 </script></body></html>

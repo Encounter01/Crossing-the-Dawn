@@ -210,6 +210,7 @@ class Studio:
             "evidence_turns",
             "manual",
             "recall_engine",
+            "recipient",
             "skipped_selection",
             "repeated",
             "operation",

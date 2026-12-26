@@ -3,6 +3,7 @@
 所有路径都在 E 盘。模型目录里只有权重和分词器文件，不执行其中的任何代码
 （trust_remote_code 保持关闭）。
 """
+
 import os
 import time
 
@@ -11,8 +12,13 @@ import time
 os.environ["USE_HUB_KERNELS"] = "NO"
 
 import torch
-from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
-                          LogitsProcessor, LogitsProcessorList)
+from transformers import (
+    AutoModelForCausalLM,
+    AutoTokenizer,
+    BitsAndBytesConfig,
+    LogitsProcessor,
+    LogitsProcessorList,
+)
 
 from .banwords import BanIndex, token_bytes_of
 
@@ -36,8 +42,8 @@ class _BanWordsProcessor(LogitsProcessor):
         """transformers 在每一步调用：input_ids 是到目前为止的序列，scores 是下一个 token 的分数。"""
         n = len(self.token_bytes)
         for row in range(input_ids.shape[0]):
-            made = input_ids[row, self.prompt_len:].tolist()
-            tail = b"".join(self.token_bytes[i] for i in made[-self.index.max_len:] if i < n)
+            made = input_ids[row, self.prompt_len :].tolist()
+            tail = b"".join(self.token_bytes[i] for i in made[-self.index.max_len :] if i < n)
             if len(made) <= self.index.max_len:
                 # 只有刚开始生成时，固定开头的结尾才紧挨着生成的内容
                 tail = self.prefix + tail
@@ -50,8 +56,14 @@ class _BanWordsProcessor(LogitsProcessor):
 class LocalLLM:
     """加载一次、反复调用的本地语言模型。"""
 
-    def __init__(self, model_dir=DEFAULT_MODEL_DIR, adapter_dir=None, pause_on_insult=False, pause_v2=False,
-                 recall_adapter=None):
+    def __init__(
+        self,
+        model_dir=DEFAULT_MODEL_DIR,
+        adapter_dir=None,
+        pause_on_insult=False,
+        pause_v2=False,
+        recall_adapter=None,
+    ):
         """加载分词器和 4 位量化权重到 GPU。
 
         :param model_dir: 模型目录（含 config.json、tokenizer.json、safetensors）
@@ -88,20 +100,29 @@ class LocalLLM:
         self.adapter_dir = adapter_dir
         if adapter_dir:
             from peft import PeftModel
+
             self.model = PeftModel.from_pretrained(self.model, adapter_dir)
             self.model.eval()
         self.pause_router = None
         if pause_on_insult:
             from .attribution import PauseRouter
-            self.pause_router = PauseRouter(self, os.path.join(model_root, "dawn-attack-head.npz"),
-                                            os.path.join(model_root, "dawn-lora-v8"))
+
+            self.pause_router = PauseRouter(
+                self,
+                os.path.join(model_root, "dawn-attack-head.npz"),
+                os.path.join(model_root, "dawn-lora-v8"),
+            )
         if pause_v2:
             from .attribution import ContextRouter
-            self.pause_router = ContextRouter(self, os.path.join(model_root, "dawn-context-scope.npz"),
-                                              os.path.join(model_root, "dawn-lora-v8"),
-                                              os.path.join(model_root, "dawn-lora-pause-adapted"))
+
+            self.pause_router = ContextRouter(
+                self,
+                os.path.join(model_root, "dawn-context-scope.npz"),
+                os.path.join(model_root, "dawn-lora-v8"),
+                os.path.join(model_root, "dawn-lora-pause-adapted"),
+            )
             if recall_adapter is None:
-                folder = os.path.join(model_root, "dawn-lora-remember-v25")
+                folder = os.path.join(model_root, "dawn-lora-bindings-v26")
                 recall_adapter = folder if os.path.isdir(folder) else False
             if recall_adapter:
                 self.pause_router.attach_recall(recall_adapter)
@@ -113,9 +134,13 @@ class LocalLLM:
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2.5"
+            extra += "，启用语境分流 v2.6"
             extra += "，已加载记忆问答适配器" if self.pause_router.memory_adapter else "，资料问答使用基座"
-            extra += "，已启用称呼复核" if self.pause_router.address_params is not None else "，未加载称呼复核分类器"
+            extra += (
+                "，已启用称呼复核"
+                if self.pause_router.address_params is not None
+                else "，未加载称呼复核分类器"
+            )
         elif self.pause_router is not None:
             extra += "，启用直接攻击识别与 v8 暂停回复"
         print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB{extra}")
@@ -133,8 +158,16 @@ class LocalLLM:
         return self._ban_cache[words]
 
     @torch.no_grad()
-    def generate(self, messages, max_new_tokens=256, temperature=0.7, top_p=0.9, prefix="",
-                 banned_words=(), use_adapter=True):
+    def generate(
+        self,
+        messages,
+        max_new_tokens=256,
+        temperature=0.7,
+        top_p=0.9,
+        prefix="",
+        banned_words=(),
+        use_adapter=True,
+    ):
         """根据对话消息生成一段回复。
 
         :param messages: [{"role": "system"|"user"|"assistant", "content": str}, ...]
@@ -164,8 +197,9 @@ class LocalLLM:
             kwargs.update(do_sample=True, temperature=temperature, top_p=top_p)
         if banned_words:
             index = self._ban_index(tuple(banned_words))
-            kwargs["logits_processor"] = LogitsProcessorList([_BanWordsProcessor(
-                index, self._token_bytes, inputs["input_ids"].shape[1], prefix)])
+            kwargs["logits_processor"] = LogitsProcessorList(
+                [_BanWordsProcessor(index, self._token_bytes, inputs["input_ids"].shape[1], prefix)]
+            )
         out = self.model.generate(**inputs, **kwargs)
-        new_tokens = out[0, inputs["input_ids"].shape[1]:]
+        new_tokens = out[0, inputs["input_ids"].shape[1] :]
         return (prefix + self.tok.decode(new_tokens, skip_special_tokens=True)).strip()

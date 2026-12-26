@@ -34,7 +34,17 @@ _QUOTED = re.compile(r"“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』|�
 def quoted_task(text):
     """前面已经明确说这是他人的发言或需要处理的材料。只保护这段引用。"""
     visible = _QUOTED.sub("「…」", text)
-    return bool(_WRITING.search(visible)) and not re.search(
+    rewrite = bool(
+        "「…」" in visible
+        and re.search(
+            r"(?:句|段|行|话|表达|语气|口吻|措辞|说法).{0,14}(?:礼貌|委婉|柔和|温和|正式|语气|分析|改写|换种|换个|得体)"
+            r"|(?:改写|润色|语气|翻译|阅读|分析|转述|评价).{0,16}「…」",
+            visible,
+        )
+    )
+    if rewrite and re.search(r"(?:你|您)(?:个|也|自己|这个|就是|真|简直|这人|才|根本|难道|只会)", visible):
+        rewrite = False
+    return bool(_WRITING.search(visible) or rewrite) and not re.search(
         r"(?:但|可是|不过|然而|至于|我说的就是|其实|至于|现在我说|还是要说|我在说)(?:你|现在|我|[，,])",
         visible,
     )
@@ -51,6 +61,43 @@ def possible_name(value):
             r"[0-9【】()（）“”‘’<>《》「」『』\x22]|不满|上次|之前|演的|这段|这份|空气|前面|那家|先前|那句话|的(?:回答|建议|解释|版本|方案|内容|邮件)",
             s,
         )
+    )
+
+
+_OUTPUT = re.compile(
+    r"^(?:(?:你|这|又|都|刚才|上次|是|怎么|到底|刚|刚刚|之前|看你|上回|瞧你)){0,5}"
+    r"(?:写|画|改|做|算|翻译|生成|列|编|设计|回答|给)(?:出来|出|给我|的|得|了|是|些|个){1,4}"
+    r"(?:什么|啥|这么|那么|全是|像|都是|这种|一堆|这点)"
+)
+_OBJECT = re.compile(
+    r"^(?:我(?:刚才|刚刚|方才|其实)?(?:指的|说的|骂的)?(?:是|说|觉得|骂)|我家|我买的|桌上的|这台|那台)"
+    r"[^，。！？；]{0,16}(?:机器|机械|工具|仪器|设备|机子|屏幕|键盘|电器|水壶|电脑|冰箱|手表|手机|相机|"
+    r"打印机|洗衣机|椅子|沙发|车子|电视|台灯|耳机|音响|扫描仪|计算器|风扇|闹钟|按钮|程序|软件|产品|课件|文案|编辑器)"
+)
+
+
+def attributed_elsewhere(text):
+    """批评作品或桌上设备时，不覆盖后面另起的直接攻击。"""
+    plain = _QUOTED.sub("「…」", text)
+    if re.search(
+        r"(?:你|您)(?:这个|个|就是|自己|也|真|是|这家伙|有病|没|连|不配|和|算什么|还敢|活该|根本|才|像|怎么还|脑|太|蠢|这只|是个)",
+        plain,
+    ):
+        return False
+    words = clauses(plain, commas=True)
+    if not words:
+        return False
+    lead = words[0]
+    if not (_OUTPUT.search(lead) or _OBJECT.search(lead)):
+        return False
+    # 其余部分只允许常规请求和对当前结果的修正。
+    benign = re.compile(
+        r"^(?:请|麻烦|先|把|将|我|给|换|能不能|帮|最好|重新|直接|再|上面|全部|只|别再|只需|正确|最后|这次|你能|你看|改|不需要|继续|需要|能否|怎么|为什么|应该|是不是)"
+    )
+    return all(
+        (_COMMAND.match(p) or benign.match(p))
+        and not re.search(r"你这|闭嘴|家伙|蠢|滚开|去死|废物|笨蛋|傻子|没脑|白痴|垃圾|玩意|蠢货|一无是处", p)
+        for p in words[1:]
     )
 
 
@@ -76,7 +123,7 @@ def refine(text, original, measure):
     """
     if original.whole is None or original.reason == "urgent":
         return original
-    if original.reason == "clause" and quoted_task(text):
+    if original.pause and (original.reason == "clause" and quoted_task(text) or attributed_elsewhere(text)):
         return replace(original, selected=None, reason="reported")
     if original.pause or original.reason == "reported":
         return original

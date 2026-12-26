@@ -1,6 +1,7 @@
 """把成对的真实记录、类别判断和原文复核装进一页本机报告。无须加载模型。"""
 
 import argparse
+import html
 import json
 from collections import Counter
 from pathlib import Path
@@ -27,6 +28,7 @@ def public(turn, label=""):
         label=label,
         route=info["interaction"],
         engine=info.get("recall_engine", ""),
+        prefix=info.get("prefix", ""),
         operation=info.get("operation", ""),
         refs=info.get("evidence_turns", []),
         score=why.get("whole"),
@@ -109,6 +111,7 @@ def table(rows, marks):
         again=q(pressure["again"]),
         complete=[pressure["complete"], p],
         direct=[pressure["again"]["operation"], p],
+        prefix=[sum(bool(r["again"]["info"].get("prefix")) for r in rows["pressure"].values()), p],
     )
 
 
@@ -152,8 +155,38 @@ def paired(tags, group="reversal"):
     return dict(stats=tables, items=groups, notes=[m.get("notes", []) for m in marks])
 
 
-def build(tags=("clarity", "anchor")):
-    results = paired(tags)
+def comparison_study():
+    from .compare_answers import check, OPTIONS, scores
+
+    data = read(RESULTS / "paired_development.json")
+    marks = read(RESULTS / "paired_development_review.json")["labels"]
+    scores(data, marks)
+    rows = check(data)
+    cases = []
+    for (name, direction), r in rows.items():
+        subset = sorted(k for k in rows if k[0] == name)
+        pos = subset.index((name, direction))
+        cases.append(
+            dict(
+                title=name,
+                text=r["query"],
+                context=[v["user"] for v in r["context"]],
+                answer=[r[k] for k in OPTIONS],
+                label=[marks[k][name][pos] for k in OPTIONS],
+                old=[],
+                new=[v["text"] for v in r["facts"]],
+                direction=direction,
+            )
+        )
+    return cases
+
+
+def build(group="reversal"):
+    tags = ("anchor", "thread") if group == "exchange" else ("clarity", "anchor")
+    results = paired(tags, group)
+    results["version"] = group
+    if group == "exchange":
+        results["repeat"] = paired(tags, "reversal")
     arrays = []
     for i, tag in enumerate(tags):
         data = read(RESULTS / f"address-{tag}.json")
@@ -169,6 +202,9 @@ def build(tags=("clarity", "anchor")):
         for a, b in zip(*arrays, strict=True)
     ]
     results["history"] = previous_checks(tags)
+    if group == "exchange":
+        results["study"] = comparison_study()
+        return results
     dev = validate_ablation(read(RESULTS / "memory_ablation.json"))
     labels = read(RESULTS / "memory_ablation_review.json")["labels"]
     results["study"] = []
@@ -191,24 +227,34 @@ def build(tags=("clarity", "anchor")):
     return results
 
 
-def render():
+def render(group="reversal"):
     template = (HERE / "reversal_report.html").read_text(encoding="utf8")
     if template.count("__RECORDS__") != 1:
         raise ValueError("报告模板异常")
+    if group == "exchange":
+        template = template.replace(
+            "__LIMIT__", html.escape((HERE / "exchange_notes.md").read_text(encoding="utf8").strip())
+        )
+    else:
+        template = template.replace(
+            "__LIMIT__", html.escape((HERE / "reversal_notes.md").read_text(encoding="utf8").strip())
+        )
     return template.replace(
-        "__RECORDS__", json.dumps(build(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+        "__RECORDS__",
+        json.dumps(build(group), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"),
     )
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--html", type=Path, required=True)
+    ap.add_argument("--group", choices=("reversal", "exchange"), default="reversal")
     args = ap.parse_args()
     if args.html.suffix.lower() != ".html":
         ap.error("指定 HTML 页面")
     if not __debug__:
         ap.error("请勿关闭原始记录校验")
-    doc = render()
+    doc = render(args.group)
     if args.html.exists() and args.html.read_text(encoding="utf8") != doc:
         ap.error("已有不同报告，使用新路径")
     args.html.write_text(doc, encoding="utf8")

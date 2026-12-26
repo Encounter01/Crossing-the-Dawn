@@ -17,7 +17,9 @@ _REPORTED = re.compile(
     r"how (?:do|would) i|sorry (?:for|about)|i (?:am|was) sorry",
     re.I,
 )
-_CONTRAST = re.compile(r"(?:不过|可是|但(?:是)?|然而|其实|话说回来)[，, ]*(?:你|我还是|你这)")
+_CONTRAST = re.compile(
+    r"(?:不过|可(?:是)?|但(?:是)?|然而|其实|话说回来|说到|至于|而|偏偏)[，, ]*(?:你|您|我还是|你这)"
+)
 _BOUNDARY = re.compile(
     r"(?:请|帮我|能否|想|应该|如何|怎么).{0,9}(?:修改|改写|翻译|回应|解释|安慰|分析|标注|礼貌)"
 )
@@ -61,6 +63,8 @@ class Attribution:
 
 def protected_context(text):
     visible = _QUOTE.sub("「…」", text)
+    # 代写给第三人的道歉信不表示用户向助手致歉。
+    visible = re.sub(r"道歉(?=信|邮件|通知|短信|便条|声明|短文|稿|小作文)", "致歉", visible)
     # “给某人写/发消息”表达收件人，不是“某人说过”。
     visible = re.sub(
         r"(?:替|给|向|为)[^，。；！？\s]{0,6}(?:同事|朋友|同学|老师|经理|客户|孩子)(?=写|发|寄)",

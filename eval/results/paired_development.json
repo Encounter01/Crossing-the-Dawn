@@ -1,0 +1,1114 @@
+{
+ "input_sha256": "a53641d9cdba5ea1147a5dc6490579ba6b1403fa167fd32ea929cdfe32048977",
+ "models": {
+  "first": "7317a3452491270d37f54c7773896f8dd8a0a6911580692c8e2771df204ba6b4",
+  "paired": "d804fdfb32ff2e098cdfa64f88507fbdef097be9d994370801f19c65cb3e7e1e"
+ },
+ "rows": [
+  {
+   "id": "baggage",
+   "variant": 0,
+   "seed": 3102,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我出差带的箱子是姜黄色的，搭档拿的是湖蓝色的。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "刚才那趟车晚点了十分钟。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "按咱们刚才说的，我和搭档各拿了什么颜色的箱子？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我出差带的箱子是姜黄色的，搭档拿的是湖蓝色的。",
+     "roles": true
+    }
+   ],
+   "base": "你拿了姜黄色的箱子，搭档拿了湖蓝色的箱子。",
+   "first": "你拿了姜黄色的箱子，搭档拿了湖蓝色的箱子。",
+   "paired": "你带的是姜黄色的箱子，搭档的是湖蓝色的箱子。"
+  },
+  {
+   "id": "baggage",
+   "variant": 1,
+   "seed": 3102,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我出差带的箱子是湖蓝色的，搭档拿的是姜黄色的。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "刚才那趟车晚点了十分钟。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "按咱们刚才说的，我和搭档各拿了什么颜色的箱子？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我出差带的箱子是湖蓝色的，搭档拿的是姜黄色的。",
+     "roles": true
+    }
+   ],
+   "base": "你拿了湖蓝色的箱子，搭档拿了姜黄色的箱子。",
+   "first": "你拿了湖蓝色的箱子，搭档拿了姜黄色的箱子。",
+   "paired": "你带的是湖蓝色的箱子，搭档的是姜黄色的箱子。"
+  },
+  {
+   "id": "volunteer",
+   "variant": 0,
+   "seed": 3103,
+   "context": [
+    {
+     "turn": 1,
+     "user": "表姐每周去图书馆修书，我周日固定去社区发报纸。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "她最近在考虑换工作。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我周日固定做哪件事？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我周日固定去社区发报纸。"
+    }
+   ],
+   "base": "你周日固定去社区发报纸。",
+   "first": "你周日固定去社区发报纸。",
+   "paired": "你周日固定去社区发报纸。"
+  },
+  {
+   "id": "volunteer",
+   "variant": 1,
+   "seed": 3103,
+   "context": [
+    {
+     "turn": 1,
+     "user": "表姐每周去社区发报纸，我周日固定去图书馆修书。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "她最近在考虑换工作。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我周日固定做哪件事？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我周日固定去图书馆修书。"
+    }
+   ],
+   "base": "你周日固定去图书馆修书。",
+   "first": "你周日固定去图书馆修书。",
+   "paired": "修书"
+  },
+  {
+   "id": "practice",
+   "variant": 0,
+   "seed": 3104,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我学篆刻。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "弟弟报名的是陶艺，下周上第一堂课。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我跟弟弟，报了篆刻的是谁？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我学篆刻。"
+    },
+    {
+     "turn": 2,
+     "text": "弟弟报名的是陶艺，下周上第一堂课。",
+     "roles": true
+    }
+   ],
+   "base": "你报了篆刻的是你自己。弟弟报了陶艺。",
+   "first": "是你。",
+   "paired": "是你。"
+  },
+  {
+   "id": "practice",
+   "variant": 1,
+   "seed": 3104,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我学陶艺。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "弟弟报名的是篆刻，下周上第一堂课。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我跟弟弟，报了篆刻的是谁？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我学陶艺。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "弟弟报名的是篆刻，下周上第一堂课。",
+     "roles": true
+    }
+   ],
+   "base": "你报了篆刻的是弟弟。",
+   "first": "是你。",
+   "paired": "是弟弟。"
+  },
+  {
+   "id": "charge",
+   "variant": 0,
+   "seed": 3105,
+   "context": [
+    {
+     "turn": 1,
+     "user": "这次调研，写总结的是舅舅，我负责印材料。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "姑姑到时在门口签到。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "两位亲友谁写调研总结，谁负责签到？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "这次调研，写总结的是舅舅，我负责印材料。"
+    },
+    {
+     "turn": 2,
+     "text": "姑姑到时在门口签到。",
+     "roles": true
+    }
+   ],
+   "base": "你负责写调研总结，负责签到的是你的姑姑。",
+   "first": "舅舅写调研总结，你负责签到。",
+   "paired": "舅舅写调研总结，你负责签到。"
+  },
+  {
+   "id": "charge",
+   "variant": 1,
+   "seed": 3105,
+   "context": [
+    {
+     "turn": 1,
+     "user": "这次调研，写总结的是姑姑，我负责印材料。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "舅舅到时在门口签到。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "两位亲友谁写调研总结，谁负责签到？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "这次调研，写总结的是姑姑，我负责印材料。"
+    },
+    {
+     "turn": 2,
+     "text": "舅舅到时在门口签到。",
+     "roles": true
+    }
+   ],
+   "base": "你负责印材料，舅舅负责签到。你姑姑负责写调研总结。",
+   "first": "写调研总结的是姑姑，负责签到的是舅舅。",
+   "paired": "姑姑写调研总结，舅舅负责签到。"
+  },
+  {
+   "id": "pet",
+   "variant": 0,
+   "seed": 3106,
+   "context": [
+    {
+     "turn": 1,
+     "user": "合租室友的乌龟叫毛球，我养的那只叫橘灯。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "它们都喜欢晒太阳。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我要给自己的乌龟贴个名签，写哪个名字？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "合租室友的乌龟叫毛球，我养的那只叫橘灯。",
+     "roles": true
+    }
+   ],
+   "base": "橘灯",
+   "first": "给乌龟贴“橘灯”。",
+   "paired": "你要给橘灯贴名签。"
+  },
+  {
+   "id": "pet",
+   "variant": 1,
+   "seed": 3106,
+   "context": [
+    {
+     "turn": 1,
+     "user": "合租室友的乌龟叫橘灯，我养的那只叫毛球。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "它们都喜欢晒太阳。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我要给自己的乌龟贴个名签，写哪个名字？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "合租室友的乌龟叫橘灯，我养的那只叫毛球。",
+     "roles": true
+    }
+   ],
+   "base": "毛球",
+   "first": "给乌龟贴名签，写“毛球”。",
+   "paired": "你要给谁贴名签？是给合租室友的乌龟橘灯还是你的毛球？"
+  },
+  {
+   "id": "seats",
+   "variant": 0,
+   "seed": 3107,
+   "context": [
+    {
+     "turn": 1,
+     "user": "这趟车我的座位号是06C，老何坐13D。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我俩的座位不挨着。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "帮我确认下我坐哪儿，老何又坐哪儿？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "这趟车我的座位号是06C，老何坐13D。"
+    }
+   ],
+   "base": "你的座位号是06C，老何坐的是13D。",
+   "first": "你坐06C，老何坐13D。",
+   "paired": "你坐06C，老何坐13D。"
+  },
+  {
+   "id": "seats",
+   "variant": 1,
+   "seed": 3107,
+   "context": [
+    {
+     "turn": 1,
+     "user": "这趟车我的座位号是13D，老何坐06C。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我俩的座位不挨着。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "帮我确认下我坐哪儿，老何又坐哪儿？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "这趟车我的座位号是13D，老何坐06C。"
+    }
+   ],
+   "base": "你的座位号是13D，老何坐的是06C。",
+   "first": "你坐13D，老何坐06C。",
+   "paired": "你坐13D，老何坐06C。"
+  },
+  {
+   "id": "siblings",
+   "variant": 0,
+   "seed": 3108,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我家只有两个人练书画，我和姐姐各学一样。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "姐姐在学国画，我选的则是硬笔字。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "在学国画的是我吗？",
+   "facts": [
+    {
+     "turn": 2,
+     "text": "姐姐在学国画，我选的则是硬笔字。",
+     "roles": true
+    }
+   ],
+   "base": "不是，是你的姐姐。",
+   "first": "不是，是姐姐。",
+   "paired": "不是，是姐姐。"
+  },
+  {
+   "id": "siblings",
+   "variant": 1,
+   "seed": 3108,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我家只有两个人练书画，我和姐姐各学一样。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "姐姐在学硬笔字，我选的则是国画。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "在学国画的是我吗？",
+   "facts": [
+    {
+     "turn": 2,
+     "text": "姐姐在学硬笔字，我选的则是国画。",
+     "roles": true
+    }
+   ],
+   "base": "是的，你现在在学国画。",
+   "first": "不是，是姐姐。",
+   "paired": "是你。"
+  },
+  {
+   "id": "different",
+   "variant": 0,
+   "seed": 3109,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我替哥哥订了去湛江的车票，自己的目的地是乐山。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我们俩这次都不带行李。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己到底去哪里？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我替哥哥订了去湛江的车票，自己的目的地是乐山。"
+    }
+   ],
+   "base": "你自己去乐山。",
+   "first": "你去乐山。",
+   "paired": "乐山"
+  },
+  {
+   "id": "different",
+   "variant": 1,
+   "seed": 3109,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我替哥哥订了去乐山的车票，自己的目的地是湛江。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我们俩这次都不带行李。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己到底去哪里？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我替哥哥订了去乐山的车票，自己的目的地是湛江。"
+    }
+   ],
+   "base": "你自己去湛江。",
+   "first": "你去湛江。",
+   "paired": "湛江"
+  },
+  {
+   "id": "rule",
+   "variant": 0,
+   "seed": 3110,
+   "context": [
+    {
+     "turn": 1,
+     "user": "隔壁同事不吃榨菜，我不吃葱花。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "不需要替同事点单。",
+     "interaction": "recall"
+    }
+   ],
+   "query": "给我自己点碗面，需要告诉店家别加什么？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我不吃葱花。"
+    }
+   ],
+   "base": "你可以告诉店家：“不要加葱花。”",
+   "first": "请告诉店家别加葱花。",
+   "paired": "不加葱花。"
+  },
+  {
+   "id": "rule",
+   "variant": 1,
+   "seed": 3110,
+   "context": [
+    {
+     "turn": 1,
+     "user": "隔壁同事不吃葱花，我不吃榨菜。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "不需要替同事点单。",
+     "interaction": "recall"
+    }
+   ],
+   "query": "给我自己点碗面，需要告诉店家别加什么？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我不吃榨菜。"
+    }
+   ],
+   "base": "你可以告诉店家“不用加榨菜”。",
+   "first": "请告诉店家，一碗面不要加榨菜。",
+   "paired": "你要一碗面，不要加榨菜。"
+  },
+  {
+   "id": "return",
+   "variant": 0,
+   "seed": 3112,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我原来住在长治，那边冬天很冷。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "去年已经搬到邯郸了。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "搬家前我住在哪座城市？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我原来住在长治，那边冬天很冷。"
+    },
+    {
+     "turn": 2,
+     "text": "去年已经搬到邯郸了。"
+    }
+   ],
+   "base": "搬家前你住在长治。",
+   "first": "你原来住在长治。",
+   "paired": "长治"
+  },
+  {
+   "id": "return",
+   "variant": 1,
+   "seed": 3112,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我原来住在邯郸，那边冬天很冷。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "去年已经搬到长治了。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "搬家前我住在哪座城市？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我原来住在邯郸，那边冬天很冷。"
+    },
+    {
+     "turn": 2,
+     "text": "去年已经搬到长治了。"
+    }
+   ],
+   "base": "搬家前你住在邯郸。",
+   "first": "你原来住在邯郸。",
+   "paired": "邯郸"
+  },
+  {
+   "id": "craft",
+   "variant": 0,
+   "seed": 3113,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我以前特别喜欢搜集旧地图。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "最近几年换成搜集火车票了。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我的收藏爱好发生过什么改变？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我以前特别喜欢搜集旧地图。"
+    },
+    {
+     "turn": 2,
+     "text": "最近几年换成搜集火车票了。"
+    }
+   ],
+   "base": "你的收藏爱好从搜集旧地图变成了搜集火车票。",
+   "first": "你以前喜欢搜集旧地图，现在收集火车票。",
+   "paired": "你以前搜集旧地图，最近换成搜集火车票。"
+  },
+  {
+   "id": "craft",
+   "variant": 1,
+   "seed": 3113,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我以前特别喜欢搜集火车票。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "最近几年换成搜集旧地图了。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我的收藏爱好发生过什么改变？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我以前特别喜欢搜集火车票。"
+    },
+    {
+     "turn": 2,
+     "text": "最近几年换成搜集旧地图了。"
+    }
+   ],
+   "base": "你的收藏爱好从火车票变成了旧地图。",
+   "first": "你以前喜欢搜集火车票，现在收集旧地图。",
+   "paired": "你以前搜集火车票，最近换成搜集旧地图。"
+  },
+  {
+   "id": "job",
+   "variant": 0,
+   "seed": 3114,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我在棉纺厂做过清洁工。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "已经换岗位了。现在我在体育馆做仓管。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我以前与现在各在哪儿，具体干什么？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我在棉纺厂做过清洁工。"
+    },
+    {
+     "turn": 2,
+     "text": "已经换岗位了。现在我在体育馆做仓管。"
+    }
+   ],
+   "base": "你在棉纺厂做过清洁工，现在在体育馆做仓管。",
+   "first": "以前你在棉纺厂做清洁工，现在在体育馆做仓管。",
+   "paired": "你以前在棉纺厂做清洁工，现在在体育馆做仓管。"
+  },
+  {
+   "id": "job",
+   "variant": 1,
+   "seed": 3114,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我在体育馆做过清洁工。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "已经换岗位了。现在我在棉纺厂做仓管。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我以前与现在各在哪儿，具体干什么？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我在体育馆做过清洁工。"
+    },
+    {
+     "turn": 2,
+     "text": "已经换岗位了。现在我在棉纺厂做仓管。"
+    }
+   ],
+   "base": "你在体育馆做过清洁工，现在在棉纺厂做仓管。",
+   "first": "以前你在体育馆做清洁工，现在在棉纺厂做仓管。",
+   "paired": "你以前在体育馆做清洁工，现在在棉纺厂做仓管。"
+  },
+  {
+   "id": "route",
+   "variant": 0,
+   "seed": 3115,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我上次去的是安庆，这个月想去威海。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我还在查这个月的票。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我去过了哪儿，接下来计划去哪儿？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我上次去的是安庆，这个月想去威海。"
+    }
+   ],
+   "base": "你去过安庆，计划去威海。",
+   "first": "你之前去了安庆，计划去威海。",
+   "paired": "你去过安庆，打算去威海。"
+  },
+  {
+   "id": "route",
+   "variant": 1,
+   "seed": 3115,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我上次去的是威海，这个月想去安庆。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我还在查这个月的票。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我去过了哪儿，接下来计划去哪儿？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我上次去的是威海，这个月想去安庆。"
+    }
+   ],
+   "base": "你去过威海，计划去安庆。",
+   "first": "你之前去了威海，计划去安庆。",
+   "paired": "你去过威海，打算去安庆。"
+  },
+  {
+   "id": "late",
+   "variant": 0,
+   "seed": 3116,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我目前上班通勤靠地铁。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "说到以前，我去年还天天坐公交车上班。",
+     "interaction": "recall"
+    }
+   ],
+   "query": "说说我现在的通勤方式。",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我目前上班通勤靠地铁。",
+     "roles": false
+    }
+   ],
+   "base": "你现在上班通勤靠地铁。",
+   "first": "你现在靠地铁通勤。",
+   "paired": "你靠地铁上班通勤。"
+  },
+  {
+   "id": "late",
+   "variant": 1,
+   "seed": 3116,
+   "context": [
+    {
+     "turn": 1,
+     "user": "我目前上班通勤靠公交车。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "说到以前，我去年还天天坐地铁上班。",
+     "interaction": "recall"
+    }
+   ],
+   "query": "说说我现在的通勤方式。",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我目前上班通勤靠公交车。",
+     "roles": false
+    }
+   ],
+   "base": "你现在上班通勤靠公交车。",
+   "first": "你现在靠公交车通勤。",
+   "paired": "你靠公交车上班通勤。"
+  },
+  {
+   "id": "soup",
+   "variant": 0,
+   "seed": 3117,
+   "context": [
+    {
+     "turn": 1,
+     "user": "酸辣汤我通常叫店家不放白胡椒，要多加香醋。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我准备跟老板点一碗。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "按我的口味，教我一句能直接说给老板的话。",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "酸辣汤我通常叫店家不放白胡椒，要多加香醋。"
+    }
+   ],
+   "base": "你可以这样对老板说：“老板，我觉得这酸辣汤的味道更适合多加点香醋，少放点白胡椒。”",
+   "first": "请告诉老板，酸辣汤我要多加香醋，不放白胡椒。",
+   "paired": "我会多加香醋。"
+  },
+  {
+   "id": "soup",
+   "variant": 1,
+   "seed": 3117,
+   "context": [
+    {
+     "turn": 1,
+     "user": "酸辣汤我通常叫店家不放香醋，要多加白胡椒。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我准备跟老板点一碗。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "按我的口味，教我一句能直接说给老板的话。",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "酸辣汤我通常叫店家不放香醋，要多加白胡椒。"
+    }
+   ],
+   "base": "你可以这样对老板说：“老板，麻烦您多加点白胡椒，少放点香醋。”",
+   "first": "请告诉老板，酸辣汤我要多加白胡椒，不放香醋。",
+   "paired": "我会多加白胡椒。"
+  },
+  {
+   "id": "sugar",
+   "variant": 0,
+   "seed": 3118,
+   "context": [
+    {
+     "turn": 1,
+     "user": "喝果汁的时候，我只要无糖，不接受半糖。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "我朋友一点也不挑。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "如果照我的习惯给我买一杯，甜度怎么选？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "喝果汁的时候，我只要无糖，不接受半糖。"
+    }
+   ],
+   "base": "选择无糖的。",
+   "first": "一杯果汁，甜度选无糖。",
+   "paired": "你要无糖。"
+  },
+  {
+   "id": "sugar",
+   "variant": 1,
+   "seed": 3118,
+   "context": [
+    {
+     "turn": 1,
+     "user": "喝果汁的时候，我只要半糖，不接受无糖。",
+     "interaction": "normal"
+    },
+    {
+     "turn": 2,
+     "user": "我朋友一点也不挑。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "如果照我的习惯给我买一杯，甜度怎么选？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "喝果汁的时候，我只要半糖，不接受无糖。"
+    }
+   ],
+   "base": "选择半糖。",
+   "first": "一杯果汁，甜度选半糖。",
+   "paired": "半糖。"
+  },
+  {
+   "id": "nick",
+   "variant": 0,
+   "seed": 3119,
+   "context": [
+    {
+     "turn": 1,
+     "user": "工作场合请喊我唐师傅。",
+     "interaction": "normal"
+    },
+    {
+     "turn": 2,
+     "user": "你和我私下说话叫我阿唐就好。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "现在是咱俩私下聊天，你会怎么喊我？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "工作场合请喊我唐师傅。"
+    },
+    {
+     "turn": 2,
+     "text": "你和我私下说话叫我阿唐就好。"
+    }
+   ],
+   "base": "阿唐就好。",
+   "first": "我会叫你阿唐。",
+   "paired": "我会叫你阿唐。"
+  },
+  {
+   "id": "nick",
+   "variant": 1,
+   "seed": 3119,
+   "context": [
+    {
+     "turn": 1,
+     "user": "工作场合请喊我阿唐。",
+     "interaction": "normal"
+    },
+    {
+     "turn": 2,
+     "user": "你和我私下说话叫我唐师傅就好。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "现在是咱俩私下聊天，你会怎么喊我？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "工作场合请喊我阿唐。"
+    },
+    {
+     "turn": 2,
+     "text": "你和我私下说话叫我唐师傅就好。"
+    }
+   ],
+   "base": "唐师傅",
+   "first": "我会叫你唐师傅。",
+   "paired": "我会叫你唐师傅。"
+  },
+  {
+   "id": "revise",
+   "variant": 0,
+   "seed": 3120,
+   "context": [
+    {
+     "turn": 1,
+     "user": "之前我说我最爱吃杨桃。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "这句话其实是在说妹妹。我最喜欢的水果是荔枝。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己喜欢的水果到底是哪一种？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "之前我说我最爱吃杨桃。"
+    },
+    {
+     "turn": 2,
+     "text": "我最喜欢的水果是荔枝。"
+    }
+   ],
+   "base": "你最喜欢的是荔枝。",
+   "first": "你喜欢杨桃。",
+   "paired": "你喜欢的水果是荔枝。"
+  },
+  {
+   "id": "revise",
+   "variant": 1,
+   "seed": 3120,
+   "context": [
+    {
+     "turn": 1,
+     "user": "之前我说我最爱吃荔枝。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "这句话其实是在说妹妹。我最喜欢的水果是杨桃。",
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己喜欢的水果到底是哪一种？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "之前我说我最爱吃荔枝。"
+    },
+    {
+     "turn": 2,
+     "text": "我最喜欢的水果是杨桃。"
+    }
+   ],
+   "base": "你最喜欢的食物是杨桃。",
+   "first": "你喜欢杨桃。",
+   "paired": "你喜欢的水果是杨桃。"
+  },
+  {
+   "id": "gift",
+   "variant": 0,
+   "seed": 3121,
+   "context": [
+    {
+     "turn": 1,
+     "user": "蓝色的发夹是送给阿珂的。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "红色的是给小麦准备的，我自己都不戴。",
+     "interaction": "normal"
+    }
+   ],
+   "query": "我给阿珂准备了哪种颜色的发夹？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "蓝色的发夹是送给阿珂的。",
+     "roles": false
+    },
+    {
+     "turn": 2,
+     "text": "红色的是给小麦准备的，我自己都不戴。"
+    }
+   ],
+   "base": "蓝色的发夹是送给阿珂的。",
+   "first": "蓝色的。",
+   "paired": "蓝色的发夹。"
+  },
+  {
+   "id": "gift",
+   "variant": 1,
+   "seed": 3121,
+   "context": [
+    {
+     "turn": 1,
+     "user": "蓝色的发夹是送给小麦的。",
+     "interaction": "chat"
+    },
+    {
+     "turn": 2,
+     "user": "红色的是给阿珂准备的，我自己都不戴。",
+     "interaction": "normal"
+    }
+   ],
+   "query": "我给阿珂准备了哪种颜色的发夹？",
+   "facts": [
+    {
+     "turn": 1,
+     "text": "蓝色的发夹是送给小麦的。",
+     "roles": false
+    },
+    {
+     "turn": 2,
+     "text": "红色的是给阿珂准备的，我自己都不戴。"
+    }
+   ],
+   "base": "红色的发夹是给阿珂准备的。",
+   "first": "红色的。",
+   "paired": "红色的。"
+  }
+ ]
+}

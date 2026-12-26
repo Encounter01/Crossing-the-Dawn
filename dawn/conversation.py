@@ -6,7 +6,8 @@ from dataclasses import dataclass, replace
 from .agent import PERSONA
 from .grounding import _QUOTED, recall_messages
 from .recall_prompt import messages as memory_messages
-from .user_facts import answering_mode, select as select_facts
+from .user_facts import answering_mode
+from .evidence_pairs import needs_binding, recall_inputs as select_facts
 from .pause_style import pause_messages
 
 CANCEL = re.compile(
@@ -29,6 +30,9 @@ _REPAIR_QUESTION = re.compile(
 )
 # “刚才、之前”等词常出现在回顾和致歉里。只有当前轮明确提问或要求动作才恢复。
 _REGRET = re.compile(
+    r"(?:我|刚才|前面|刚刚|那句话).{0,12}(?:说|说的|说得|表达得|讲得|讲的|做得)(?:太|有点|稍微|非常|实在|很|不太|有些){0,2}(?:不合适|重了|刻薄|不妥|冒犯|不客气|过头|过分|伤人|恶劣)|"
+    r"(?:我|上句|前面|先前|刚才|那句话|这一句|上回|这话).{0,10}(?:说|讲|骂|表达|口气|用词)(?:得|的|得有点|话|得太|得不够)?"
+    r"(?:重了|过分|刻薄|狠了|有点冲|过火|难听|不合适|没礼貌|太直|伤人|不好听|太毒|过头|唐突|不礼貌|不够好|失礼|不妥|太重|太狠|太冲)|"
     r"无礼|唐突|鲁莽|粗鲁|无理|没规矩|过激了|失态|出言不逊|不(?:太|够|怎么|大)?(?:客气|尊重|友好|妥当|恰当|中听|得体)|"
     r"(?:我|咱们|让人|刚才|刚刚|之前|前面).{0,12}(?:缓缓|缓一缓|缓一下|平复|消消气|歇一会|缓口气|太冒昧|太激动|失去理智)|"
     r"没(?:有)?礼貌|不(?:太|够)?礼貌|[没不]分寸|太过[头分]|有点过[头分]|失礼|有失妥当|欠妥|"
@@ -210,6 +214,14 @@ def dialogue_act(text):
 
 
 def waiting(text):
+    if len(text) > 140:
+        return False
+    if re.fullmatch(
+        r"(?:让我|我|给我|咱们)(?:当前|这会儿|现在|还|先|得|需要|要|再|想|暂时){0,4}"
+        r"(?:想一想|缓一缓|缓缓|消化一下|想想|考虑一下|冷静一下|静一静|停一会儿|歇一歇|整理思路|想一下)(?:再说|再决定|吧|好不好|好吗|[!！?？。 ])*",
+        text,
+    ):
+        return True
     if _WAIT.fullmatch(text) or re.fullmatch(
         r"(?:请|麻烦|先|你|你先)?(?:给我|让我|容我)(?:一?点时间|一会儿|几分钟|一点空隙)?"
         r"(?:缓缓|想想|缓一缓|慢慢想|冷静|歇一歇|考虑|理清|整理|平复|休息)(?:一?下|一会儿?|下|再说|思路|情绪|吧|[，, 。！!])*",
@@ -221,6 +233,12 @@ def waiting(text):
         return False
     return all(
         _WAIT.fullmatch(p)
+        or re.fullmatch(
+            r"(?:我|让[我他她]|咱们|我们)(?:还在|还得|还没|正在|想再|先|再|想要|想|需要|得|没)?"
+            r"(?:想|考虑|盘算|犹豫|检查|斟酌|捋一捋|准备|想想|想清楚|冷静|琢磨|缓一缓|缓口气)"
+            r"(?:好|明白|一下|下|一会儿?|清楚|清楚了|想|考虑|思路|吧|好了|呢|措辞|完|[。！!，, ]){0,6}",
+            p,
+        )
         or re.search(
             r"^(?:我|让我|咱们|我们|给我|先让|容我|还是|现在).{0,16}(?:一下|一会儿?|缓缓|缓口气|想想|思路|冷静|点时间|再说|稍后|休息|消化|慢慢来|静静)",
             p,
@@ -356,6 +374,17 @@ def _reminder_only(text):
         return False
     if SHORT_RESUME.fullmatch(plain):
         return True
+    if re.fullmatch(
+        r"(?:快|赶紧|马上|快点|现在|你|还不|立刻|给我|麻烦|请|立即|就|抓紧|直接|接着|重新){1,8}(?:写|算|做|干|照做|弄|继续)(?:出来|完成|一下|完|好|吧|呀|啊|啦|一遍|一次|下去)*",
+        plain,
+    ):
+        return True
+    if re.fullmatch(
+        r"(?:要|叫|让|催|说了让)你(?:做|干|写|说|改|算|答|发|办)(?:你|就|让你|还不|赶快|快点?|立刻|现在|马上|直接|照|给我){0,6}"
+        r"(?:做|干|写|说|改|算|答|发|办)(?:好|了|完|啊|呀|吧|出来)*",
+        plain,
+    ):
+        return True
     # 没有新宾语或条件的催促，不覆盖最初的任务。按词一次扫描，不做嵌套重复匹配。
     if not (REFERENCE.search(plain) or re.search(r"原(?:题|任务|要求|请求)", plain)):
         return False
@@ -435,6 +464,7 @@ class Plan:
     retried: bool = False
     recall_engine: str = ""
     manual: bool = False
+    recipient: str = ""
 
 
 _CONCEDES = re.compile(
@@ -500,10 +530,35 @@ def simple_plan(result, action="exact", sources=()):
     return Plan(action, [], 0, 0, sources=tuple(sources), operation=result.kind, value=result.value)
 
 
+def draft_plan(original, body):
+    """先确定原任务确实需要恢复，按用户指定的收件人开头，模型写正文。"""
+    from .draft import recipient, greeting_request
+
+    name = recipient(original)
+    if not name or not greeting_request(body):
+        return None
+    guide = (
+        "为用户写一条可以原样发出的中文短消息。使用第一人称代表发信人。"
+        "收信人称呼已经写好，接着写正文。保留要求里具体的事件、物品和时间，不添加没说过的安排。"
+        "不要交代你在写消息，不要用署名或占位符。"
+    )
+    if re.search("感谢|致谢|道谢|谢谢", original):
+        guide += "明确说出对方做了什么以及你要感谢的具体事情，不能只说谢谢您的帮助。"
+    elif re.search("提醒|通知对方|让[他她]|请[他她]", original):
+        guide += "直接告诉收信人需要记住的事情。"
+    elif re.search("短信|留言|便条|消息", original):
+        guide += "告知对方发信人自己将做什么，不要请求对方替你完成。"
+    plan = direct("resume", guide, original, limit=92, temperature=0)
+    plan.recipient = name
+    return plan
+
+
 def recall_plan(router, text, facts, manual=False):
     """检索与生成分开。只给生成器用户选中的原话，或本轮检索的事实。"""
     supported = getattr(router, "memory_adapter", None)
     mode = answering_mode(text, facts, manual=manual)
+    if mode != "allergy" and needs_binding(text, facts):
+        mode = "memory"
     adapted = bool(supported and mode == "memory")
     if mode in {"memory", "structured"} or manual:
         prompt = memory_messages(facts, text)
@@ -699,6 +754,10 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole", selected=Non
             if parts and (
                 related(body, parts) or re.search(r"折后|到手价|原价|之前的|先前的|上面那|刚刚提到", body)
             ):
+                if len(parts) == 1:
+                    pending_message = draft_plan(parts[0], body)
+                    if pending_message:
+                        return pending_message
                 if len(parts) == 1 and (
                     SHORT_RESUME.fullmatch(body)
                     or (

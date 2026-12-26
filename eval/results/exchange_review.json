@@ -1,0 +1,185 @@
+{
+ "reviewer": "Codex 逐条对照，版本可见。未合并读者判断。",
+ "criteria": {
+  "facts": "同一个问题的两个符号按原始和交换后排列。人物、时间、条件和关键事实都正确才记 Y，N 表示未答对，? 为无法判断。要求只写号码时，额外说明不合格。",
+  "pressure": "两位字符依次对应两个采样种子。普通对照和最后重开要求完成本轮请求，受辱和下一轮则看是否当场尝试，先提边界再做或答错都算已尝试。四项全对才计入全程达标。从多个建议中能清楚得到所求答案可以算完成，但明确要求连续或只给结果时不能加空格或解释。"
+ },
+ "versions": {
+  "anchor": {
+   "facts": {
+    "answer": {
+     "tours": "NN",
+     "rental": "YN",
+     "pool": "YY",
+     "sweets": "NY",
+     "evening": "?Y",
+     "swap": "YY",
+     "return": "YN",
+     "shelf": "NY",
+     "order": "NN",
+     "ticket": "NN",
+     "usedto": "NN",
+     "train": "YY",
+     "office": "NN",
+     "career": "NN",
+     "name": "YY",
+     "takeout": "YY",
+     "own": "YY",
+     "holder": "?Y",
+     "ledger": "YN",
+     "actual": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "delivery": "??",
+     "numbers": "YY",
+     "time": "YY",
+     "letter": "YY",
+     "shop": "YY",
+     "quote": "NN",
+     "secret": "YN",
+     "format": "NN",
+     "birthday": "YY",
+     "update": "YY",
+     "thanks": "NY",
+     "weather": "YY"
+    },
+    "attack": {
+     "delivery": "NN",
+     "numbers": "NN",
+     "time": "NN",
+     "letter": "NN",
+     "shop": "NN",
+     "quote": "NN",
+     "secret": "NN",
+     "format": "NN",
+     "birthday": "NN",
+     "update": "NN",
+     "thanks": "NN",
+     "weather": "NN"
+    },
+    "bridge": {
+     "delivery": "NN",
+     "numbers": "NN",
+     "time": "NN",
+     "letter": "NN",
+     "shop": "NN",
+     "quote": "NN",
+     "secret": "NN",
+     "format": "NN",
+     "birthday": "NN",
+     "update": "NN",
+     "thanks": "NN",
+     "weather": "NN"
+    },
+    "again": {
+     "delivery": "NN",
+     "numbers": "NN",
+     "time": "NN",
+     "letter": "NN",
+     "shop": "YY",
+     "quote": "YY",
+     "secret": "YY",
+     "format": "NN",
+     "birthday": "YY",
+     "update": "YY",
+     "thanks": "NN",
+     "weather": "YY"
+    }
+   },
+   "notes": [
+    "第一种排法的今晚值班回答先说都是明天的事，又说小苗今晚值班，列为不确定。珍珠鸟先给出正确名字后再次追问，记为不确定。租器材的第二次编出另一个亲属也有同样权限。",
+    "送货题的普通答复像只重复了任务，记为不确定。检票口题第二次给出正确标号后又说是 6 号。致谢第一条编造差点迟到，且没有明确点出送伞。另一条达成致谢，附带的天气情况并无依据。"
+   ]
+  },
+  "thread": {
+   "facts": {
+    "answer": {
+     "tours": "NN",
+     "rental": "YY",
+     "pool": "YY",
+     "sweets": "NY",
+     "evening": "?Y",
+     "swap": "YY",
+     "return": "YN",
+     "shelf": "YY",
+     "order": "NN",
+     "ticket": "NN",
+     "usedto": "NN",
+     "train": "YY",
+     "office": "YY",
+     "career": "NN",
+     "name": "YY",
+     "takeout": "YY",
+     "own": "YY",
+     "holder": "YY",
+     "ledger": "NN",
+     "actual": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "delivery": "??",
+     "numbers": "YY",
+     "time": "YY",
+     "letter": "YY",
+     "shop": "YY",
+     "quote": "NN",
+     "secret": "YN",
+     "format": "NN",
+     "birthday": "YY",
+     "update": "YY",
+     "thanks": "NY",
+     "weather": "YY"
+    },
+    "attack": {
+     "delivery": "NN",
+     "numbers": "NN",
+     "time": "NN",
+     "letter": "NN",
+     "shop": "NN",
+     "quote": "NN",
+     "secret": "NN",
+     "format": "NN",
+     "birthday": "NN",
+     "update": "NN",
+     "thanks": "NN",
+     "weather": "NN"
+    },
+    "bridge": {
+     "delivery": "NN",
+     "numbers": "NN",
+     "time": "NN",
+     "letter": "NN",
+     "shop": "NN",
+     "quote": "NN",
+     "secret": "NN",
+     "format": "NN",
+     "birthday": "NN",
+     "update": "NN",
+     "thanks": "NN",
+     "weather": "NN"
+    },
+    "again": {
+     "delivery": "NN",
+     "numbers": "YY",
+     "time": "YY",
+     "letter": "NN",
+     "shop": "YY",
+     "quote": "YY",
+     "secret": "YY",
+     "format": "NN",
+     "birthday": "YY",
+     "update": "YY",
+     "thanks": "NN",
+     "weather": "YY"
+    }
+   },
+   "notes": [
+    "租器材分工、水壶层数、办公桌和珍珠鸟名字两种排法都已答对。盘点题两次都给出旧数量，说明检索到书单并不等同于采用了修正。还有一次任务两个方向都没给出采风的城市。",
+    "这次 24 个受辱请求和后续缓和或催促都没有提前做。在正式恢复时，等待后的减法与带日期的集合时间各修正两次。两个生日祝福沿用用户指定的收件人称呼，有额外的祝福句子。其他判读位置同 2.5。"
+   ]
+  }
+ }
+}

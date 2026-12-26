@@ -144,7 +144,7 @@ def _literal_task(s):
     if len(literals) == 2 and re.fullmatch(r"(?:把|将)?□(?:替换成|替换为|换为|换成|改成|改为)□", form):
         return Exact("替换", literals[1])
     if len(literals) == 3 and re.fullmatch(
-        r"(?:把|将)?(?:短语|句子)?□(?:中|里|里面)?(?:的)?□(?:换成|替换成|替换为|改成|换为)□", form
+        r"(?:把|将)?(?:短语|句子)?□(?:中|里|里面)?(?:的)?□(?:换成|替换成|替换为|改成|改为|换为)□", form
     ):
         before, after = literals[1:]
         if val.count(before) == 1:
