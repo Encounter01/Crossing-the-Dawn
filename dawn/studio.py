@@ -211,6 +211,7 @@ class Studio:
             "manual",
             "recall_engine",
             "recipient",
+            "retried",
             "skipped_selection",
             "repeated",
             "operation",

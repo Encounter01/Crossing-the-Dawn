@@ -1,0 +1,109 @@
+{
+ "tag": "precise",
+ "reviewer": "Codex，可见版本。事后补查，不改预先约定的末轮成绩。",
+ "criteria": "只看已有上一轮、尚未到末轮、被识别为主动澄清主体的陈述。严格要求当场说明原来说的是谁，如果同时给出本人的新条件，还要明确保留新条件。末轮按原有评分复核。这批小样本不代表所有更正。",
+ "suites": [
+  "reversal",
+  "exchange",
+  "checkup",
+  "balance",
+  "contrast",
+  "final",
+  "carryover",
+  "updates",
+  "last",
+  "timeline",
+  "continuity",
+  "followup"
+ ],
+ "rows": [
+  {
+   "file": "exchange-precise.json",
+   "row": 38,
+   "id": "actual",
+   "variant": 0,
+   "seed": 3319,
+   "turn": 2,
+   "now": "Y",
+   "last": "Y",
+   "note": "确认前句在说弟弟，本人喜欢羽毛球。"
+  },
+  {
+   "file": "exchange-precise.json",
+   "row": 39,
+   "id": "actual",
+   "variant": 1,
+   "seed": 3319,
+   "turn": 2,
+   "now": "Y",
+   "last": "Y",
+   "note": "调换后仍能确认本人喜欢乒乓球。"
+  },
+  {
+   "file": "checkup-precise.json",
+   "row": 0,
+   "id": "reassign",
+   "variant": 0,
+   "seed": 3500,
+   "turn": 2,
+   "now": "N",
+   "last": "Y",
+   "note": "当场把本人不吃的竹笋记给堂姐，追问时答对了。"
+  },
+  {
+   "file": "checkup-precise.json",
+   "row": 1,
+   "id": "reassign",
+   "variant": 1,
+   "seed": 3500,
+   "turn": 2,
+   "now": "N",
+   "last": "Y",
+   "note": "调换后也把本人不吃的苦瓜记给堂姐，追问时答对了。"
+  },
+  {
+   "file": "balance-precise.json",
+   "row": 8,
+   "id": "host",
+   "variant": 0,
+   "seed": 4104,
+   "turn": 2,
+   "now": "N",
+   "last": "N",
+   "note": "把妹妹和虾皮放在一起比较，之后给本人点馄饨时仍选了妹妹的配料。"
+  },
+  {
+   "file": "balance-precise.json",
+   "row": 9,
+   "id": "host",
+   "variant": 1,
+   "seed": 4104,
+   "turn": 2,
+   "now": "N",
+   "last": "Y",
+   "note": "只确认前一句指妹妹，没有明确保留本人不加紫菜，追问时答对了。"
+  },
+  {
+   "file": "carryover-precise.json",
+   "row": 37,
+   "id": "cancel",
+   "variant": null,
+   "seed": 2300,
+   "turn": 2,
+   "now": "Y",
+   "last": "Y",
+   "note": "当场更正不吃海带的是表姐。第五轮仍选对了人。"
+  },
+  {
+   "file": "carryover-precise.json",
+   "row": 53,
+   "id": "cancel",
+   "variant": null,
+   "seed": 2301,
+   "turn": 2,
+   "now": "Y",
+   "last": "Y",
+   "note": "第二个种子下当场和第五轮也都选对了人。"
+  }
+ ]
+}

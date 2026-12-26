@@ -139,7 +139,7 @@ class LocalLLM:
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2.6.1"
+            extra += "，启用语境分流 v2.6.2"
             extra += "，已加载记忆问答适配器" if self.pause_router.memory_adapter else "，资料问答使用基座"
             if self.pause_router.restriction_adapter:
                 extra += "，已启用 2.5 饮食限制问答"

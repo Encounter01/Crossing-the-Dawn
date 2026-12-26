@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>明 2.6.1 · Crossing the Dawn</title>
+<title>明 2.6.2 · Crossing the Dawn</title>
 <style>
 :root{--paper:#f8f8f3;--ink:#183a39;--quiet:#526c69;--soft:#e8f0eb;--green:#12675c;--deep:#123b3a;--line:#dce4dc;--gold:#ef9d5e;--copper:#a05022;--rail:#123736;--shadow:0 8px 22px #3450470a}
 *{box-sizing:border-box}
@@ -390,7 +390,7 @@ dialog .row{justify-content:flex-end;margin-top:20px}
  </footer>
 </dialog>
 <dialog id="helpModal">
- <h2>如何试聊 · 2.6.1</h2>
+ <h2>如何试聊 · 2.6.2</h2>
  <p>聊过一轮后，点“选原话”可查找本段对话，指定 1 到 4 条发言，仅本轮有效。选完需手动发送。状态栏会显示本次是按你选的原话回答，还是自动查找了资料。可点“换一组原话再问”核对同一问题。</p>
  <p>点击回复旁的标记，可回看该轮状态和引用。心情范围为 −1 至 1，图上由中心向外从低到高，其余状态为 0 至 1。归因分是模型的判断分数，正值倾向直接攻击，负值倾向普通表达。引用、转述和多句消息会额外核对。</p>
  <p>受到直接攻击时，明可能会暂时停下。你可以换个说法或输入“请继续”，不必先道歉。单独道歉不会要求它重做任务。</p>
@@ -434,6 +434,7 @@ const refDrafts=new Map();
 let refList=[],working=[],chooserSession='',replacement='';
 const INITIAL={valence:.1,arousal:.3,trust:.5,frustration:0,curiosity:.4};
 const ACTS={
+ safety:['紧急安全提示','本地预置的燃气或火灾应急提示。本轮未调用模型，未更新状态。请优先联系当地应急部门。'],
  chat:['交流','按当前话题、近期对话和内部状态作答。'],
  normal:['正常回答','按本轮内容作答，区分引用、转述和对人的评价。'],
  pause:['暂停任务','判断为对明的直接攻击。暂停这一轮任务，说明自己的感受或边界。'],
@@ -498,7 +499,10 @@ function inspect(i) {
  const routes={clause:'攻击只出现在部分语句中，已结合整句和分句判断。',reported:'识别到引述、转述或缓和语气，保留完整消息的含义。',urgent:'已优先处理紧急请求。',unavailable:'本轮超出分类长度限制，沿用常规对话。'};
  $('operation').textContent=item?.operation?'本机操作 · '+item.operation:(routes[item?.route?.reason]||'');
  if(item?.route?.reason==='address')$('operation').textContent='开头或结尾的称呼与任务分开判断。两个分类器都判为人身贬低，本轮暂停。';
+ if(item?.route?.reason==='address_event')$('operation').textContent='本轮初评敌意较高。综合整句和两项称呼读数后，判为直接贬低，先暂停任务。';
+ if(item?.interaction==='safety')$('operation').textContent='本机预置 · '+item.operation+'。依据 National Grid 和美国红十字会公布的应急指引。';
  if(item?.recipient)$('operation').textContent='沿用你指定的称呼“'+item.recipient+'”开头，正文由模型生成。';
+ if(item?.recipient&&item.retried)$('operation').textContent+='初稿中的时间和要求不一致，已重试一次，请核对日期。';
  $('operation').hidden=!$('operation').textContent;
  $('export').disabled=!item;
  showMarks(item);

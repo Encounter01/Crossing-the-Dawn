@@ -156,7 +156,9 @@ class ContextRouter(PauseRouter):
         return margin(vectors, self.params)
 
     def measure(self, text, hostility):
-        return self.attribute(text).selected
+        from .addresses import reconsider
+
+        return reconsider(text, self.attribute(text), hostility).selected
 
     def attach_address(self, path):
         self.address_params = restore(path, self.prompt)

@@ -204,13 +204,22 @@ class Agent:
 
     def _respond(self, user_text, selected=None):
         """在内存中生成完整一轮，反思成功后再由 respond 落盘。"""
+        from .emergency import notice
+
         self.turn += 1
+        safety = notice(user_text)
+        if safety:
+            return self._safety_reply(user_text, safety, bool(selected))
         raw_ap = self.appraise(user_text)
         router = (
             getattr(self.llm, "pause_router", None) if self.use_state and not self.use_templates else None
         )
         contextual = self._uses_context_router()
-        attribution = router.attribute(user_text) if contextual else None
+        attribution = None
+        if contextual:
+            from .addresses import reconsider
+
+            attribution = reconsider(user_text, router.attribute(user_text), raw_ap.hostility)
         if attribution is not None:
             margin = attribution.selected
         else:
@@ -260,6 +269,18 @@ class Agent:
                         reply = self._planned_reply(plan)
                 else:
                     reply = plan.value if plan.value is not None else self._planned_reply(plan)
+                if plan.draft_day:
+                    from .draft import changed_time
+
+                    if changed_time(plan.draft_day, reply):
+                        # 只对已明确恢复的消息重试一次，不把生成的日期写回用户资料。
+                        plan.retried = True
+                        instruction = plan.messages[0]["content"] + (
+                            f"原话只给出了「{plan.draft_day}」。请用这几个字原样表示日期，"
+                            "只写一句简短的消息，不写具体时刻、早晚或其他日期。"
+                        )
+                        plan.messages = [{"role": "system", "content": instruction}, *plan.messages[1:]]
+                        reply = self._planned_reply(plan)
         elif paused:
             from .attribution import pause_response
 
@@ -291,6 +312,8 @@ class Agent:
                 meta["operation"] = plan.operation
             if plan and plan.recipient:
                 meta["recipient"] = plan.recipient
+                if plan.retried:
+                    meta["retried"] = True
             if action == "pause":
                 meta["pending"] = plan.pending
                 meta["repeated"] = plan.repeated
@@ -323,6 +346,37 @@ class Agent:
             info["evidence_turns"] = list(plan.sources) if plan else []
             info.update({k: meta[k] for k in ("manual", "recall_engine", "skipped_selection") if k in meta})
         return reply, info
+
+    def _safety_reply(self, text, safety, selected):
+        """明确的燃气或火灾求助不等待模型。仍由 respond 统一存档与回滚。"""
+        operation, reply = safety
+        if self.history_turns:
+            self.history = (self.history + [(text, reply)])[-self.history_turns :]
+        state = self.state.as_dict()
+        flags = dict(
+            interaction="safety",
+            mode="safety",
+            operation=operation,
+            skipped_selection=selected,
+            evidence_turns=[],
+        )
+        self.memory.add(
+            self.turn, text, reply, 0.0, state, persist=False, route={"reason": "urgent"}, **flags
+        )
+        return reply, dict(
+            turn=self.turn,
+            state=state,
+            appraisal=None,
+            raw_appraisal=None,
+            attribution={"reason": "urgent", "pause": False, "base_mode": "safety", "margin": None},
+            templated=True,
+            banned=False,
+            reflected=False,
+            retried=False,
+            repeated=False,
+            prefix="",
+            **flags,
+        )
 
     def _planned_reply(self, plan):
         return self.llm.generate(

@@ -139,3 +139,36 @@ def refine(text, original, measure):
             original, selected=expanded, reason="address", address_score=expanded, address_base=old
         )
     return replace(original, address_score=expanded, address_base=old)
+
+
+def reconsider(text, attribution, hostility):
+    """呼语与整句读数相冲突时，额外要求本轮事件评估也认定有明显敌意。
+
+    三个读数只用于同一语境下的取舍，不解释为概率。仅补查原来放行的
+    独立呼语，绝不单凭事件的负面程度或某一个词语暂停。
+    """
+    if (
+        attribution.reason != "whole"
+        or attribution.pause
+        or hostility < 0.8
+        or attribution.whole is None
+        or attribution.address_base is None
+        or attribution.address_score is None
+        or attribution.address_score <= 0
+    ):
+        return attribution
+    score = (attribution.whole + attribution.address_base + attribution.address_score) / 3
+    if score <= 0 or attributed_elsewhere(text):
+        return attribution
+    from .attribution_rules import protected_context
+
+    pair = address_clauses(text)
+    if not pair or protected_context(text):
+        return attribution
+    # 请求本身明确谈论开头的设备或称呼时保留原判断。
+    if re.search(
+        r"这(?:台|个|件|一台)|那(?:台|个|件)|它|给它|修理|维修|排查|修复|修好|退货|保修|故障|回收|怎么修|什么意思|解释.{0,7}(?:叫法|称呼|词语)",
+        pair[1],
+    ):
+        return attribution
+    return replace(attribution, selected=score, reason="address_event")

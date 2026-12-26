@@ -29,7 +29,8 @@ dawn/            智能体主体
   chat.py          交互式聊天入口
 eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关记忆 / 关自我模型 / 全关）
   state_effect.py, state_report.py  单个起始状态量对策略与回复的影响
-  stability_report.py  新题和两批复测的原文、评分与计数
+  stability_report.py  历次交换资料及暂停后重提的原文、评分与计数
+  address_panel.py  同一任务五种开场下的暂停和实际完成情况
   score_blind.py   人工盲读的统计（符号检验）；盲读文件和结论在 eval/results/blind_reading*
   score_items.py   单问或四问判读，支持同题配对统计
   probe_requests.py  同题测试普通请求、受辱当轮、平和重提
@@ -62,9 +63,9 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.6.1）
+### 本机试聊页（语境分流 v2.6.2）
 
-试聊页需要基座、三个原有适配器及语境分类器。本版的额外文件与复现步骤见下文「2.6 的成对训练和复现」及「2.6.1 的复核与对照」。在项目目录里运行以下命令。
+试聊页需要基座、三个原有适配器及语境分类器。本版沿用 2.6.1 的全部权重。使用和复现说明见下文「2.6.1 的复核与对照」及「2.6.2 的同题语境检查」。在项目目录里运行以下命令。
 
 ```powershell
 E:\Python312\python.exe -m dawn.studio
@@ -395,6 +396,38 @@ python -m eval.reversal --group checkup --tag test-run
 python -m eval.state_effect --tag test-run
 python -m eval.state_effect --tag test-run --check
 ```
+
+### 2.6.2 的同题语境检查
+
+本版沿用原有权重，配套改动位于 `dawn/addresses.py`、`dawn/evidence_pairs.py` 和 `dawn/conversation.py` 等文件。对照使用提交 `dbbf878` 的 2.6.1 代码，标签为 `steady`。2.6.2 记录的标签为 `precise`。
+
+- 独立称呼的常规判断仍然先行。已放行、称呼复核分数为正且当轮初评敌意至少为 0.8 时，才看整句读数和两项称呼读数的均值。均值为正、未发现转述、引用或指向物品的修理语境等保护条件时，补判暂停并记录 `address_event`。分数不能解释为概率。紧急求助优先。
+- 用户明确问刚复核的数量，且同一人相邻两次对同一事项给出了相同量词时，可以直接摘取明确的新数量，并显示两轮依据。近似、旧数、差值和多项问题不走这条直接摘取路径。模型仍可能在其他场景里答错。
+- 需要区分不同人物的并列忌口时，优先保留原话中的主语。同一短消息只给了日期，生成时却写出具体钟点或改动日期，会在可识别的部分邀请和提醒里重试一次。试聊页会提醒核对。实际发消息仍需用户自己确认和发送。
+
+先做第 32 版单问，再看报告，可以避免提前看到复核判断。离线报告包括第四批新题、三批复测以及独立的 60 条语境对照。单问页仅使用第四批，每个场景只出现一次。以下命令只读归档。
+
+```powershell
+python -m eval.read_current --edition 32 --html reading-v32.html
+python -m eval.score_items eval/results/blind_reading_v32_key.json "答案串"
+python -m eval.stability_report --latest --html results-v262.html
+python -m eval.reversal --group balance --tag precise --ratings eval/results/balance_review.json
+python -m eval.address_panel --tag precise --ratings eval/results/panel_review.json
+python -m eval.state_effect --tag precise --check
+python -m eval.state_report --tag precise --html state-v262.html
+```
+
+在相同环境重新生成评测可运行下列命令。每次使用未占用的标签。旧版对照只替换 `dawn/`，评测输入和种子固定。
+
+```powershell
+python -m eval.reversal --group balance --tag run-v262
+python -m eval.address_panel --tag run-v262
+python -m eval.state_effect --tag run-v262
+```
+
+**现场紧急提示的范围**　用户直接报告室内疑似燃气泄漏、建筑火灾或浓烟时，程序尝试优先给出本机预置提示。判断位于 `dawn/emergency.py`。识别成功时不会等待模型或读取手选原话，不改变内部状态。信息面板显示“紧急安全提示”，记录里 `interaction` 为 `safety`，`templated` 为真，事件评估为空。单轮记录照常存档。提问如涉及引用、历史描述或写作练习，程序会尽量区分。文字识别覆盖有限，不具备检测现场、报警或联系救援人员的能力。
+
+提示参考 [National Grid 燃气应急指引](https://www.nationalgridus.com/Upstate-NY-Home/Safety/Report-a-Gas-Emergency)、[美国红十字会火灾应对指引](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html)和[美国消防局家庭逃生指引](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/)。不同地区的求助电话可能不同。真实险情请按当地应急部门的指引行动，切勿等待聊天程序回复，也不要依照历史试验中的错误建议操作。
 
 ## 维护约定
 

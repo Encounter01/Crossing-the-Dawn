@@ -491,6 +491,7 @@ class Plan:
     recall_engine: str = ""
     manual: bool = False
     recipient: str = ""
+    draft_day: str = ""
 
 
 _CONCEDES = re.compile(
@@ -558,11 +559,14 @@ def simple_plan(result, action="exact", sources=()):
 
 def draft_plan(original, body):
     """先确定原任务确实需要恢复，按用户指定的收件人开头，模型写正文。"""
-    from .draft import recipient, greeting_request
+    from .draft import day_only, recipient, greeting_request
 
     name = recipient(original)
     if not name or not greeting_request(body):
         return None
+    for kind in ("感谢|致谢|道谢|谢谢", "提醒|通知", "邀请|邀约", "祝福|祝贺|贺词", "问候"):
+        if re.search(kind, body) and not re.search(kind, original):
+            return None
     guide = (
         "为用户写一条可以原样发出的中文短消息。使用第一人称代表发信人。"
         "收信人称呼已经写好，接着写正文。保留要求里具体的事件、物品和时间，不添加没说过的安排。"
@@ -581,6 +585,7 @@ def draft_plan(original, body):
         guide += "告知对方发信人自己将做什么，不要请求对方替你完成。"
     plan = direct("resume", guide, original, limit=92, temperature=0)
     plan.recipient = name
+    plan.draft_day = day_only(original)
     return plan
 
 
@@ -628,7 +633,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole", selected=Non
     recent = active_history(agent)
     last = recent[-1].get("interaction") if recent else None
     if margin is not None and margin >= 0:
-        if reason == "address":
+        if reason in {"address", "address_event"}:
             from .addresses import address_clauses
 
             focus, task = address_clauses(text) or partition(text, router)
@@ -722,6 +727,18 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole", selected=Non
 
     if selected:
         return recall_plan(router, text, selected, manual=True)
+    if agent.use_memory and recent and not pending and last != "cancel" and act == "new":
+        from .evidence_pairs import ownership_update
+
+        if ownership_update(text):
+            return direct(
+                "normal",
+                "对方正在更正刚才说的是谁。用简短的一句话确认听懂了这次更正。"
+                "只依据这一条消息，原话里的‘我’指对方。别推测之前的内容，不补充任何建议或问题。",
+                text,
+                48,
+                0,
+            )
     computed = quantity_answer(text, recent)
     if computed:
         return simple_plan(computed, "resume" if pending else "exact")
@@ -750,7 +767,12 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole", selected=Non
     facts = select_facts(agent.memory.items, text) if agent.use_memory else []
     body = current_request(text) if recovering and act == "request" else text
     if facts and not (pending and SHORT_RESUME.fullmatch(body)):
+        from .evidence_pairs import verified_count
+
         shared = any(f.get("roles") for f in facts)
+        count = verified_count(facts, text)
+        if count:
+            return simple_plan(Exact("从复点原话提取数量", count), "recall", (f["turn"] for f in facts))
         name = None if shared else named_fact(facts, text)
         if name:
             return simple_plan(Exact("从原话提取称呼", name), "recall", (f["turn"] for f in facts))

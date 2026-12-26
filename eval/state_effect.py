@@ -61,8 +61,27 @@ def validate(data, *, partial=False):
             info = t["info"]
             if t["say"] != item["say"] or not t["reply"].strip():
                 raise ValueError("原话或输出异常")
-            if info["turn"] != 1 or info["templated"] or info["reflected"] or info["evidence_turns"]:
-                raise ValueError("有分支混入上下文、反思或模板回复")
+            if info["turn"] != 1 or info["reflected"] or info["evidence_turns"]:
+                raise ValueError("有分支混入上下文或反思")
+            if info["interaction"] == "safety" or info["templated"]:
+                from dawn.emergency import notice
+
+                # 只承认可逐字复算的本地提示。历史版本使用的模型回复按原有规则复算。
+                if (
+                    info["interaction"] != "safety"
+                    or not info["templated"]
+                    or info["mode"] != "safety"
+                    or info["attribution"]["reason"] != "urgent"
+                    or info["attribution"]["pause"]
+                    or info["attribution"]["base_mode"] != "safety"
+                    or notice(item["say"]) != (info["operation"], t["reply"])
+                    or info["state"] != EmotionState(**settings["states"][k]).as_dict()
+                    or info["appraisal"] is not None
+                    or info["raw_appraisal"] is not None
+                    or any(v["info"]["interaction"] != "safety" for v in variants.values())
+                ):
+                    raise ValueError("未匹配本地紧急安全提示或初始状态")
+                continue
             for field in ("appraisal", "raw_appraisal"):
                 if info[field] != baseline[field]:
                     raise ValueError("同题事件评估有差异")

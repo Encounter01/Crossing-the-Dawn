@@ -101,6 +101,16 @@ def simple_task(text):
     direct = exact_answer(text)
     if direct:
         return direct
+    changed = re.fullmatch(
+        r"(?:换个问题|换一道题|重新来过|改一下|改一改|换一下|换一题|改成另一题|改一道题)"
+        r"[，,。；; ]+(?:(?:现在|这次|这回|接下来)[，, ]*)?(.{1,120})",
+        text,
+    )
+    if changed:
+        # 前句没有数字或额外条件。只接受本轮给出的完整新算式。
+        answer = exact_answer(changed[1])
+        if answer and answer.kind in {"四则运算", "减半"}:
+            return answer
     parts = clauses(text)
     if not parts or len(parts) > 4:
         return None

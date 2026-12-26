@@ -60,10 +60,11 @@ def assemble(folder=RESULTS, tag="thread", group="exchange", seed=3030):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--html", type=Path)
-    ap.add_argument("--edition", type=int, choices=(30, 31), default=30)
+    ap.add_argument("--edition", type=int, choices=(30, 31, 32), default=30)
     args = ap.parse_args()
     n = args.edition
-    key = assemble() if n == 30 else assemble(tag="steady", group="checkup", seed=3131)
+    tag, group = {30: ("thread", "exchange"), 31: ("steady", "checkup"), 32: ("precise", "balance")}[n]
+    key = assemble(tag=tag, group=group, seed=101 * n)
     output = {
         RESULTS / f"blind_reading_v{n}.md": markdown(key, n),
         RESULTS / f"blind_reading_v{n}_key.json": json.dumps(key, ensure_ascii=False, indent=1) + "\n",

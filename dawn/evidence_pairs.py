@@ -72,9 +72,21 @@ def restriction_mode(facts, mode):
     if mode == "allergy" or not any(_DIET_LIMIT.search(x["text"]) for x in facts):
         return None
     if mode == "structured":
+        # 同一句并列两个人的同类限制，交给成对问答。限制强度不同则分项核对。
+        if len(facts) == 1 and (facts[0].get("roles") or holder(facts[0]["text"])):
+            limits = _DIET_LIMIT.findall(facts[0]["text"])
+            if len(limits) == 2 and limits[0] == limits[1]:
+                return None
         return "structured"
     if mode == "memory" and any(
-        (_REATTRIBUTE.search(x["text"]) and holder(x["text"]))
+        (
+            _REATTRIBUTE.search(x["text"])
+            and holder(x["text"])
+            and not re.search(
+                r"(?:^|[，,；;。])我(?:本人|自己|个人)?(?:也|则|平时)?(?:不(?:能)?[吃喝]|忌的是|忌口是)",
+                x["text"],
+            )
+        )
         or (_SEASONING.search(x["text"]) and _DIET_LIMIT.search(x["text"]))
         for x in facts
     ):
@@ -180,13 +192,107 @@ def corrected_count(previous, text, query):
     units = _MEASURE.findall(text)
     if len(units) != 1 or units != _MEASURE.findall(previous):
         return False
+
     # 量词旁的“份没”“件还”并不能说明在说同一件事。
     def actions(s):
         plain = _MEASURE.sub(" ", _CORRECT_COUNT.sub(" ", _GENERIC.sub(" ", s)))
-        plain = re.sub(r"我|今天|昨天|刚才|最后|记录|还有|还剩|剩下|一共|共计|总共|的是|多少|几个?", " ", plain)
+        plain = re.sub(
+            r"我|今天|昨天|刚才|最后|记录|还有|还剩|剩下|一共|共计|总共|的是|多少|几个?", " ", plain
+        )
         return set(re.findall(r"(?=([\u4e00-\u9fff]{2}))", plain))
 
     return bool(actions(query) & actions(previous) & actions(text))
+
+
+def ownership_update(text):
+    """用户正在更正上一句属于谁。只有纯陈述才直接确认，提问和请求仍按本轮处理。"""
+    raw = usable({"user": text})
+    if (
+        not raw
+        or not holder(raw)
+        or _REQUEST.search(raw)
+        or re.search(
+            r"哪|谁|什么|几点|多少|可否|请|帮|算|[0-9]|几[件箱本张位]|提醒|继续|取消|你还|是不是|能不能|"
+            r"再说一遍|记得吗|不记得|给我|写[封条个一句篇]|翻译|解释|复述|换成|只[写给说]|分析|回答|列出",
+            raw,
+        )
+    ):
+        return False
+    return bool(
+        (
+            _REATTRIBUTE.search(raw)
+            or re.search(
+                r"(?:上一句|上句话|刚才那句|前一句|前面那句).{0,8}(?:说的|在说|指的|讲的|指的是)", raw
+            )
+        )
+        and re.search(
+            r"不是我|并非我|我(?:本人|个人|自己)(?:是|则|没|不|没有|并|其实|喜欢|忌|能|会|吃|喝|要)", raw
+        )
+    )
+
+
+def verified_count(facts, query):
+    """只摘取明确复点的单个数量。算差值、查旧数、比较两次和近似值均不直接返回。"""
+    if len(facts) != 2 or any(x.get("roles") for x in facts):
+        return None
+    before, latest = facts
+    a, b = before["text"], latest["text"]
+    if latest["turn"] != before["turn"] + 1 or not corrected_count(a, b, query):
+        return None
+    if not re.search(r"最后|最终|现在|目前|实际|核对|复核|盘点|清点|更正|重数", query):
+        return None
+    if (
+        re.search(
+            r"[0-9]|之前|以前|原(?:来|先)|最初|上回|两次|分别|合计|先前|差|变化|增加|减少|最多|最少|"
+            r"为什么|比较|合起来|又|如果|再|多了|少了|只[给答写说用]|只输出|换算|大写|英文|解释|以及|还要|另外|一开始",
+            query,
+        )
+        or len(re.findall("几|多少", query)) != 1
+    ):
+        return None
+    if re.search(
+        r"不是|不对|有误|错了|差不多|多于|少于|至[多少]|超过|不到|大约|约有|左右|多一点|上下|不确定|未确认|"
+        r"猜|估|也许|可能|暂定|计划|目标|打算|还要|似乎|还差|[+\-负小半~～]|[0-9][.，,．][0-9]|"
+        r"[0-9一二三四五六七八九十百千][多来余万亿]",
+        b,
+    ):
+        return None
+    match = _MEASURE.search(b)
+    if not match or not re.search(r"(?:多少|几)" + match[1], query):
+        return None
+    if match.start() and b[match.start() - 1] in "0123456789零一二三四五六七八九十百千万亿点负":
+        return None
+    # 对“已寄”和“未寄”等相反的统计口径不作猜测。
+    if len({bool(re.search(r"未|没|尚欠|还欠", s)) for s in (a, b, query)}) > 1:
+        return None
+    return match[0]
+
+
+def trip_pair(items, query):
+    """提问同时比较已完成和计划中的出行时，承接相邻两轮的同一个主语。"""
+    if (
+        len(items) < 2
+        or not re.search(r"去过|到过|已经去", query)
+        or not re.search(r"准备|计划|打算|想去|要去|接下来", query)
+    ):
+        return []
+    left, right = items[-2:]
+    old, new = usable(left), usable(right)
+    if not old or not new or _REQUEST.search(old + new) or holder(old + new):
+        return []
+    if re.search(r"他们|她们|他|她|我们|你|还没去|取消|不去|没能去|不打算|没去过", old + new):
+        return []
+    if (
+        re.match(
+            r"^(?:我)?(?:上个?月|上周|前天|昨天|去年|前些天|之前|上次|前阵子)(?:我)?(?:去过|去了?|到)", old
+        )
+        and "我" in old
+        and re.match(
+            r"^(?:我)?(?:下个?月|下周|明天|后天|明年|下次|接下来)(?:我)?(?:想|计划|准备|打算|想要|要)去", new
+        )
+    ):
+        return [dict(turn=left["turn"], text=old), dict(turn=right["turn"], text=new)]
+    return []
 
 
 def recall_inputs(items, q, limit=4):
@@ -204,6 +310,8 @@ def recall_inputs(items, q, limit=4):
     prior = select(items, q, limit)
     if not personal_question(q):
         return prior
+    if not prior and limit >= 2 and (destinations := trip_pair(items, q)):
+        return destinations
     # 先按主题取过的片段用于定位。对于自述和补充条件，整段原文可保留主客体关系。
     chosen = {r["turn"]: dict(r) for r in prior}
     mandatory = set(chosen)
@@ -305,7 +413,8 @@ def recall_inputs(items, q, limit=4):
                     domains(text) & domains(ref)
                     or substantive_overlap(q, text)
                     or re.search(
-                        r"喜欢|爱吃|负责|我.{0,5}学|在学|报名|会做|选的|决定|打算|讨厌|叫作|叫做|习惯|经常", text
+                        r"喜欢|爱吃|负责|我.{0,5}学|在学|报名|会做|选的|决定|打算|讨厌|叫作|叫做|习惯|经常",
+                        text,
                     )
                 ):
                     k = recent[i]["turn"]

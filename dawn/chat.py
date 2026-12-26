@@ -80,8 +80,14 @@ def main():
         print(f"明：{reply}")
         action = info.get("interaction", info["mode"])
         extra = ""
-        if info.get("operation"):
+        if action == "safety":
+            extra += f"  本机预置 {info['operation']}，未调用模型"
+        elif info.get("operation"):
             extra += f"  本机核对 {info['operation']}"
+        if info.get("attribution", {}).get("reason") == "address_event":
+            extra += "  综合初评敌意、整句与称呼读数后暂停"
+        if info.get("retried") and info.get("prefix") and action == "resume":
+            extra += "  初稿时间不符，已重试一次，请核对日期"
         if info.get("evidence_turns"):
             extra += "  引用第 " + "、".join(str(v) for v in info["evidence_turns"]) + " 轮"
         if info.get("manual"):

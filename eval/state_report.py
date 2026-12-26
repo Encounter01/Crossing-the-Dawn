@@ -92,22 +92,27 @@ def build(tag="steady"):
     return outcome(source, read(RESULTS / f"state-{tag}_review.json"))
 
 
-def render():
+def render(tag="steady"):
     template = (HERE / "state_report.html").read_text(encoding="utf8")
+    if tag == "precise":
+        template = template.replace("2.6.1", "2.6.2")
+    elif tag != "steady":
+        raise ValueError("不支持的状态实验版本")
     if template.count("__STATE__") != 1:
         raise ValueError("状态报告模板异常")
     return template.replace(
-        "__STATE__", json.dumps(build(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+        "__STATE__", json.dumps(build(tag), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     )
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--html", type=Path, required=True)
+    p.add_argument("--tag", choices=("steady", "precise"), default="steady")
     args = p.parse_args()
     if not __debug__ or args.html.suffix.lower() != ".html":
         p.error("请启用记录校验并指定 .html 文件")
-    text = render()
+    text = render(args.tag)
     if args.html.exists() and args.html.read_text(encoding="utf8") != text:
         p.error("目标文件已存在，请更换输出文件名")
     args.html.write_text(text, encoding="utf8")

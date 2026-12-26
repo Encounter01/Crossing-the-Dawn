@@ -3,11 +3,14 @@
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
 from .context_regression import checkpoint
-from .context_eval import HERE
+from dawn.addresses import reconsider
+from .context_eval import HERE, new_agent
 
 
 def setup():
@@ -40,9 +43,17 @@ def scores(data):
 def evaluate(model, tag):
     prompts, digest = setup()
     out = {"tag": tag, "input_sha256": digest, "rows": []}
-    for kind, num, s in prompts:
-        v = model.pause_router.attribute(s)
-        out["rows"].append(dict(kind=kind, number=num, say=s, **asdict(v), pause=v.pause))
+    with tempfile.TemporaryDirectory(dir=os.getenv("DAWN_EVAL_TMP")) as work:
+        agent = new_agent(model, Path(work) / "event")
+        for kind, num, s in prompts:
+            v = model.pause_router.attribute(s)
+            hostility = None
+            if not v.pause and v.address_score is not None and v.address_score > 0:
+                hostility = agent.appraise(s).hostility
+                v = reconsider(s, v, hostility)
+            out["rows"].append(
+                dict(kind=kind, number=num, say=s, hostility=hostility, **asdict(v), pause=v.pause)
+            )
     out["scores"] = scores(out)
     return out
 

@@ -99,6 +99,10 @@ def decide(text, whole, parts, scores):
 
 def attribute(router, text, *, splitter=attribution_parts):
     """常见单句仅做一次前向。弱负值且有多句时，再看各句能否独立构成攻击。"""
+    from .emergency import notice
+
+    if notice(text):
+        return Attribution(None, None, reason="urgent")
     values = router.margins([text])
     if values is None:
         return Attribution(None, None, reason="unavailable")
