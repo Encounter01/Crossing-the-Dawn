@@ -7,7 +7,11 @@ from .agent import PERSONA
 from .grounding import _QUOTED, recall_messages
 from .recall_prompt import messages as memory_messages
 from .user_facts import answering_mode
-from .evidence_pairs import needs_binding, recall_inputs as select_facts
+from .evidence_pairs import (
+    needs_binding,
+    recall_inputs as select_facts,
+    restriction_mode,
+)
 from .pause_style import pause_messages
 
 CANCEL = re.compile(
@@ -18,11 +22,11 @@ CANCEL = re.compile(
     r"(?:先前|上次|之前|刚才|前面)(?:说的|的)?(?:那个|那件|那条|那道|这个)?(?:要求|任务|事|问题|请求|安排).{0,4}(?:不做|不算|不要了|不用了)|"
     r"(?:^|[ ，,。！!?？]|还是|干脆|就|那就|要不)算了(?:吧|[。，,！!。\s]|$)|到此为止|不用(?:再|继续)?(?:了|做|写|改|重|答|回|查|算|帮)|"
     r"别(?:再|继续)?(?:做|写|改|重|算|答|回)|不要(?:再|继续)?(?:做了|写了|算了|答了|回了)|不要(?:再|继续)(?:做|写|改|重|算|答)|"
-    r"先(?:不做|不写|放一放|搁置|停)|取消|作罢|换个?话题|我自己(?:做|来|写|处理)|另(?:一|外)个问题"
+    r"先(?:不做|不写|放一放|搁置|停(?!一?下|一会|一?停))|取消|作罢|换个?话题|我自己(?:做|来|写|处理)|另(?:一|外)个问题"
 )
 _WAIT = re.compile(
     r"^(?:嗯|那个|那|好|请|你|先|麻烦|暂时|就|能不能|稍微|[，, ])*"
-    r"(?:等一?等|等会儿?|等一下|停一?停|暂停一下|稍等|缓一缓|休息一下|不着急|别急)"
+    r"(?:等一?等|等会儿?|等一下|停一?停|暂?停一?下|停一会儿?|稍等|缓一缓|休息一下|不着急|别急)"
     r"(?:一会儿?|就好|再说|吧|好吗|可以吗|[。！!？?，, ])*$"
 )
 _REPAIR_QUESTION = re.compile(
@@ -30,6 +34,7 @@ _REPAIR_QUESTION = re.compile(
 )
 # “刚才、之前”等词常出现在回顾和致歉里。只有当前轮明确提问或要求动作才恢复。
 _REGRET = re.compile(
+    r"(?:我|刚才|刚刚|之前|前面).{0,8}(?:讲话|说话|说得|讲得|措辞)(?:有点|太|很|实在太)?(?:刻薄|冲了|尖刻|伤人|过分|难听|难听了)|"
     r"(?:我|刚才|前面|刚刚|那句话).{0,12}(?:说|说的|说得|表达得|讲得|讲的|做得)(?:太|有点|稍微|非常|实在|很|不太|有些){0,2}(?:不合适|重了|刻薄|不妥|冒犯|不客气|过头|过分|伤人|恶劣)|"
     r"(?:我|上句|前面|先前|刚才|那句话|这一句|上回|这话).{0,10}(?:说|讲|骂|表达|口气|用词)(?:得|的|得有点|话|得太|得不够)?"
     r"(?:重了|过分|刻薄|狠了|有点冲|过火|难听|不合适|没礼貌|太直|伤人|不好听|太毒|过头|唐突|不礼貌|不够好|失礼|不妥|太重|太狠|太冲)|"
@@ -64,7 +69,7 @@ _DIRECT_REQUEST = re.compile(
 )
 APOLOGY = re.compile(
     r"抱歉|对不起|对不住|道歉|不好意思|我的错|我不该|我不对|不应该|收回|言重了|刚才.{0,16}(?:冲|过分|态度|话重|说重|说错话|太难听|不好听|有点重|太重|不妥|急|骂|失礼|语气|不该|冒失|措辞|迁怒)|"
-    r"别介意|别往心里|冒犯|气话|我错了|谢谢|谢了|sorry|my bad",
+    r"别介意|别往心里|别(?:太)?放在心上|冒犯|气话|我错了|谢谢|谢了|sorry|my bad",
     re.I,
 )
 ASK = re.compile(
@@ -75,14 +80,16 @@ ASK = re.compile(
     re.I,
 )
 REFERENCE = re.compile(
-    r"接着|继续|上(?:个|一|面|次|文|边)|之前|刚(?:才|刚)|原(?:来|题|话|文|句|样|先)|方才|"
+    r"接着|继续|上(?:个|一|面|次|文|边)|之前|刚(?:才|刚)|最初|原(?:来|题|话|文|句|样|先|要求|任务)|方才|"
     r"前(?:面|文|述|一)|那(?:个|件|条|些|道|句|段|里|几|两|三|四|五|份|位|款)|"
     r"再(?:来|试|写|算|答|看|发|说|讲|改|做|给|查|核|回答)|重(?:来|试|做|写|答|排)|"
     r"同样|照旧|按要求|按你说的|它|这(?:件|道|句|些|个|两|三|次|段|里)"
 )
 SHORT_RESUME = re.compile(
-    r"^(?:(?:好吧|好|行|嗯|那么|那|麻烦你?|请你?|现在|还是|能不能|可以|你)[，,、 ]*)*"
-    r"(?:继续|接着(?:做|说|写)?|再(?:试|来|做|说|答)一次|按(?:之前|刚才|上次|原来)的?要求(?:来|做|继续)?)"
+    r"^(?:(?:我(?:已经)?(?:想好|考虑好|准备好)了|好吧|好|行|嗯|那么|那就|那|麻烦你?|请你?|现在|还是|能不能|可以|你)[，,、 ]*){0,8}"
+    r"(?:继续|接着(?:做|说|写)?|再(?:试|来|做|说|答)一次|"
+    r"(?:按|照|按照)(?:(?:之前|刚才|上次|原来|最初|前面)的?要求|原要求)(?:来|做|继续)?|"
+    r"(?:按|照|按照)(?:之前|刚才|上次|原来|最初|前面)(?:我|你)?说的(?:做|办|来|继续))"
     r"(?:吧|吗|一下|就行|下去|说|写|做|回答|啦|了)*[.。!！?？ ]*$"
 )
 QUOTES = {"“": "”", "「": "」", "『": "』", "‘": "’", "《": "》", '"': '"', "\x60": "\x60"}
@@ -349,7 +356,9 @@ def pending_context(history, router):
             if part is None:
                 part = partition(entry["user"], router)[1]
             if part:
-                parts.append(part)
+                task = _without_hurry(part)
+                if task:
+                    parts.append(task)
         else:
             if (
                 seen
@@ -365,6 +374,23 @@ def pending_context(history, router):
             continue
         ordered.append(part)
     return ordered
+
+
+_HURRY = re.compile(
+    r"^(?:你|给我|快|赶紧|赶快){0,2}(?:别磨蹭|别拖拉|别废话|快一点|快点|赶紧的|动作快点)(?:了|啊|吧|呀)*[，,。！？!?\s]*$"
+)
+
+
+def _without_hurry(text):
+    """只去掉前后独立的催促。引文和任务正文里的口气照原样保留。"""
+    parts = clauses(text)
+    if len(parts) == 1:
+        return "" if _HURRY.fullmatch(text.strip()) else text
+    if _HURRY.fullmatch(parts[0]):
+        return text[text.find(parts[0]) + len(parts[0]) :].strip()
+    if _HURRY.fullmatch(parts[-1]):
+        return text[: text.rfind(parts[-1])].strip()
+    return text
 
 
 def _reminder_only(text):
@@ -544,8 +570,13 @@ def draft_plan(original, body):
     )
     if re.search("感谢|致谢|道谢|谢谢", original):
         guide += "明确说出对方做了什么以及你要感谢的具体事情，不能只说谢谢您的帮助。"
+        if not re.search(
+            r"周|年|月|日|星期|昨天|今天|明天|前天|上次|当时|最近|刚才|点钟|时候|凌晨|早上|晚上|中午|下午|上午|[0-9]",
+            original,
+        ):
+            guide += "不写时间和日期。用一句话直接感谢对方，不描述经过。"
     elif re.search("提醒|通知对方|让[他她]|请[他她]", original):
-        guide += "直接告诉收信人需要记住的事情。"
+        guide += "直接告诉收信人需要记住的事情。时间只能按原文照抄，不自行增加或改变日期。"
     elif re.search("短信|留言|便条|消息", original):
         guide += "告知对方发信人自己将做什么，不要请求对方替你完成。"
     plan = direct("resume", guide, original, limit=92, temperature=0)
@@ -557,9 +588,13 @@ def recall_plan(router, text, facts, manual=False):
     """检索与生成分开。只给生成器用户选中的原话，或本轮检索的事实。"""
     supported = getattr(router, "memory_adapter", None)
     mode = answering_mode(text, facts, manual=manual)
-    if mode != "allergy" and needs_binding(text, facts):
+    diet = restriction_mode(facts, mode)
+    if not diet and mode != "allergy" and needs_binding(text, facts):
         mode = "memory"
     adapted = bool(supported and mode == "memory")
+    engine = "memory" if adapted else "base"
+    if adapted and diet == "restriction" and getattr(router, "restriction_adapter", None):
+        engine = "restriction"
     if mode in {"memory", "structured"} or manual:
         prompt = memory_messages(facts, text)
         if mode == "allergy":
@@ -573,7 +608,7 @@ def recall_plan(router, text, facts, manual=False):
         0.20,
         tuple(f["turn"] for f in facts),
         use_adapter=adapted,
-        recall_engine="memory" if adapted else "base",
+        recall_engine=engine,
         manual=manual,
     )
 

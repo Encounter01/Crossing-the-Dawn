@@ -6,6 +6,7 @@ from .grounding import (
     _COMPARE,
     _HISTORY_QUERY,
     _QUOTED,
+    _REMEMBER,
     _RELATION,
     _WITHDRAW,
     evidence,
@@ -100,6 +101,10 @@ def usable(row):
         return ""
     if re.search(r"怎么|为什么|应该如何|请教|请问|你觉得|能不能|告诉我|我是否|我是不是|吗[。！]?$", raw):
         return ""
+    # “记住”必须独占末尾分句。补齐主语时也不要把给助手的嘱咐当成事实。
+    end = _REMEMBER.search(raw)
+    if end and end.start() and raw[end.start() - 1] in "，,。；;！! \n":
+        return raw[: end.start()].rstrip("，,；; \n")
     return raw
 
 

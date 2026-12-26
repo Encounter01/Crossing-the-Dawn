@@ -73,7 +73,8 @@ class LocalLLM:
             显式给出 adapter_dir 时替代平时的 B。评估、反思和归因始终用原始基座。
         :param pause_v2: 使用逐轮语境归因和暂停后恢复，互斥于第一版。
         :param recall_adapter: v2 专用的资料问答适配器。None 时从基座同级目录探测，
-            False 仅对照检索，不加载该适配器。显式路径找不到时抛错。
+            若有 2.6 适配器，也会探测 2.5 的饮食限制问答。显式传路径时只用所选适配器。
+            False 仅对照检索，不加载这两个适配器。显式路径找不到时抛错。
         """
         model_root = os.path.dirname(os.path.abspath(model_dir))
         if pause_on_insult and pause_v2:
@@ -121,11 +122,15 @@ class LocalLLM:
                 os.path.join(model_root, "dawn-lora-v8"),
                 os.path.join(model_root, "dawn-lora-pause-adapted"),
             )
-            if recall_adapter is None:
+            auto_recall = recall_adapter is None
+            if auto_recall:
                 folder = os.path.join(model_root, "dawn-lora-bindings-v26")
                 recall_adapter = folder if os.path.isdir(folder) else False
             if recall_adapter:
                 self.pause_router.attach_recall(recall_adapter)
+                preferred = os.path.join(model_root, "dawn-lora-remember-v25")
+                if auto_recall and os.path.isdir(preferred):
+                    self.pause_router.attach_recall(preferred, restrictions=True)
             address_file = os.path.join(model_root, "dawn-context-address.npz")
             if os.path.isfile(address_file):
                 self.pause_router.attach_address(address_file)
@@ -134,8 +139,10 @@ class LocalLLM:
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2.6"
+            extra += "，启用语境分流 v2.6.1"
             extra += "，已加载记忆问答适配器" if self.pause_router.memory_adapter else "，资料问答使用基座"
+            if self.pause_router.restriction_adapter:
+                extra += "，已启用 2.5 饮食限制问答"
             extra += (
                 "，已启用称呼复核"
                 if self.pause_router.address_params is not None

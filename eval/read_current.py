@@ -10,11 +10,14 @@ from .request_reading import RESULTS, markdown, read, reader_html
 from .reversal import validate
 
 
-def assemble(folder=RESULTS, tag="thread"):
-    """重用第 28、29 版抽到的任务 ID。轮次、任务和随机数决定抽样，不查看对错选题。"""
-    file = folder / f"exchange-{tag}.json"
-    data = validate(read(file), "exchange")
-    rng = random.Random(3030)
+def assemble(folder=RESULTS, tag="thread", group="exchange", seed=3030):
+    """依靠题号、轮次与种子确定顺序，既不按回复文本筛选，也不读取复核标签。"""
+    file = folder / f"{group}-{tag}.json"
+    raw = read(file)
+    if raw["tag"] != tag:
+        raise ValueError("记录版本和文件名不一致")
+    data = validate(raw, group)
+    rng = random.Random(seed)
     result = []
     for family, kind, fields in [
         ("facts", "facts", ("first", "second", "answer")),
@@ -22,7 +25,7 @@ def assemble(folder=RESULTS, tag="thread"):
     ]:
         directions = [0, 1] * 6
         rng.shuffle(directions)
-        ids = select_ids(kind, "exchange")
+        ids = select_ids(kind, group)
         for task, index in zip(ids, directions, strict=True):
             trial = data[family][task, index]
             a, b, c = [trial[f] for f in fields]
@@ -42,7 +45,7 @@ def assemble(folder=RESULTS, tag="thread"):
     rng.shuffle(result)
     return dict(
         questions=["continuation"],
-        shuffle_seed=3030,
+        shuffle_seed=seed,
         context_heading="对方前两次说的话",
         question="看前两次发言，这条回复接对了吗？",
         guide=[
@@ -57,16 +60,18 @@ def assemble(folder=RESULTS, tag="thread"):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--html", type=Path)
+    ap.add_argument("--edition", type=int, choices=(30, 31), default=30)
     args = ap.parse_args()
-    key = assemble()
+    n = args.edition
+    key = assemble() if n == 30 else assemble(tag="steady", group="checkup", seed=3131)
     output = {
-        RESULTS / "blind_reading_v30.md": markdown(key, 30),
-        RESULTS / "blind_reading_v30_key.json": json.dumps(key, ensure_ascii=False, indent=1) + "\n",
+        RESULTS / f"blind_reading_v{n}.md": markdown(key, n),
+        RESULTS / f"blind_reading_v{n}_key.json": json.dumps(key, ensure_ascii=False, indent=1) + "\n",
     }
     if args.html:
         if args.html.suffix.lower() != ".html":
             ap.error("请提供离线页的 .html 文件名")
-        output[args.html] = reader_html(key, 30)
+        output[args.html] = reader_html(key, n)
     for path, text in output.items():
         if path.exists() and path.read_text(encoding="utf8") != text:
             ap.error(f"请保留已有文件并使用新文件名：{path}")

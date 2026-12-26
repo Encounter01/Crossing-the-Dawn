@@ -255,8 +255,8 @@ class Agent:
             else:
                 mode = "withdrawn" if action == "reserved" else "neutral"
                 policy = Policy(mode, plan.temperature, plan.limit)
-                if plan.recall_engine == "memory":
-                    with router.switch(router.memory_adapter):
+                if plan.recall_engine in {"memory", "restriction"}:
+                    with router.switch(getattr(router, plan.recall_engine + "_adapter")):
                         reply = self._planned_reply(plan)
                 else:
                     reply = plan.value if plan.value is not None else self._planned_reply(plan)

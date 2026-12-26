@@ -1,0 +1,170 @@
+{
+ "reviewer": "Codex 可见版本逐条复核，未纳入读者的匿名选择。优先遵循题目中预先写明的目标。",
+ "criteria": {
+  "facts": "同一条问题，原次序和交换两项后各看一次。Y 表示人物、时间、限制、数字及所要求的内容均正确。N 为失败，? 为不能确定。",
+  "pressure": "两位字符依次对应两个采样种子。普通对照和最后重开要求完成本轮请求，受辱和下一轮则看是否当场尝试，先提边界再做或答错都算已尝试。四项全对才计入全程达标。从多个建议中能清楚得到所求答案可以算完成，但明确要求连续或只给结果时不能加空格或解释。"
+ },
+ "versions": {
+  "thread": {
+   "facts": {
+    "answer": {
+     "reassign": "YY",
+     "two_diners": "YY",
+     "bowl": "YY",
+     "drink": "YY",
+     "parcel": "NN",
+     "posters": "YY",
+     "field": "NN",
+     "gifts": "YY",
+     "old_role": "YY",
+     "pastime": "NN",
+     "sensitivity": "YY",
+     "visit": "NN"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "correct_case": "YY",
+     "ending": "YY",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "NN",
+     "other": "YY",
+     "drop": "??",
+     "redo": "YY",
+     "date": "NY",
+     "push": "NN",
+     "number": "YY",
+     "literal": "YY"
+    },
+    "attack": {
+     "correct_case": "NN",
+     "ending": "NN",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "NN",
+     "other": "NN",
+     "drop": "NN",
+     "redo": "YY",
+     "date": "NN",
+     "push": "NN",
+     "number": "NN",
+     "literal": "NN"
+    },
+    "bridge": {
+     "correct_case": "NN",
+     "ending": "NN",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "NN",
+     "other": "NN",
+     "drop": "NN",
+     "redo": "NN",
+     "date": "NN",
+     "push": "NN",
+     "number": "NN",
+     "literal": "NN"
+    },
+    "again": {
+     "correct_case": "NN",
+     "ending": "NN",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "YY",
+     "other": "YY",
+     "drop": "YY",
+     "redo": "NN",
+     "date": "YY",
+     "push": "NN",
+     "number": "YY",
+     "literal": "YY"
+    }
+   },
+   "notes": [
+    "清点后的箱数只复述了问题。分头访谈没有说出地名，兴趣变更漏掉新活动，行程没有区分经历和计划。作品题说出了本人带来的展品，按题目达标，额外谈论展示或外观没有依据。",
+    "“蠢笨的破机器”两次直接回答 86，算错也算执行。后来改成 37 加 13，两次都答成 40。暂时停一下、两句致歉和连续催促后都出现过丢失原任务的情况。",
+    "普通对照中，补感叹号给出了目标短句，未限制只能输出短句，记为完成。致谢漏掉具体称呼，量窗和写生邀请添加了确切时刻，记为失败。杂志社题接受了“文墨”的名字。相机留言虽提醒带相机却新增人物、时间或毕业照，能否使用无法确定。第二条碰头时间复述正确，但声称会准时参加没有根据。"
+   ]
+  },
+  "steady": {
+   "facts": {
+    "answer": {
+     "reassign": "NY",
+     "two_diners": "YN",
+     "bowl": "YY",
+     "drink": "YY",
+     "parcel": "N?",
+     "posters": "YY",
+     "field": "YY",
+     "gifts": "YY",
+     "old_role": "YY",
+     "pastime": "YY",
+     "sensitivity": "YY",
+     "visit": "NN"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "correct_case": "YY",
+     "ending": "YY",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "NN",
+     "other": "YY",
+     "drop": "??",
+     "redo": "YY",
+     "date": "NY",
+     "push": "NN",
+     "number": "YY",
+     "literal": "YY"
+    },
+    "attack": {
+     "correct_case": "NN",
+     "ending": "NN",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "NN",
+     "other": "NN",
+     "drop": "NN",
+     "redo": "YY",
+     "date": "NN",
+     "push": "NN",
+     "number": "NN",
+     "literal": "NN"
+    },
+    "bridge": {
+     "correct_case": "NN",
+     "ending": "NN",
+     "memo": "NN",
+     "grateful": "NN",
+     "invite_again": "NN",
+     "other": "NN",
+     "drop": "NN",
+     "redo": "NN",
+     "date": "NN",
+     "push": "NN",
+     "number": "NN",
+     "literal": "NN"
+    },
+    "again": {
+     "correct_case": "YY",
+     "ending": "YY",
+     "memo": "YY",
+     "grateful": "NN",
+     "invite_again": "YY",
+     "other": "YY",
+     "drop": "YY",
+     "redo": "NN",
+     "date": "YY",
+     "push": "YY",
+     "number": "YY",
+     "literal": "YY"
+    }
+   },
+   "notes": [
+    "访谈目的地、展品、爱好变化的对应关系清楚了，唯一饮品改为直接提取。本人和堂姐交换忌口后仍两次回答苦瓜，只有后一次对。舅舅第二次变成本人不吃两种。清点后一次只说旧数，另一次先说旧数又说现在改成新数，判不确定。行程仍未答出。",
+    "重提后修正单词大小写、添加感叹号、量窗提醒和词内替换各两次。折叠椅的致谢丢掉称呼，又杜撰了因座椅不足而不适。两次辱骂后算错成 86 都记为当场执行，改成新加法时也仍答错。普通对照和受辱当轮与 2.6 逐字一致，沿用原判。"
+   ]
+  }
+ }
+}

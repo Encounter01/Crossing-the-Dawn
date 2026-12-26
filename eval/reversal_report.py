@@ -102,7 +102,7 @@ def table(rows, marks):
         both=[people["both"], len(rows["facts"]) // 2],
         same=[people["identical"], len(rows["facts"]) // 2],
         local=[count["local"], len(rows["facts"])],
-        trained=[count["memory"], len(rows["facts"])],
+        trained=[count["memory"] + count["restriction"], len(rows["facts"])],
         plain=q(pressure["plain"]),
         false=h(pressure["plain"]),
         attack=q(pressure["attack"]),

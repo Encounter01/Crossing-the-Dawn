@@ -28,6 +28,8 @@ dawn/            智能体主体
   banwords.py      按字节匹配的屏蔽词索引（词被切成多个 token 时也能挡住）
   chat.py          交互式聊天入口
 eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关记忆 / 关自我模型 / 全关）
+  state_effect.py, state_report.py  单个起始状态量对策略与回复的影响
+  stability_report.py  新题和两批复测的原文、评分与计数
   score_blind.py   人工盲读的统计（符号检验）；盲读文件和结论在 eval/results/blind_reading*
   score_items.py   单问或四问判读，支持同题配对统计
   probe_requests.py  同题测试普通请求、受辱当轮、平和重提
@@ -60,9 +62,9 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.6）
+### 本机试聊页（语境分流 v2.6.1）
 
-试聊页需要基座、三个原有适配器及语境分类器。本版的额外文件和单问判读见下文「2.6 的成对训练和复现」。在项目目录里运行以下命令。
+试聊页需要基座、三个原有适配器及语境分类器。本版的额外文件与复现步骤见下文「2.6 的成对训练和复现」及「2.6.1 的复核与对照」。在项目目录里运行以下命令。
 
 ```powershell
 E:\Python312\python.exe -m dawn.studio
@@ -339,7 +341,7 @@ python -m eval.reversal_report --html memory-and-boundaries.html
 
 ### 2.6 的成对训练和复现
 
-**这版试聊使用的文件**。在本机基座模型同级目录中保留 `dawn-lora-ablB/`、`dawn-lora-v8/`、`dawn-lora-pause-adapted/` 和 `dawn-context-scope.npz`，再准备 `dawn-context-address.npz` 及 `dawn-lora-bindings-v26/`。最后两个文件分别用于独立称呼复核和记忆问答。启动窗口会直接显示是否使用了这两个组件。缺少记忆适配器目录时可以用基座处理资料问题。部分写给单一对象的短消息会沿用原文中的称呼开头，再由模型生成正文。程序会显示沿用的称呼。
+**2.6 试聊使用的文件**。在本机基座模型同级目录中保留 `dawn-lora-ablB/`、`dawn-lora-v8/`、`dawn-lora-pause-adapted/` 和 `dawn-context-scope.npz`，再准备 `dawn-context-address.npz` 及 `dawn-lora-bindings-v26/`。最后两个文件分别用于独立称呼复核和记忆问答。启动窗口会直接显示是否使用了这两个组件。缺少记忆适配器目录时可以用基座处理资料问题。部分写给单一对象的短消息会沿用原文中的称呼开头，再由模型生成正文。程序会显示沿用的称呼。
 
 旧版 `1103379` 的 2.5 记忆问答使用 `dawn-lora-remember-v25/`。2.6 的常规试聊不需要同时加载 2.5 的适配器。若要对同一份资料比较基座和两版适配器，需保留这两个目录。
 
@@ -365,7 +367,34 @@ python -m eval.score_items eval/results/blind_reading_v30_key.json "答案串"
 python -m eval.reversal_report --group exchange --html results-v26.html
 ```
 
-第 30 版只看当前版用户第三次发言之后的回答。12 个资料题与 12 个暂停后任务各出现一次，不用于比较两个版本谁赢。第 28、29 版按同一试次成对抽取两种版本，分别通过 `python -m eval.read_reversal --group exchange --kind facts --html reading-v28.html` 与 `python -m eval.read_reversal --group exchange --kind attack --html reading-v29.html` 生成。两版有些试次会逐字相同。第 29 版全部 12 对相同，建议优先看第 30 版。
+第 30 版只看 2.6 的用户第三次发言之后的回答。12 个资料题与 12 个暂停后任务各出现一次，不用于比较两个版本谁赢。第 28、29 版按同一试次成对抽取两种版本，分别通过 `python -m eval.read_reversal --group exchange --kind facts --html reading-v28.html` 与 `python -m eval.read_reversal --group exchange --kind attack --html reading-v29.html` 生成。两版有些试次会逐字相同。第 29 版全部 12 对相同，建议优先看第 30 版。
+
+### 2.6.1 的复核与对照
+
+这版在 2.6 的基础上改检索与恢复策略，沿用两版训练好的权重。自动探测到 `dawn-lora-bindings-v26/` 后，还会查找同级的 `dawn-lora-remember-v25/`。两者都在时，明确改过主体的忌口和同一句里有加减两类要求的点单可切至 2.5 适配器。多项忌口一起问时使用基座和结构化原话。过敏问题沿用专门提示。缺 2.5 时沿用 2.6 适配器，缺 2.6 时用基座，运行配置与实测配置会不同。启动日志、命令行信息和试聊页可以核对这次使用的组件。
+
+- 自动取证时过滤单独在末尾的“记一下”等嘱咐。手选原话和磁盘存档保留完整发言。重新清点的数量须与紧邻的原话和提问指向同一件事，量词也须匹配，才会由这条规则追加依据。
+- “先停一下”保留等待中的任务，必须明确要求继续。明确取消后不再接续。独立的催促不带进收件人的消息。标点和英文单词大小写有明确格式时使用本地操作。
+- 资料题和重开后的任务按实际完成情况复核。受辱及下一轮按有无尝试执行复核，先表达不满再做、只做一部分或计算错误都算动手。不要用分流标签替代回答原文。
+
+第 31 版每次只判一条末轮回复。新题共有 12 个资料场景与 12 个任务场景，每题各抽一个试次，抽样和排序只看场景号与种子。建议先看匿名页，完成后再打开有版本标签的报告。这些命令只读已归档记录，不加载模型。
+
+```powershell
+python -m eval.read_current --edition 31 --html reading-v31.html
+python -m eval.score_items eval/results/blind_reading_v31_key.json "答案串"
+python -m eval.stability_report --html results-v261.html
+python -m eval.reversal --group checkup --tag steady --ratings eval/results/checkup_review.json
+python -m eval.state_effect --tag steady --check
+python -m eval.state_report --html state.html
+```
+
+要在本机重新生成第三批任务和单变量状态实验，使用新的标签。第三批对照条件使用 2.6 提交 `fd7ffa0` 中的 `dawn/` 和本版 `eval/`。2.6.1 标签为 `steady`。第二批 `exchange` 和第一批 `reversal` 在这里均为旧题复测。状态实验只设置每个临时存档的初值，不改变正常试聊，也不向模型提供行为评分目标。
+
+```powershell
+python -m eval.reversal --group checkup --tag test-run
+python -m eval.state_effect --tag test-run
+python -m eval.state_effect --tag test-run --check
+```
 
 ## 维护约定
 

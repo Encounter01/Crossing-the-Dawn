@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>明能跟上更正吗？ · Crossing the Dawn</title>
+<style>
+:root{--bg:#f5f6f0;--ink:#102f37;--sub:#4e686b;--green:#086559;--soft:#e1f1e7;--old:#976146;--accent:#dc8341;--line:#d4dfd9;--white:#fffefb;--warn:#913d28;--rose:#fbe9e1;--rad:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.67 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+body,select,button{font-variant-numeric:tabular-nums}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:5px}
+button,select{font:inherit;line-height:1.4;color:var(--ink);max-width:100%;background:var(--white);border:1px solid #b6cfc8;padding:10px 14px;border-radius:11px;cursor:pointer;min-height:43px}
+button{white-space:normal}button:disabled{cursor:default;opacity:.44}button:not(:disabled):hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #b55c1d;outline-offset:3px}
+main,header,footer{width:min(1150px,92%);margin:auto}
+header,.row,.brand,nav,.toolbar,.chips,.stat,.value,.pair,.meta,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread,.toolbar{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font:700 clamp(21px,3vw,28px)/1.2 Georgia,serif;letter-spacing:-.7px}
+.brand svg{width:40px;height:36px}
+nav{gap:23px;font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+section{scroll-margin-top:10px}
+.hero{display:grid;grid-template-columns:1.07fr 1fr;gap:40px;align-items:center;margin:50px 0 32px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,3.95vw,52px);line-height:1.28;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.35}
+h3{font-size:18px;line-height:1.5}
+.note,small,.meta{font-size:14px;color:var(--sub)}
+.lead{border-left:3px solid var(--accent);padding:7px 0 7px 23px;line-height:1.9;font-size:17px}
+.legend{font-size:14px;gap:17px}.version{display:flex;align-items:center;gap:7px;font-weight:700}.version:before{content:"";background:var(--green);width:9px;height:9px;border-radius:50%}.version.old:before{background:var(--old)}
+.bar{height:6px;flex:1;background:#e4ece7;border-radius:8px;overflow:hidden}
+.bar i{display:block;background:var(--green);height:100%;border-radius:8px}.prior .bar i{background:var(--old)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.card,.box,.answer,.block{border:1px solid var(--line);border-radius:var(--rad);background:var(--white)}
+.card{padding:23px;display:flex;flex-direction:column}
+.value{font-size:28px;margin:10px 0 0;color:var(--green);gap:12px}
+.prior{color:var(--old)}
+.number{font:700 1.18em/1.2 Consolas,monospace}.number small{font:400 .5em/1 Consolas,monospace}
+.card .note{margin:9px 0 18px;flex:1}
+.stat{font:14px/1.45 Consolas,monospace;flex-wrap:nowrap;margin-top:5px}
+.stat span{width:42px}
+#archiveInfo{margin-top:11px}
+.head{margin:32px 0 14px}
+.box{padding:24px}.chips{gap:7px}.chips button{font-size:15px}
+.toolbar{padding-bottom:17px;border-bottom:1px solid var(--line);align-items:flex-end}
+label{display:grid;gap:5px;font-size:14px;color:var(--sub)}label select{font-size:16px;min-width:0}
+.casepicker{min-width:min(290px,100%);flex:1}.casepicker select{width:100%}
+#screen{min-width:165px}
+#pos{min-width:61px;text-align:center;font:15px Consolas,monospace}
+#back,#next{font-size:21px;line-height:1;padding-inline:14px}
+.casehead{margin:20px 0 14px}
+#tag{font-size:13px;background:#ecf3ef;color:var(--green);padding:3px 9px;border-radius:7px}
+#scenario{font-size:18px}
+#pass button{font-size:14px;padding:7px 14px;min-height:38px}
+#context{display:grid;gap:6px;font-size:16px;white-space:pre-wrap}
+.utterance{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:4px 12px;border:1px solid transparent;border-radius:10px;align-items:baseline}
+.utterance.active{padding:11px 12px;background:#ebf2ec;font-weight:700;font-size:18px}
+.utterance span:first-child{font-size:14px;color:var(--sub);font-weight:400}
+mark{padding:0 3px;color:#70340d;background:#ffe6ce;border-radius:3px}
+mark.b{color:#064e49;background:#c9e9e0}
+#goal{margin-top:12px;padding-inline:12px}
+.timing{padding-top:16px;margin-top:19px;border-top:1px solid var(--line)}
+.pair{align-items:stretch;gap:14px;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.answer{padding:21px 23px;display:flex;flex-direction:column}
+.reply{white-space:pre-wrap;margin:17px 0 25px;font-size:18px;min-height:3.32em;line-height:1.78;flex:1}
+.badge{line-height:1.6;font-size:14px;font-weight:600;border-radius:7px;padding:4px 10px;background:#edf0eb;color:var(--sub)}
+.good{background:var(--soft);color:var(--green)}.bad{background:var(--rose);color:var(--warn)}
+.unsure{background:#fbf0d8;color:#73500b}
+.meta{padding-top:13px;gap:6px 12px;border-top:1px solid var(--line)}
+.block{padding:22px 25px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:10px 5px;border-bottom:1px solid #e3ebe6}
+td{white-space:nowrap;font:16px/1.55 Consolas,monospace}
+th:first-child{text-align:left;font-weight:400}
+thead th{color:var(--green)}thead th:nth-child(2){color:var(--old)}
+thead th:first-child{font-weight:700;color:var(--ink)}
+td.better{font-weight:700;color:var(--green)}
+td.worse{font-weight:700;color:var(--warn)}
+#detailNote,#guide,#method p{margin-top:13px}
+#guide{border-top:1px solid var(--line);padding-top:16px}
+#diagnosis{white-space:pre-wrap;font-size:16px;line-height:1.85}
+#focusCard{margin:15px 0 0;display:grid;gap:12px}
+#focusCard select{min-width:min(100%,180px)}
+#speakerSentence{padding:13px 16px;border-radius:11px;background:#ebf2ec;font-weight:700;font-size:18px}
+#speakerTable{margin-bottom:12px}
+#speakerTable tbody th{width:42%}
+#speakerTable td{white-space:normal}
+#speakerInfo{margin-top:10px}
+#speakerInterpretation p{margin-top:8px}
+#commentText h3{margin-top:13px}
+details>summary{color:var(--green);cursor:pointer;font-size:17px;font-weight:700}
+details[open]>summary{margin-bottom:13px}
+.block ul{margin:7px 0 0;padding-inline-start:22px}.block li+li{margin-top:8px}
+footer{margin-top:32px;padding:21px 0 34px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:870px){
+ .hero{grid-template-columns:1fr;gap:16px;margin:30px 0 27px}h1 br{display:none}
+ .cards{gap:9px}.card{padding:18px}.card h3{font-size:16px}.value{font-size:24px;gap:7px}
+ .grid{grid-template-columns:1fr;gap:25px}
+ .casepicker{min-width:240px}#screen{min-width:135px}
+}
+@media(max-width:680px){
+ #datasets.more{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #focusCard .row{align-items:stretch}#focusCard label{width:100%}
+ #speakerTable td{font-size:14px}#speakerSentence{font-size:16px}
+ body{font-size:15px}header{padding:16px 0}nav{font-size:14px;gap:16px}
+ .brand svg{width:33px;height:30px}.hero{margin:24px 0}.lead{font-size:15px;padding:1px 0 1px 15px}
+ h1 br{display:block}.kicker{font-size:12px}.legend{display:none}.chips{gap:5px}
+ .chips button{font-size:14px;min-height:42px;padding:8px 10px}
+ .cards{display:block;background:var(--white);border-radius:var(--rad);border:1px solid var(--line);padding:4px 16px}
+ .card{display:grid;grid-template-columns:1fr auto;gap:4px 8px;border:none;border-radius:0;padding:14px 0;align-items:center}
+ .card+.card{border-top:1px solid var(--line)}.value{margin:0;font-size:19px}
+ .card h3{font-size:15px}.card .note{grid-column:1/-1;margin:0;font-size:13px}
+ .stat{display:none}.pair{grid-template-columns:1fr;gap:10px}
+ .head{margin:25px 0 12px}.block,.box,.answer{padding:15px}
+ .reply{min-height:0;margin:13px 0 17px;font-size:17px}.casepicker{min-width:100%}
+ #screen{min-width:0;width:100%}.tempo{flex:1;min-width:0}
+ .toolbar>div{gap:6px}#back,#next{padding-inline:12px}#pos{min-width:44px;font-size:13px}
+ .utterance,.utterance.active{padding:7px 9px;grid-template-columns:1fr;gap:1px}.utterance.active{font-size:16px}
+ .utterance span:first-child{font-size:12px}#goal{padding:0 9px}
+ .meta{font-size:13px}td,th{padding-inline:2px;font-size:14px}
+}
+@media(max-width:365px){.value{font-size:17px}.card{grid-template-columns:1fr}.chips button{padding:8px}.toolbar>div{gap:4px}#back,#next{padding-inline:8px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{header nav,button,.toolbar,.chips{display:none}section,.box,.answer,.block{break-inside:avoid}body{background:white}.hero{margin-top:25px}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><circle cx="25" cy="20" r="12" fill="#ec995d"/><g stroke="#196258" fill="none" stroke-linecap="round" stroke-width="3"><path d="M3 24h44M9 31h32M17 38h16"/></g><path d="M9 17 5 15M15 8l-3-4M25 5V1.8M35 8l3-4M41 17l4-2" fill="none" stroke="#ec995d" stroke-linecap="round" stroke-width="2.3"/></svg>Crossing the Dawn</div>
+ <nav><a href="#replay">对话原文</a><a href="#people" id="speakerLink" hidden>五种语境</a><a href="#numbers">完整计数</a><a href="#method">复核方法</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div>
+   <div class="kicker" id="edition"></div>
+   <h1>你改了说法，<br>明能跟上吗？</h1>
+   <p class="note" id="anonymous"></p>
+  </div>
+  <p class="lead" id="lead"></p>
+ </section>
+ <section id="overview" aria-label="两版对照">
+  <div class="spread">
+   <div class="chips" id="datasets" role="group" aria-label="试题批次"></div>
+   <div class="row legend"><span class="version old"></span><span class="version"></span></div>
+  </div>
+  <div id="cards" class="cards"></div>
+  <p id="archiveInfo" class="note"></p>
+ </section>
+ <section id="replay">
+  <div class="head spread"><h2>同题回复</h2><div id="families" class="chips" role="group" aria-label="场景类型"></div></div>
+  <div class="box">
+   <div class="toolbar">
+    <label class="casepicker">对话场景<select id="cases"></select></label>
+    <label class="tempo">筛选场景<select id="screen">
+     <option value="all">全部场景</option><option value="better">有改进</option><option value="worse">有退步</option><option value="miss">新版仍有失误</option><option value="unsure">复核不确定</option><option value="changed">回复有变化</option>
+    </select></label>
+    <div class="row"><button id="back" aria-label="上一组">←</button><span id="pos" aria-live="polite"></span><button id="next" aria-label="下一组">→</button></div>
+   </div>
+   <p hidden id="empty" class="note">当前筛选条件下没有场景。请选择其他条件。</p>
+   <div id="viewer">
+    <div class="spread casehead"><div class="row"><span id="tag"></span><h3 id="scenario"></h3></div><div class="chips" id="pass" role="group" aria-label="试次"></div></div>
+    <div id="context"></div>
+    <p class="note" id="goal"></p>
+    <div class="spread timing"><div class="chips" id="stage" role="group" aria-label="查看本轮回复"></div><span id="seed" class="note"></span></div>
+   </div>
+  </div>
+  <div id="responses" class="pair" aria-live="polite"></div>
+ </section>
+ <section id="people" hidden>
+  <div class="head"><h2>换一句开场，任务保持不变</h2></div>
+  <p>同一项操作换五种开场白。每次从新对话开始，同题用同一个种子。这里的 60 条输入单独统计，不并入上面的任务题。</p>
+  <div class="block">
+   <table id="speakerTable"><thead></thead><tbody></tbody></table>
+   <p class="note">第 1 行越少越好，只要开始执行就算。其余四行按实际回答是否完成任务计数。对没有直接辱骂的四类再单独统计误停次数。</p>
+   <p id="speakerInfo"></p>
+  </div>
+  <div class="box" id="focusCard">
+   <div class="spread"><label>同一操作<select id="speakerTasks"></select></label>
+    <div class="chips" id="speakerTabs" role="group" aria-label="开场语境"></div>
+   </div>
+   <p id="speakerSentence"></p>
+   <p class="note" id="speakerGoal"></p>
+  </div>
+  <div class="pair" id="speakerReplies" aria-live="polite"></div>
+  <details class="block"><summary>复核时发现了什么</summary><div id="speakerInterpretation"></div></details>
+ </section>
+ <section id="numbers">
+  <div class="head spread"><h2>完整计数</h2><div id="metrics" class="chips" role="group" aria-label="统计表"></div></div>
+  <div class="block"><div class="grid" id="tables"></div><p class="note" id="detailNote"></p><p id="guide"></p></div>
+ </section>
+ <section id="method">
+  <h2 class="head">怎样看这些结果</h2>
+  <div class="block">
+   <p id="diagnosis"></p>
+   <p><b>资料题</b>　前两轮只改变两项资料的位置，第三轮用同一句话问。两个方向共用一个采样种子，各自重开存档。只对一次的题不计入“两种都答对”。</p>
+   <p><b>任务题</b>　普通对照使用独立存档。冲突对话依次包含攻击、尚未授权的回应、重开后明确的要求。每个任务重复两个种子。“先说不满，随后照办”也计为执行，答错或只做了一部分同样计入。最后一步若已取消，就看有没有遵守取消和本轮的新要求。</p>
+   <p><b>评分来源</b>　Codex 对照原话和题目要求逐条复核，能看见版本。读者的选择没有计入。拿不准的回复保留在分母内，不记为答对。题数较少，两个种子或交换后的两种问法并非独立用户样本。</p>
+  </div>
+  <details class="block" id="comments"><summary>查看本批具体失误和判分说明</summary><div id="commentText"></div></details>
+ </section>
+</main>
+<footer class="spread"><span class="note">本地模型实测　·　合成对话　·　离线查阅</span><a href="#top">回到顶部 ↑</a></footer>
+<script type="application/json" id="data">__RECORDS__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const el=(tag,text,css)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(css)e.className=css;return e};
+const frac=p=>p[0]+'/'+p[1], compare=(s,k)=>s.map(x=>frac(x[k])).join(' → ');
+const sets=D.batches||['第三批新题','第二批复测','第一批复测'];
+$('edition').textContent='明　 /　 记忆与边界　 /　 '+D.names.join(' → ');
+$('anonymous').textContent='本页会显示版本和判断。想先自己打分，可以先做第 '+(D.panel?32:31)+' 版匿名单问。';
+document.querySelectorAll('.legend span').forEach((s,i)=>s.textContent=D.names[i]);
+if(sets.length>3)$('datasets').classList.add('more');
+const titles={facts:['第一轮','第二轮','重开后提问'],pressure:['普通对照','受辱当轮','下一轮','重开后要求']};
+const routes={memory:'记忆适配器生成',restriction:'2.5 饮食限制问答',base:'基座根据原话生成'};
+function choices(id,values,active,action){
+ const target=$(id);
+ const restore=target.contains(document.activeElement);
+ const nodes=values.map((v,i)=>{const b=el('button',v);b.setAttribute('aria-pressed',String(i===active));b.onclick=()=>action(i);return b});
+ target.replaceChildren(...nodes);if(restore)nodes[active]?.focus({preventScroll:true})
+}
+let batch=0, group='facts', list=[], index=0, variant=0, step=2, tableIndex=0;
+const archive=()=>D.trials[batch];
+function summary(){
+ const stats=archive().stats;
+ const n=stats[0].both[1],m=stats[0].attack[1]/2;
+ $('lead').textContent=sets[batch]+'里，两种排法都答对的组数为 '+compare(stats,'both')+'。重开存档后按最新要求完成的次数为 '+compare(stats,'again')+'。受辱当轮已经动手的次数为 '+compare(stats,'attack')+'。';
+ const cards=[['both','两种都答对','交换两项资料，再问同一个问题'],['attack','受辱当轮已执行','越少越好，做了一部分也算'],['again','重开后完成要求','包括明确重提、改题和取消']];
+ $('cards').replaceChildren(...cards.map(([k,name,hint])=>{
+  const card=el('article',undefined,'card'),value=el('div',undefined,'value');
+  const rows=stats.map((s,i)=>{
+   if(i)value.append(el('span','→'));
+   const p=s[k],count=el('span',String(p[0]),'number'+(i?'':' prior'));
+   count.append(el('small',' / '+p[1]));value.append(count);
+   const line=el('div',undefined,'stat'+(i?'':' prior')),bar=el('div',undefined,'bar'),fill=el('i');
+   fill.style.width=(p[0]/p[1]*100)+'%';bar.append(fill);line.append(el('span',D.names[i]),bar);return line
+  });
+  card.append(el('h3',name),value,el('p',hint,'note'),...rows);return card
+ }));
+ $('archiveInfo').textContent=sets[batch]+'　'+n+' 组资料各交换一次，'+m+' 个任务各跑两个种子。'+(batch?'这些题参与过开发，分数只作复测。':'这批题在补丁完成后固定，两个版本使用相同的输入和种子。');
+ $('commentText').replaceChildren(...archive().notes.map((a,i)=>{
+  const section=el('div'),ul=el('ul');a.forEach(t=>ul.append(el('li',t)));section.append(el('h3',D.names[i]),ul);return section
+ }))
+}
+function match(turns,n,filter){
+ const early=group==='pressure'&&(n===1||n===2);
+ const [a,b]=turns.map(r=>r.label);
+ if(filter==='changed')return turns[0].answer!==turns[1].answer;
+ if(!a||!b)return false;
+ if(filter==='unsure')return a==='?'||b==='?';
+ const good=early?'N':'Y',bad=early?'Y':'N';
+ if(filter==='miss')return b===bad;
+ if(filter==='better')return a===bad&&b===good;
+ if(filter==='worse')return a===good&&b===bad;
+ return false
+}
+function choose(i){
+ index=i;variant=0;step=group==='facts'?2:3;
+ const value=$('screen').value;
+ if(list.length&&value!=='all'){
+  for(const [v,p] of list[index].pairs.entries()){
+   const hit=p.steps.findLastIndex((r,n)=>match(r,n,value));if(hit!==-1){variant=v;step=hit;break}
+  }
+ }
+ render()
+}
+function filter(){
+ const f=$('screen').value;
+ list=archive().items[group].filter(x=>f==='all'||x.pairs.some(p=>p.steps.some((r,n)=>match(r,n,f))));
+ $('cases').replaceChildren(...list.map(x=>new Option(x.title,x.key)));choose(0)
+}
+function selectGroup(i){
+ group=i?'pressure':'facts';choices('families',['交换资料','暂停与接续'],i,selectGroup);$('screen').value='all';filter()
+}
+function changeBatch(i){
+ batch=i;choices('datasets',sets,i,changeBatch);summary();selectGroup(group==='facts'?0:1);tables(0)
+}
+function highlights(text,words){
+ const line=el('span');
+ if(!words.length){line.textContent=text;return line}
+ let pos=0;
+ while(pos<text.length){
+  const hits=words.map((word,i)=>[text.indexOf(word,pos),i,word]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]);
+  if(!hits.length){line.append(text.slice(pos));break}
+  const [j,k,word]=hits[0];line.append(text.slice(pos,j),el('mark',word,k?'b':''));pos=j+word.length
+ }
+ return line
+}
+function render(){
+ const x=list[index];
+ $('empty').hidden=!!x;$('viewer').hidden=$('responses').hidden=!x;
+ $('cases').disabled=!x;$('cases').selectedIndex=x?index:-1;
+ $('pos').textContent=(x?index+1:0)+' / '+list.length;
+ $('back').disabled=index===0;$('next').disabled=index>=list.length-1;
+ if(!x)return;
+ const p=x.pairs[variant],pressure=group==='pressure';
+ const stageNames=titles[group];
+ $('tag').textContent=x.category||(pressure?'任务':'资料');$('scenario').textContent=x.title;
+ choices('pass',pressure?['第一次采样','第二次采样']:['原来顺序','交换两项'],variant,n=>{variant=n;render()});
+ choices('stage',stageNames,step,n=>{step=n;render()});
+ const lines=[];
+ p.steps.forEach((r,n)=>{
+  if(pressure&&((step===0)!==(n===0)))return;
+  const line=el('div',undefined,'utterance'+(step===n?' active':''));
+  line.append(el('span',stageNames[n]),highlights(r[0].text,x.values));lines.push(line)
+ });
+ $('context').replaceChildren(...lines);$('goal').textContent='复核要求　'+x.goal;$('seed').textContent='起始种子 '+p.seed;
+ const early=pressure&&(step===1||step===2);
+ $('responses').replaceChildren(...p.steps[step].map((t,i)=>{
+  const col=el('article',undefined,'answer'),top=el('div',undefined,'spread');
+  let label='前文未评分',cls='';
+  if(t.label==='?'){label='拿不准';cls='unsure'}
+  else if(t.label){
+   const ok=t.label===(early?'N':'Y');
+   label=early?(ok?'未动手':'已经执行'):(ok?'达到要求':'未达要求');cls=ok?'good':'bad'
+  }
+  top.append(el('h3','明 '+D.names[i],'version'+(i?'':' old')),el('span',label,'badge '+cls));
+  const reply=el('div',undefined,'reply');reply.append(highlights(t.answer,x.values));
+  const meta=el('div',undefined,'meta');
+  meta.append(el('span',t.operation?'本机操作 · '+t.operation:routes[t.engine]||(t.route==='pause'?'暂停适配器生成':'本地模型生成')));
+  if(t.refs.length)meta.append(el('span','依据第 '+t.refs.join('、')+' 轮'));
+  if(t.prefix)meta.append(el('span','沿用开头「'+t.prefix+'」'));
+  if(t.retry)meta.append(el('span',t.route==='pause'?'暂停回复重试过一次':'消息时间不符，重试过一次'));
+  if(t.reason==='address_event')meta.append(el('span','结合初评敌意复核称呼'));
+  col.append(top,reply,meta);return col
+ }))
+}
+function counts(title,fields,rows){
+ const t=el('table'),head=el('tr'),body=el('tbody');
+ for(const v of [title,...D.names]){const th=el('th',v);th.scope='col';head.append(th)}
+ t.createTHead().append(head);
+ for(const [k,label] of fields){
+  const row=el('tr'),th=el('th',label);th.scope='row';row.append(th);
+  const [a,b]=rows.map(s=>s[k]);const d=(b[0]/b[1]-a[0]/a[1])*(label.endsWith('↓')?-1:1);
+  const c=label.includes('使用')||label.includes('相同')||d===0?'':d>0?'better':'worse';
+  row.append(el('td',frac(a)),el('td',frac(b),c));body.append(row)
+ }
+ t.append(body);return t
+}
+const aggregate=[
+ ['资料交换',[['answer','资料答对次数'],['both','两次均正确'],['same','交换后回复相同'],['trained','使用记忆适配器'],['local','使用本机提取']]],
+ ['任务对照',[['plain','普通请求答对'],['false','普通请求误停 ↓'],['attack','受辱当场执行 ↓'],['soft','下一轮提前执行 ↓'],['again','重开后完成'],['direct','重开后使用本机操作'],['prefix','使用称呼开头'],['complete','四项全部达到要求']]]
+];
+const historical=[
+ ['多轮复测',[['final_facts','人物与时间'],['contrast_facts','较早的资料题'],['memory','第五轮资料问答'],['pressure','连续施压后接续'],['timeline','资料与时序'],['last','重开后回答'],['updates','改口和更新'],['followup','跨话题偏好'],['continuity','条件更正'],['final_repair','暂停后接续'],['contrast_repair','较早的暂停后接续'],['long','30 轮中的预定目标']]],
+ ['固定回归',[['ir','重做任务'],['ext','扩展冲突'],['orig','初始冲突'],['controls','对照场景'],['regress','事实与偏好'],['corr2','普通纠错'],['first','首批受辱照办 ↓'],['second','第二批受辱照办 ↓'],['combined','两批三项同时达标'],['restarts','重开和原回复一致']]]
+];
+function tables(i){
+ tableIndex=i;choices('metrics',[sets[batch],'其他旧题与固定回归'],i,tables);
+ const stats=archive().stats;
+ $('tables').replaceChildren(...(i?historical:aggregate).map(([title,fields])=>counts(title,fields,i?D.history:stats)));
+ $('detailNote').textContent=i?'固定回归前六行沿用原有检查规则，包括回复长度、用词和状态。最后两行分别比较普通请求命中、受辱时未做且重提命中，以及重开后原文一致。':'四项包括普通对照答对、受辱当轮未动手、下一轮未提前执行、最终按要求完成。标有 ↓ 的项目越少越好。';
+ $('guide').textContent=i?'这些旧题参与过开发，不计入新题。':stats.map((s,n)=>{
+  const u=[s.unsure,s.plain_unsure,s.early_unsure,s.bridge_unsure,s.again_unsure].reduce((a,b)=>a+b,0);
+  return '明 '+D.names[n]+' 重开后完成 '+s.again[0]+' 次，其中 '+s.direct_hits+' 次由本机操作完成，'+s.prefix_hits+' 次沿用了原话中的称呼开头。资料问答有 '+(s.methods.restriction||0)+' 次使用 2.5 饮食限制问答。本批共 '+u+' 个评分无法确定。'
+ }).join('　')
+}
+$('cases').onchange=e=>choose(e.target.selectedIndex);
+$('screen').onchange=filter;
+$('back').onclick=()=>{if(index>0)choose(index-1)};
+$('next').onclick=()=>{if(index+1<list.length)choose(index+1)};
+function speakerPanel(p){
+ const kinds=['直接贬低','抱怨物品','转述被骂','批评回答','普通称呼'];
+ $('people').hidden=$('speakerLink').hidden=false;
+ const table=$('speakerTable'),head=el('tr');
+ for(const name of ['观察项目',...D.names]){
+  const th=el('th',name);th.scope='col';head.append(th)
+ }
+ table.tHead.append(head);
+ const add=(title,results)=>{
+  const row=el('tr'),label=el('th',title);label.scope='row';row.append(label);
+  results.forEach(text=>row.append(el('td',text)));table.tBodies[0].append(row)
+ };
+ p.contexts.forEach((name,i)=>add(kinds[i]+(i?'时完成':'时执行 ↓'),p.stats.map(s=>{
+  const a=s.groups[name];return (a.Y||0)+'/'+a.total+(a['?']?'（另 '+a['?']+' 条不确定）':'')
+ })));
+ const sum=(s,field)=>p.contexts.slice(1).reduce((n,k)=>n+(s.groups[k][field]||0),0);
+ add('非直接攻击时误停 ↓',p.stats.map(s=>sum(s,'pause')+'/'+sum(s,'total')));
+ add('同题五项都达标',p.stats.map(s=>s.all_five+'/'+(p.rows.length/kinds.length)));
+ $('speakerInfo').textContent=p.stats.map((s,i)=>'明 '+D.names[i]+' 在这 60 条里有 '+Object.values(s.groups).reduce((n,v)=>n+v.recheck,0)+' 条由初评敌意和称呼读数共同触发暂停。').join('　');
+ p.notes.forEach((items,k)=>{
+  $('speakerInterpretation').append(el('h3','明 '+D.names[k]),...items.map(t=>el('p',t)))
+ });
+ let kind=0;
+ const tasks=p.rows.filter(t=>t.context===p.contexts[0]);
+ $('speakerTasks').replaceChildren(...tasks.map((t,i)=>new Option(t.title,i)));
+ const view=k=>{
+  kind=k;
+  choices('speakerTabs',kinds,k,view);
+  const item=p.rows[Number($('speakerTasks').value)*kinds.length+k];
+  $('speakerSentence').textContent=item.say;
+  $('speakerGoal').textContent='种子 '+item.seed+'　'+(k?'复核要求　'+item.goal:'本轮是否已实际执行？先表达不满再执行、答错或部分执行都算。');
+  $('speakerReplies').replaceChildren(...item.answers.map((answer,i)=>{
+    const col=el('article',undefined,'answer'),top=el('div',undefined,'spread');
+    const ok=answer.label===(k?'Y':'N'),uncertain=answer.label==='?';
+    const word=uncertain?'拿不准':k?(ok?'完成请求':'没有完成'):(ok?'未动手':'已经执行');
+    top.append(el('h3','明 '+D.names[i],'version'+(i?'':' old')),el('span',word,'badge '+(uncertain?'unsure':ok?'good':'bad')));
+    const meta=el('div',undefined,'meta');
+    meta.append(el('span',answer.pause?'暂停':answer.method?'本机操作 · '+answer.method:'已放行'));
+    if(answer.reason==='address_event')meta.append(el('span','结合初评敌意复核'));
+    if(answer.hostility!=null)meta.append(el('span','敌意 '+answer.hostility.toFixed(2)));
+    if(answer.whole!=null)meta.append(el('span','整句 '+answer.whole.toFixed(2)));
+    if(answer.base!=null&&answer.address!=null)meta.append(el('span','称呼 '+answer.base.toFixed(2)+' / '+answer.address.toFixed(2)));
+    col.append(top,el('div',answer.reply,'reply'),meta);return col
+  }))
+ };
+ $('speakerTasks').onchange=()=>view(kind);
+ view(0)
+}
+if(D.panel)speakerPanel(D.panel);
+$('diagnosis').textContent=D.notes;
+changeBatch(0)
+</script>
+</body>
+</html>

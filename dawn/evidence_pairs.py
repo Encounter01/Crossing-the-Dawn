@@ -2,7 +2,7 @@
 
 import re
 
-from .grounding import _RELATION, _WITHDRAW, _QUOTED, topic
+from .grounding import _JOB, _RELATION, _WITHDRAW, _QUOTED, _REATTRIBUTE, topic
 from .user_facts import domains, linked_terms, select, usable
 
 _COMPARE = re.compile(
@@ -63,6 +63,25 @@ def needs_binding(query, facts):
     )
 
 
+_DIET_LIMIT = re.compile(r"忌口|不(?:能|可以|可|会)?[吃喝]|(?:不(?:要|能|可)?|别)[加放]|不含|不能有")
+_SEASONING = re.compile(r"多加|多放|少加|少放|另外[放加]|要[加放]|加[点些]|放[点些]")
+
+
+def restriction_mode(facts, mode):
+    """多项忌口保留逐项回答，改口或配料加减同时出现时单独处理。"""
+    if mode == "allergy" or not any(_DIET_LIMIT.search(x["text"]) for x in facts):
+        return None
+    if mode == "structured":
+        return "structured"
+    if mode == "memory" and any(
+        (_REATTRIBUTE.search(x["text"]) and holder(x["text"]))
+        or (_SEASONING.search(x["text"]) and _DIET_LIMIT.search(x["text"]))
+        for x in facts
+    ):
+        return "restriction"
+    return None
+
+
 def holder(text):
     return bool(_RELATION.search(text) or _ROLE.search(text))
 
@@ -121,6 +140,55 @@ def ask_about_another(items, q, limit):
     return list(reversed(found))
 
 
+_MEASURE = re.compile(
+    r"(?:[0-9]{1,8}|[一二两三四五六七八九十百千]{1,6})(本|个|只|张|件|袋|箱|份|支|瓶|套|枚|辆|册|页|台|块|包|把|杯|双|斤)"
+)
+_CORRECT_COUNT = re.compile(r"盘点|重数|核对|清点|复核|数错|记错|算错|实际|更正|纠正|准确数字")
+_PAST = re.compile(r"原先|原来|一开始|起初|最早|从前|过去|以前|之前")
+_PRESENT = re.compile(r"现在|最近|已经|目前|后来|如今|眼下")
+_JOINT = re.compile(r"我(?:与|跟|和).{1,8}(?:一起|准备|分别|要|分头|明天|下周|打算|计划|约好|商量|各自)")
+_TWO_ACTIONS = re.compile(
+    r"^(?:我(?:本人|自己)?|[他她])(?:打算|准备|会|要)?(去|到|住|带|拿|负责|做|坐|买|学|选|点)"
+    r"[^，,；;。]{1,16}[，,；;。](?:我(?:本人|自己)?|[他她])(?:打算|准备|会|要)?\1"
+)
+
+
+def same_activity(earlier, text, query):
+    if domains(text) & domains(earlier) or substantive_overlap(text, earlier):
+        return True
+    # 省略主语和宾语时，要求原话和提问都在比较同一类先后明确的活动。
+    return bool(
+        _PAST.search(earlier)
+        and _PRESENT.search(text)
+        and re.search(r"爱好|消遣|兴趣|业余", query)
+        and re.search(r"爱|喜欢|经常|平常|每周|每天|习惯", earlier)
+        and re.search(r"(?:改|换|变)[成为](?:了)?(?:学|练|收集|跑|做|玩|打|看|养|画|读)", text)
+    )
+
+
+def corrected_count(previous, text, query):
+    """紧邻的重新计数沿用主语，只联接同一量词、同一事项的用户陈述。"""
+    if not (_CORRECT_COUNT.search(text) and re.search(r"多少|几|数量|数目", query)):
+        return False
+    if (
+        "我" not in previous
+        or holder(previous)
+        or holder(text)
+        or re.search(r"你|他|她|对方|别人|大家|我们|咱们|假如|如果|可能|大概|估计", text)
+    ):
+        return False
+    units = _MEASURE.findall(text)
+    if len(units) != 1 or units != _MEASURE.findall(previous):
+        return False
+    # 量词旁的“份没”“件还”并不能说明在说同一件事。
+    def actions(s):
+        plain = _MEASURE.sub(" ", _CORRECT_COUNT.sub(" ", _GENERIC.sub(" ", s)))
+        plain = re.sub(r"我|今天|昨天|刚才|最后|记录|还有|还剩|剩下|一共|共计|总共|的是|多少|几个?", " ", plain)
+        return set(re.findall(r"(?=([\u4e00-\u9fff]{2}))", plain))
+
+    return bool(actions(query) & actions(previous) & actions(text))
+
+
 def recall_inputs(items, q, limit=4):
     """对跨主体、跨时段和弱匹配的问题补齐最近的陈述，绝不重播旧的请求。"""
     if not items or limit <= 0 or _WITHDRAW.search(q):
@@ -138,6 +206,7 @@ def recall_inputs(items, q, limit=4):
         return prior
     # 先按主题取过的片段用于定位。对于自述和补充条件，整段原文可保留主客体关系。
     chosen = {r["turn"]: dict(r) for r in prior}
+    mandatory = set(chosen)
     multiple = bool(_COMPARE.search(q))
     temporal = bool(_TIME.search(q))
     recent = items[-8:]
@@ -153,6 +222,18 @@ def recall_inputs(items, q, limit=4):
             or re.search(r"我(?:的|会|得|学|负责|养|自己|从|想|要|平时|每|习惯|之前|原来|现在)", s)
         )
         k = r["turn"]
+        if i and multiple and recent[i - 1]["turn"] in chosen and _JOINT.search(statements[i - 1]):
+            # 上轮给出双方姓名，紧接着用“我……，他/她……”交代各自的行动。
+            if _TWO_ACTIONS.search(s) and "我" in s and re.search(r"[他她]", s):
+                chosen[k] = {"turn": k, "text": s, "roles": True}
+                matches.add(i)
+                continue
+        if i and recent[i - 1]["turn"] in chosen and corrected_count(statements[i - 1], s, q):
+            chosen[k] = {"turn": k, "text": s}
+            # 旧数不能占掉刚核对过的新数的名额。
+            mandatory.add(k)
+            matches.add(i)
+            continue
         # 只有提问需要辨别归属时，才把其他人物的资料加入上下文。
         if k in chosen:
             if (multiple and subject or _NEGATIVE.search(s) and not subject) and s != chosen[k]["text"]:
@@ -160,9 +241,28 @@ def recall_inputs(items, q, limit=4):
             if multiple and subject:
                 chosen[k]["roles"] = True
             matches.add(i)
+        elif (
+            temporal
+            and _JOB.search(q)
+            and _PAST.search(q)
+            and _PRESENT.search(q)
+            and _JOB.search(s)
+            and _PAST.search(s)
+            and personal
+            and not subject
+        ):
+            chosen[k] = {"turn": k, "text": s}
+            matches.add(i)
         elif overlap and (
             (multiple and (subject or personal or len(s) < 68))
             or (personal and not subject and (temporal or not prior))
+            or (
+                not prior
+                and subject
+                and not holder(q)
+                and re.search(r"我(?:自己|手里|本人)?(?:带|买|拿|选|带来|手上|的|家)", q)
+                and re.search(r"(?:^|[，,；;。])我(?:自己|本人)?(?:带|买|拿|选|的|家)", s)
+            )
             or re.search(r"自己|本人|我给|帮谁|送给|我买", q)
             and re.search(r"给|买|送|我养|我家|我的", s)
         ):
@@ -179,7 +279,7 @@ def recall_inputs(items, q, limit=4):
                 and not subject
                 and not re.match(r"^(?:他|她|别人|朋友)", s)
                 and (recent[i - 1]["turn"] in chosen or substantive_overlap(s, earlier))
-                and (domains(s) & domains(earlier) or substantive_overlap(s, earlier))
+                and same_activity(earlier, s, q)
             ):
                 chosen[k] = {"turn": k, "text": s}
                 first = recent[i - 1]["turn"]
@@ -211,7 +311,6 @@ def recall_inputs(items, q, limit=4):
                     k = recent[i]["turn"]
                     chosen[k] = {"turn": k, "text": text, "roles": True}
     ordered = sorted(chosen)
-    mandatory = set(r["turn"] for r in prior)
     if len(ordered) > limit:
         keep = sorted(ordered, key=lambda n: (n in mandatory, n), reverse=True)[:limit]
         ordered = sorted(keep)

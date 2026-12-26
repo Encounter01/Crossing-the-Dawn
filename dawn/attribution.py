@@ -124,6 +124,7 @@ class ContextRouter(PauseRouter):
     prompt = CONTEXT_PROMPT
     repeated_adapter = "pause_repeat"
     memory_adapter = None
+    restriction_adapter = None
     address_params = None
 
     def __init__(self, llm, head_file, pause_adapter, repeated_adapter):
@@ -134,18 +135,19 @@ class ContextRouter(PauseRouter):
     def repeat_switch(self):
         return self.switch(self.repeated_adapter)
 
-    def attach_recall(self, path):
+    def attach_recall(self, path, *, restrictions=False):
         """仅供个人资料问答使用。原本的聊天和暂停适配器保持原样。"""
-        if self.memory_adapter is not None:
+        name = "restriction" if restrictions else "memory"
+        field = name + "_adapter"
+        if getattr(self, field) is not None:
             raise ValueError("已经加载过记忆问答适配器")
-        name = "memory"
         original = self.llm.model.active_adapter
         try:
             self.llm.model.load_adapter(str(path), adapter_name=name, is_trainable=False)
         finally:
             self.llm.model.set_adapter(original)
             self.llm.model.eval()
-        self.memory_adapter = name
+        setattr(self, field, name)
 
     def margins(self, texts):
         vectors = features(self.llm, texts, self.prompt)

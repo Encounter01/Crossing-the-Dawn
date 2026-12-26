@@ -88,6 +88,8 @@ def main():
             extra += "  手选原话"
         if info.get("recall_engine") == "memory":
             extra += "  记忆适配器"
+        if info.get("recall_engine") == "restriction":
+            extra += "  2.5 饮食限制问答"
         if info.get("skipped_selection"):
             extra += "  本轮未使用手选资料"
         print(f"  [{action}] 状态 {info['state']}{extra}")
