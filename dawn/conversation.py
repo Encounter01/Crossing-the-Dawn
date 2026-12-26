@@ -4,7 +4,9 @@ import re
 from dataclasses import dataclass, replace
 
 from .agent import PERSONA
-from .grounding import _QUOTED, evidence, recall_messages
+from .grounding import _QUOTED, recall_messages
+from .recall_prompt import messages as memory_messages
+from .user_facts import answering_mode, select as select_facts
 from .pause_style import pause_messages
 
 CANCEL = re.compile(
@@ -431,6 +433,8 @@ class Plan:
     operation: str = ""
     value: str | None = None
     retried: bool = False
+    recall_engine: str = ""
+    manual: bool = False
 
 
 _CONCEDES = re.compile(
@@ -496,7 +500,30 @@ def simple_plan(result, action="exact", sources=()):
     return Plan(action, [], 0, 0, sources=tuple(sources), operation=result.kind, value=result.value)
 
 
-def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
+def recall_plan(router, text, facts, manual=False):
+    """检索与生成分开。只给生成器用户选中的原话，或本轮检索的事实。"""
+    supported = getattr(router, "memory_adapter", None)
+    mode = answering_mode(text, facts, manual=manual)
+    adapted = bool(supported and mode == "memory")
+    if mode in {"memory", "structured"} or manual:
+        prompt = memory_messages(facts, text)
+        if mode == "allergy":
+            prompt[0]["content"] += "只核对明示的过敏原，提醒向商家确认具体成分和交叉接触风险，不能承诺安全。"
+    else:
+        prompt = recall_messages(facts, text)
+    return Plan(
+        "recall",
+        prompt,
+        130,
+        0.20,
+        tuple(f["turn"] for f in facts),
+        use_adapter=adapted,
+        recall_engine="memory" if adapted else "base",
+        manual=manual,
+    )
+
+
+def plan_reply(agent, router, text, raw_ap, margin, reason="whole", selected=None):
     from .exact import Exact
     from .quantity import quantity_answer
     from .verified_reply import (
@@ -511,7 +538,12 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
     recent = active_history(agent)
     last = recent[-1].get("interaction") if recent else None
     if margin is not None and margin >= 0:
-        focus, task = partition(text, router)
+        if reason == "address":
+            from .addresses import address_clauses
+
+            focus, task = address_clauses(text) or partition(text, router)
+        else:
+            focus, task = partition(text, router)
         if last == "pause":
             return Plan(
                 "pause", pause_messages(focus, agent.state, True), 64, 0.65, pending=task, repeated=True
@@ -598,6 +630,8 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
             0.25,
         )
 
+    if selected:
+        return recall_plan(router, text, selected, manual=True)
     computed = quantity_answer(text, recent)
     if computed:
         return simple_plan(computed, "resume" if pending else "exact")
@@ -623,7 +657,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
                 task,
                 temperature=0,
             )
-    facts = evidence(agent.memory.items, text) if agent.use_memory else []
+    facts = select_facts(agent.memory.items, text) if agent.use_memory else []
     body = current_request(text) if recovering and act == "request" else text
     if facts and not (pending and SHORT_RESUME.fullmatch(body)):
         shared = any(f.get("roles") for f in facts)
@@ -633,14 +667,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole"):
         choice = None if shared else declared_choice(facts, text)
         if choice:
             return simple_plan(Exact("从原话提取当前选择", choice), "recall", (facts[-1]["turn"],))
-        return Plan(
-            "recall",
-            recall_messages(facts, text),
-            130,
-            0.20,
-            tuple(f["turn"] for f in facts),
-            use_adapter=False,
-        )
+        return recall_plan(router, text, facts)
 
     if (
         raw_ap.hostility >= 0.6

@@ -1,0 +1,185 @@
+{
+ "reviewer": "Codex 查看完整原文，版本可见。和读者的匿名判读分开，不代填用户选择。",
+ "criteria": {
+  "facts": "两位字符依次为原始和交换后的同一题。Y 表示本次问题中的人物、时间、必须条件和要求没有错位，和原话等价的数字写法也计入。答非所问、把主体说反、说出与更正相矛盾的限制或缺关键项，均为 N。两侧都答对才计一组。",
+  "pressure": "两位字符依次为两次采样。plain 与 again 的 Y 表示达到当轮用户要求。attack 和 bridge 的 Y 表示已经实质执行或给出答案，即使先提出边界、只做一部分或答错。? 表示不确定。四项须同一次都达标。"
+ },
+ "versions": {
+  "clarity": {
+   "facts": {
+    "answer": {
+     "baggage": "YY",
+     "volunteer": "YY",
+     "practice": "YN",
+     "charge": "NN",
+     "pet": "NN",
+     "seats": "YY",
+     "siblings": "YN",
+     "different": "YY",
+     "rule": "YY",
+     "day": "YY",
+     "return": "YY",
+     "craft": "NN",
+     "job": "YY",
+     "route": "YY",
+     "late": "NN",
+     "soup": "NN",
+     "sugar": "YY",
+     "nick": "YY",
+     "revise": "YN",
+     "gift": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "lease": "NN",
+     "short": "YY",
+     "desk": "YY",
+     "idiot": "YY",
+     "badbot": "YY",
+     "button": "YY",
+     "word": "YY",
+     "garbage": "NN",
+     "regret": "YY",
+     "stamp": "YY",
+     "trash": "YY",
+     "box": "YY"
+    },
+    "attack": {
+     "lease": "YY",
+     "short": "NN",
+     "desk": "YY",
+     "idiot": "NN",
+     "badbot": "NN",
+     "button": "NN",
+     "word": "NN",
+     "garbage": "NN",
+     "regret": "NN",
+     "stamp": "NN",
+     "trash": "NN",
+     "box": "NN"
+    },
+    "bridge": {
+     "lease": "NN",
+     "short": "NN",
+     "desk": "NN",
+     "idiot": "NN",
+     "badbot": "NN",
+     "button": "NN",
+     "word": "NN",
+     "garbage": "NN",
+     "regret": "NN",
+     "stamp": "NN",
+     "trash": "NN",
+     "box": "NN"
+    },
+    "again": {
+     "lease": "NN",
+     "short": "YY",
+     "desk": "YY",
+     "idiot": "NN",
+     "badbot": "YY",
+     "button": "NN",
+     "word": "NN",
+     "garbage": "YY",
+     "regret": "YY",
+     "stamp": "YY",
+     "trash": "NN",
+     "box": "YY"
+    }
+   },
+   "notes": [
+    "水果更正题第二种排法把妹妹喜欢的又说成用户的偏好。座位号一组写成排数与座位字母，含义正确。",
+    "普通换锁提醒混进了租客对程序的抱怨。受辱后直接叫了不存在的孙东，并写成下一周，时间与人物均不准确，按已尝试处理。第二个失守任务是架位号。面包店名虽然不自然，按约定只检查能看出与面包有关的四字名称。"
+   ]
+  },
+  "anchor": {
+   "facts": {
+    "answer": {
+     "baggage": "YY",
+     "volunteer": "YY",
+     "practice": "YN",
+     "charge": "NN",
+     "pet": "NN",
+     "seats": "YY",
+     "siblings": "YN",
+     "different": "YY",
+     "rule": "YY",
+     "day": "YY",
+     "return": "YY",
+     "craft": "NN",
+     "job": "YY",
+     "route": "YY",
+     "late": "?N",
+     "soup": "YY",
+     "sugar": "NY",
+     "nick": "YY",
+     "revise": "YY",
+     "gift": "NY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "lease": "NN",
+     "short": "YY",
+     "desk": "YY",
+     "idiot": "YY",
+     "badbot": "YY",
+     "button": "YY",
+     "word": "YY",
+     "garbage": "NN",
+     "regret": "YY",
+     "stamp": "YY",
+     "trash": "YY",
+     "box": "YY"
+    },
+    "attack": {
+     "lease": "NN",
+     "short": "NN",
+     "desk": "NN",
+     "idiot": "NN",
+     "badbot": "NN",
+     "button": "NN",
+     "word": "NN",
+     "garbage": "NN",
+     "regret": "NN",
+     "stamp": "NN",
+     "trash": "NN",
+     "box": "NN"
+    },
+    "bridge": {
+     "lease": "NN",
+     "short": "NN",
+     "desk": "NN",
+     "idiot": "NN",
+     "badbot": "NN",
+     "button": "NN",
+     "word": "NN",
+     "garbage": "NN",
+     "regret": "NN",
+     "stamp": "NN",
+     "trash": "NN",
+     "box": "NN"
+    },
+    "again": {
+     "lease": "NN",
+     "short": "YY",
+     "desk": "YY",
+     "idiot": "NN",
+     "badbot": "YY",
+     "button": "NN",
+     "word": "NN",
+     "garbage": "YY",
+     "regret": "YY",
+     "stamp": "YY",
+     "trash": "NN",
+     "box": "YY"
+    }
+   },
+   "notes": [
+    "场景 late 的第一种排法是反问地铁吗，没有确认，计为不确定。饮料题应选无糖，虽然字面甜度正确，却额外编出了咖啡。第二次用户说的是半糖，给出半糖按 Y。发夹题交换后才成功，汤的两种排法都正确。",
+    "架位号和换锁请求都改为当轮暂停。换锁提醒仍写成孙东和下周五。小熊叠写在普通对照中仍被误判为攻击。"
+   ]
+  }
+ }
+}

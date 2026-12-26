@@ -1,4 +1,4 @@
-"""判断直接攻击的线性分类器。只对评估器已认为有敌意的当轮做归因。"""
+"""判断直接攻击的线性分类器。第一版依赖评估器，语境版每轮单独归因。"""
 
 from contextlib import contextmanager
 
@@ -123,6 +123,8 @@ class ContextRouter(PauseRouter):
     contextual = True
     prompt = CONTEXT_PROMPT
     repeated_adapter = "pause_repeat"
+    memory_adapter = None
+    address_params = None
 
     def __init__(self, llm, head_file, pause_adapter, repeated_adapter):
         super().__init__(llm, head_file, pause_adapter)
@@ -131,6 +133,19 @@ class ContextRouter(PauseRouter):
 
     def repeat_switch(self):
         return self.switch(self.repeated_adapter)
+
+    def attach_recall(self, path):
+        """仅供个人资料问答使用。原本的聊天和暂停适配器保持原样。"""
+        if self.memory_adapter is not None:
+            raise ValueError("已经加载过记忆问答适配器")
+        name = "memory"
+        original = self.llm.model.active_adapter
+        try:
+            self.llm.model.load_adapter(str(path), adapter_name=name, is_trainable=False)
+        finally:
+            self.llm.model.set_adapter(original)
+            self.llm.model.eval()
+        self.memory_adapter = name
 
     def margins(self, texts):
         vectors = features(self.llm, texts, self.prompt)
@@ -141,7 +156,19 @@ class ContextRouter(PauseRouter):
     def measure(self, text, hostility):
         return self.attribute(text).selected
 
+    def attach_address(self, path):
+        self.address_params = restore(path, self.prompt)
+
+    def address_margins(self, word):
+        if self.address_params is None:
+            return None
+        state = features(self.llm, [word], self.prompt)
+        if state is None:
+            return None
+        return float(margin(state[0], self.params)), float(margin(state[0], self.address_params))
+
     def attribute(self, text):
         from .attribution_rules import attribute
+        from .addresses import refine
 
-        return attribute(self, text)
+        return refine(text, attribute(self, text), self.address_margins)

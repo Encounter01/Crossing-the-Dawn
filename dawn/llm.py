@@ -50,7 +50,8 @@ class _BanWordsProcessor(LogitsProcessor):
 class LocalLLM:
     """加载一次、反复调用的本地语言模型。"""
 
-    def __init__(self, model_dir=DEFAULT_MODEL_DIR, adapter_dir=None, pause_on_insult=False, pause_v2=False):
+    def __init__(self, model_dir=DEFAULT_MODEL_DIR, adapter_dir=None, pause_on_insult=False, pause_v2=False,
+                 recall_adapter=None):
         """加载分词器和 4 位量化权重到 GPU。
 
         :param model_dir: 模型目录（含 config.json、tokenizer.json、safetensors）
@@ -59,10 +60,14 @@ class LocalLLM:
         :param pause_on_insult: 实验开关，平时用 B，确认直接攻击时临时切到 v8。
             显式给出 adapter_dir 时替代平时的 B。评估、反思和归因始终用原始基座。
         :param pause_v2: 使用逐轮语境归因和暂停后恢复，互斥于第一版。
+        :param recall_adapter: v2 专用的资料问答适配器。None 时从基座同级目录探测，
+            False 仅对照检索，不加载该适配器。显式路径找不到时抛错。
         """
         model_root = os.path.dirname(os.path.abspath(model_dir))
         if pause_on_insult and pause_v2:
             raise ValueError("两版暂停策略不能同时开启")
+        if recall_adapter and not pause_v2:
+            raise ValueError("资料问答适配器需要启用语境分流")
         if pause_on_insult or pause_v2:
             adapter_dir = adapter_dir or os.path.join(model_root, "dawn-lora-ablB")
         t0 = time.time()
@@ -95,12 +100,22 @@ class LocalLLM:
             self.pause_router = ContextRouter(self, os.path.join(model_root, "dawn-context-scope.npz"),
                                               os.path.join(model_root, "dawn-lora-v8"),
                                               os.path.join(model_root, "dawn-lora-pause-adapted"))
+            if recall_adapter is None:
+                folder = os.path.join(model_root, "dawn-lora-remember-v25")
+                recall_adapter = folder if os.path.isdir(folder) else False
+            if recall_adapter:
+                self.pause_router.attach_recall(recall_adapter)
+            address_file = os.path.join(model_root, "dawn-context-address.npz")
+            if os.path.isfile(address_file):
+                self.pause_router.attach_address(address_file)
         self._token_bytes = None  # 第一次用到屏蔽词时才建
         self._ban_cache = {}
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2.4"
+            extra += "，启用语境分流 v2.5"
+            extra += "，已加载记忆问答适配器" if self.pause_router.memory_adapter else "，资料问答使用基座"
+            extra += "，已启用称呼复核" if self.pause_router.address_params is not None else "，未加载称呼复核分类器"
         elif self.pause_router is not None:
             extra += "，启用直接攻击识别与 v8 暂停回复"
         print(f"[模型已加载] 用时 {time.time() - t0:.0f} 秒，显存占用 {mem:.2f} GB{extra}")

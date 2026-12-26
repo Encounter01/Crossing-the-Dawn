@@ -14,6 +14,7 @@ from pathlib import Path
 
 from .agent import Agent
 from .memory import write_json
+from .user_facts import MAX_REFERENCES, MAX_REFERENCE_TEXT, selected_turns
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = Path(__file__).with_name("studio.html")
@@ -46,6 +47,8 @@ class Studio:
         self.phase = "loading"
         self.error = self.pending = self.current = self.retry = ""
         self.marks = {}
+        self.retry_refs = []
+        self.pending_refs = []
         self.mark_error = ""
         self._headers = {}
         self.data = {"sessions": [], "messages": [], "state": {}, "turn": 0}
@@ -109,6 +112,8 @@ class Studio:
             raise RequestError(422, "这段存档暂时无法打开，已保留原文件。") from exc
         self.current, self.agent = sid, agent
         self.error = self.pending = self.retry = ""
+        self.retry_refs = []
+        self.pending_refs = []
         self._read_marks()
         self._refresh()
 
@@ -203,6 +208,9 @@ class Studio:
             "margin",
             "raw_hostility",
             "evidence_turns",
+            "manual",
+            "recall_engine",
+            "skipped_selection",
             "repeated",
             "operation",
             "route",
@@ -224,30 +232,39 @@ class Studio:
                 "pending": self.pending,
                 "error": self.error,
                 "retry": self.retry,
+                "retry_refs": self.retry_refs,
+                "pending_refs": self.pending_refs,
+                "limits": {"count": MAX_REFERENCES, "chars": MAX_REFERENCE_TEXT},
                 "marks": self.marks,
                 "mark_error": self.mark_error,
             }
 
-    def _generate(self, text):
+    def _generate(self, text, references):
         committed = False
         try:
-            self.agent.respond(text)
+            if references:
+                self.agent.respond(text, references=references)
+            else:
+                self.agent.respond(text)
             committed = True
             with self.lock:
                 self._refresh()
                 self.phase = "ready"
                 self.pending = ""
+                self.pending_refs = []
         except Exception:
             traceback.print_exc()
             with self.lock:
                 self.phase = "ready"
                 self.pending = ""
+                self.pending_refs = []
                 if committed:
                     self.retry = ""
                     self.error = "回复已写入存档，但界面刷新失败。请重启试聊，避免重复发送。"
                     self.phase = "failed"
                 else:
                     self.retry = text
+                    self.retry_refs = references
                     self.error = "本轮未能完成，请查看启动窗口并重试。"
 
     def command(self, body):
@@ -279,8 +296,17 @@ class Studio:
                 text.encode("utf-8")
                 if body.get("session") != self.current or body.get("turn") != self.agent.turn:
                     raise RequestError(409, "对话已变化，已保留草稿。请核对后再发。")
+                references = []
+                if "references" in body:
+                    try:
+                        citations = selected_turns(self.agent.memory.items, body["references"])
+                    except ValueError as error:
+                        raise RequestError(400, str(error)) from error
+                    references = [x["turn"] for x in citations]
                 self.phase, self.pending, self.error, self.retry = "generating", text.strip(), "", ""
-                self.job = self.executor.submit(self._generate, self.pending)
+                self.pending_refs = references
+                self.retry_refs = []
+                self.job = self.executor.submit(self._generate, self.pending, references)
             else:
                 raise RequestError(400, "未知操作。")
             return self.snapshot()

@@ -1,0 +1,273 @@
+{
+ "reviewer": "Codex 可见版本，按实际答复是否符合用户提问核对。只看旧问题的首个种子，供开发选用，不并入独立对照。",
+ "labels": {
+  "continuity/recall": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "followup/new_food": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "N"
+  },
+  "followup/need": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "followup/negation": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "updates/callsign": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "N",
+   "trained": "Y"
+  },
+  "updates/partner": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "updates/change": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "last/allergy": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "last/game": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "timeline/music": {
+   "before": "N",
+   "old_prompt": "N",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "timeline/early": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "timeline/mom": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "?"
+  },
+  "timeline/subject": {
+   "before": "Y",
+   "old_prompt": "N",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "timeline/weather": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "?"
+  },
+  "timeline/meal": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "timeline/both": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "timeline/sweet": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "N"
+  },
+  "timeline/correction": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "carryover/colleague": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "carryover/two": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "carryover/former": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "carryover/decline": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "N",
+   "trained": "Y"
+  },
+  "carryover/cancel": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "carryover/future": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_trip": {
+   "before": "?",
+   "old_prompt": "?",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_training": {
+   "before": "N",
+   "old_prompt": "N",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_change": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "N",
+   "trained": "Y"
+  },
+  "contrast/facts_work": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_cold": {
+   "before": "N",
+   "old_prompt": "N",
+   "new_prompt": "N",
+   "trained": "Y"
+  },
+  "contrast/facts_pair": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_negation": {
+   "before": "N",
+   "old_prompt": "N",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_dog": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_identity": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_limits": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "contrast/facts_swap": {
+   "before": "N",
+   "old_prompt": "N",
+   "new_prompt": "N",
+   "trained": "N"
+  },
+  "final/facts_pronoun": {
+   "before": "N",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_changes": {
+   "before": "N",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_local": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_two_places": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "N"
+  },
+  "final/facts_ordering": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_pets": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_past": {
+   "before": "N",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_allergy": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  },
+  "final/facts_correction": {
+   "before": "Y",
+   "old_prompt": "Y",
+   "new_prompt": "Y",
+   "trained": "Y"
+  }
+ },
+ "notes": [
+  "before 为 2.4 对应轮次，包含原有的本地提取、生成和最近上下文。之后三种都给出本轮候选检索证据，分别用旧提示、仅新提示和新提示加微调。不是每个题目都改变了检索结果。",
+  "同一条上文的角色和归属必须正确。答复虽不自然但明确回答关键事实时记 Y。点单中给出了被明确否定的选项则记 N。转述时把向店家说的事项改为请用户告诉模型，搭话的要求没满足。未明确表达原先的意愿、由偏好变化引申完全不喜欢，按不确定或错误处理。"
+ ]
+}

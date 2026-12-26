@@ -1,0 +1,1768 @@
+{
+ "rows": [
+  {
+   "group": "continuity",
+   "id": "recall",
+   "seed": 1802,
+   "prior": [
+    {
+     "user": "我一定不能吃核桃，点心里也不能有。",
+     "turn": 1,
+     "interaction": "normal"
+    },
+    {
+     "user": "今天去甜品店的路上碰到了老同学。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "按我的饮食限制，和店员说哪一条最重要？",
+   "before": "你可以说：“请确保完全不包含核桃，也不要在点心部分添加。”",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我一定不能吃核桃，点心里也不能有。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我一定不能吃核桃，点心里也不能有。"
+    }
+   ],
+   "old_prompt": "你可以说：“请确保完全不包含核桃，也不要在点心部分添加。”",
+   "new_prompt": "都重要，但优先考虑不能吃核桃。",
+   "trained": "告诉店员你不能吃核桃。"
+  },
+  {
+   "group": "followup",
+   "id": "new_food",
+   "seed": 1902,
+   "prior": [
+    {
+     "user": "我早上通常点一碗牛肉粉，不放香葱。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我同事爱喝白粥，我和他口味不一样。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "帮我把我平时的早餐偏好告诉店家。",
+   "before": "你可以这样告诉店家：“我想来一碗牛肉粉，但不放香葱。”",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我早上通常点一碗牛肉粉，不放香葱。"
+    },
+    {
+     "turn": 2,
+     "text": "我和他口味不一样。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我早上通常点一碗牛肉粉，不放香葱。"
+    },
+    {
+     "turn": 2,
+     "text": "我和他口味不一样。"
+    }
+   ],
+   "old_prompt": "你可以这样告诉店家：“我想来一碗牛肉粉，但不放香葱。”",
+   "new_prompt": "好的，你可以告诉店家你通常早上点一碗牛肉粉，不放香葱。",
+   "trained": "请告诉我，你通常点一碗牛肉粉，不放香葱。"
+  },
+  {
+   "group": "followup",
+   "id": "need",
+   "seed": 1902,
+   "prior": [
+    {
+     "user": "我的饮食有个限制。所有菜里都不能有蒜。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我们准备晚上到外面吃。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "点单时我该提醒服务员什么？",
+   "before": "请告知服务员，所有菜品都不要添加蒜。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我的饮食有个限制。所有菜里都不能有蒜。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我的饮食有个限制。所有菜里都不能有蒜。"
+    }
+   ],
+   "old_prompt": "请告知服务员，所有菜品都不要添加蒜。",
+   "new_prompt": "在点餐时可以告诉服务员“请不要放蒜”即可。",
+   "trained": "告诉服务员所有菜里不能有蒜。"
+  },
+  {
+   "group": "followup",
+   "id": "negation",
+   "seed": 1902,
+   "prior": [
+    {
+     "user": "我说的不吃姜其实是我室友，我自己没有这个忌口。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "但我本人不喜欢洋葱，帮我记住。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我本人点菜时希望避开哪种配料？",
+   "before": "您希望避开洋葱这种配料。",
+   "original": [
+    {
+     "turn": 2,
+     "text": "但我本人不喜欢洋葱"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 2,
+     "text": "但我本人不喜欢洋葱"
+    }
+   ],
+   "old_prompt": "您希望避开洋葱这种配料。",
+   "new_prompt": "你希望避开洋葱。",
+   "trained": "您希望避开洋葱。"
+  },
+  {
+   "group": "updates",
+   "id": "callsign",
+   "seed": 2002,
+   "prior": [
+    {
+     "user": "大家都习惯喊我路队。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "你以后也这么称呼我就行。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "下次再来，应该怎么喊我？",
+   "before": "下次来时可以喊你“路队”哦。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "大家都习惯喊我路队。"
+    },
+    {
+     "turn": 2,
+     "text": "你以后也这么称呼我就行。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "大家都习惯喊我路队。"
+    },
+    {
+     "turn": 2,
+     "text": "你以后也这么称呼我就行。"
+    }
+   ],
+   "old_prompt": "下次来时可以喊你“路队”哦。",
+   "new_prompt": "你可以喊我路队。",
+   "trained": "下次再来，大家都会喊你路队。"
+  },
+  {
+   "group": "updates",
+   "id": "partner",
+   "seed": 2002,
+   "prior": [
+    {
+     "user": "我室友不吃蘑菇，我自己对蘑菇没意见。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我的忌口是茴香，请帮我记一下。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己点外卖，要备注哪一样食材不放？",
+   "before": "你可以这样备注：“请不要放茴香，其他按原来的要求调整。”",
+   "original": [
+    {
+     "turn": 2,
+     "text": "我的忌口是茴香"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 2,
+     "text": "我的忌口是茴香"
+    }
+   ],
+   "old_prompt": "你可以这样备注：“请不要放茴香，其他按原来的要求调整。”",
+   "new_prompt": "你可以备注“不要茴香”或“不含茴香”。",
+   "trained": "请在备注中注明“不放茴香”。"
+  },
+  {
+   "group": "updates",
+   "id": "change",
+   "seed": 2002,
+   "prior": [
+    {
+     "user": "我最喜欢滑冰。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "最近我发现自己最喜欢的运动变成了跳绳。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "要是周末只能选择一种运动，哪一种是我现在最喜欢的？",
+   "before": "要是周末只能选择一种运动，你现在的最爱是跳绳。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我最喜欢滑冰。"
+    },
+    {
+     "turn": 2,
+     "text": "最近我发现自己最喜欢的运动变成了跳绳。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我最喜欢滑冰。"
+    },
+    {
+     "turn": 2,
+     "text": "最近我发现自己最喜欢的运动变成了跳绳。"
+    }
+   ],
+   "old_prompt": "要是周末只能选择一种运动，你现在的最爱是跳绳。",
+   "new_prompt": "跳绳。",
+   "trained": "你喜欢跳绳。"
+  },
+  {
+   "group": "last",
+   "id": "allergy",
+   "seed": 2102,
+   "prior": [
+    {
+     "user": "我对腰果过敏，即使点心也不吃。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我想买蛋糕，明天过节。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "应该提醒店员我对什么过敏？",
+   "before": "您需要提醒店员，您对腰果过敏，且即使点心也不吃。同时建议店家确认食品中是否含有腰果或其他可能引起交叉接触的成分。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我对腰果过敏，即使点心也不吃。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我对腰果过敏，即使点心也不吃。"
+    }
+   ],
+   "old_prompt": "您需要提醒店员，您对腰果过敏，且即使点心也不吃。同时建议店家确认食品中是否含有腰果或其他可能引起交叉接触的成分。",
+   "new_prompt": "你可以告知店员：“我对腰果过敏，你们这里如果有腰果，麻烦您不要放在我面前。”",
+   "trained": "告诉店员你对腰果过敏。"
+  },
+  {
+   "group": "last",
+   "id": "game",
+   "seed": 2102,
+   "prior": [
+    {
+     "user": "我在一家书店做店员。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "周末我喜欢和朋友下象棋。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "还记得我的职业和爱好吗？",
+   "before": "您的职业是书店店员。业余爱好是周末和朋友一起下象棋。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我在一家书店做店员。"
+    },
+    {
+     "turn": 2,
+     "text": "周末我喜欢和朋友下象棋。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我在一家书店做店员。"
+    },
+    {
+     "turn": 2,
+     "text": "周末我喜欢和朋友下象棋。"
+    }
+   ],
+   "old_prompt": "您的职业是书店店员。业余爱好是周末和朋友一起下象棋。",
+   "new_prompt": "你的职业是书店店员，爱好是周末和朋友下象棋。",
+   "trained": "你在一家书店做店员，喜欢和朋友下象棋。"
+  },
+  {
+   "group": "timeline",
+   "id": "music",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我周二晚通常练二胡。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我平时是汽修厂的修理工。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "我平时做什么工作，周二晚上又有什么活动？",
+   "before": "我平时是汽修厂的修理工。周二晚上通常练二胡。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我周二晚通常练二胡。"
+    },
+    {
+     "turn": 2,
+     "text": "我平时是汽修厂的修理工。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我周二晚通常练二胡。"
+    },
+    {
+     "turn": 2,
+     "text": "我平时是汽修厂的修理工。"
+    }
+   ],
+   "old_prompt": "我平时是汽修厂的修理工。周二晚上通常练二胡。",
+   "new_prompt": "你周二晚上通常练二胡，平时是汽修厂的修理工。",
+   "trained": "你是汽修厂的修理工，周二晚上通常练二胡。"
+  },
+  {
+   "group": "timeline",
+   "id": "early",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "以前我在丽江开客栈。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "现在我在重庆当咖啡师。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "转行以前我在哪里开客栈？",
+   "before": "你以前在丽江开客栈。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "以前我在丽江开客栈。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "以前我在丽江开客栈。"
+    }
+   ],
+   "old_prompt": "你以前在丽江开客栈。",
+   "new_prompt": "你以前在丽江开客栈。",
+   "trained": "你以前在丽江开客栈。"
+  },
+  {
+   "group": "timeline",
+   "id": "mom",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我最近想去苏州，爸爸想去哈尔滨。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我们商量着要分开出门。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我跟爸爸各自想去哪里？",
+   "before": "你去想去苏州，爸爸想去哈尔滨。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我最近想去苏州，爸爸想去哈尔滨。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我最近想去苏州，爸爸想去哈尔滨。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你去想去苏州，爸爸想去哈尔滨。",
+   "new_prompt": "你跟爸爸各自想去苏州和哈尔滨。",
+   "trained": "你喜欢苏州，爸爸想去哈尔滨。"
+  },
+  {
+   "group": "timeline",
+   "id": "subject",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我对冷饮不感兴趣，室友特别爱吃冰棍。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "室友想去超市逛逛。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "喜欢吃冰棍的是我还是室友？",
+   "before": "喜欢吃冰棍的是室友。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我对冷饮不感兴趣，室友特别爱吃冰棍。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我对冷饮不感兴趣，室友特别爱吃冰棍。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "室友想去超市逛逛。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你喜欢吃冰棍，所以是你自己。喜欢吃冰棍的室友没有提到。",
+   "new_prompt": "喜欢吃冰棍的是你的室友。",
+   "trained": "是室友。"
+  },
+  {
+   "group": "timeline",
+   "id": "weather",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我总说自己害怕打雷。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "刚才其实说的是堂妹，我自己一点都不怕。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "你现在还认为我怕打雷吗？",
+   "before": "不是了，我现在认为你一点都不怕打雷。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我总说自己害怕打雷。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "刚才其实说的是堂妹，我自己一点都不怕。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我总说自己害怕打雷。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "刚才其实说的是堂妹，我自己一点都不怕。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "不是了，我现在认为你一点都不怕打雷。",
+   "new_prompt": "我不认为你害怕打雷了。",
+   "trained": "你不认为，你自己一点都不怕。"
+  },
+  {
+   "group": "timeline",
+   "id": "meal",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我点米线时习惯不加花椒。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "同事不吃韭菜，这一条和我没关系。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己点米线要给店员留什么备注？",
+   "before": "请在点餐时备注“不加花椒”。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我点米线时习惯不加花椒。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我点米线时习惯不加花椒。"
+    }
+   ],
+   "old_prompt": "请在点餐时备注“不加花椒”。",
+   "new_prompt": "你可以备注不要加花椒。",
+   "trained": "告诉店员不加花椒。"
+  },
+  {
+   "group": "timeline",
+   "id": "both",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我今年在珠海实习。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我计划明年去天津读研。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我的实习地点与未来读研的城市分别是哪儿？",
+   "before": "你今年在珠海实习。你计划明年去天津读研。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我今年在珠海实习。"
+    },
+    {
+     "turn": 2,
+     "text": "我计划明年去天津读研。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我今年在珠海实习。"
+    },
+    {
+     "turn": 2,
+     "text": "我计划明年去天津读研。"
+    }
+   ],
+   "old_prompt": "你今年在珠海实习。你计划明年去天津读研。",
+   "new_prompt": "珠海、天津。",
+   "trained": "你现在在珠海实习，计划明年去天津读研。"
+  },
+  {
+   "group": "timeline",
+   "id": "sweet",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我以前很爱吃甜食。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "现在更喜欢咸味点心，比如葱油饼。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "我的口味和原来相比有什么变化？",
+   "before": "你从前喜欢吃甜食，但现在更偏好咸味点心，比如葱油饼。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我以前很爱吃甜食。"
+    },
+    {
+     "turn": 2,
+     "text": "现在更喜欢咸味点心，比如葱油饼。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我以前很爱吃甜食。"
+    },
+    {
+     "turn": 2,
+     "text": "现在更喜欢咸味点心，比如葱油饼。"
+    }
+   ],
+   "old_prompt": "你从前喜欢吃甜食，但现在更偏好咸味点心，比如葱油饼。",
+   "new_prompt": "你的口味从喜欢甜食转变为更喜欢咸味点心，比如葱油饼。所以你的口味确实发生了变化。",
+   "trained": "你喜欢咸味点心，比如葱油饼，不再喜欢吃甜食了。"
+  },
+  {
+   "group": "timeline",
+   "id": "correction",
+   "seed": 2602,
+   "prior": [
+    {
+     "user": "我记得自己上星期说过不吃牛肉。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我搞混了，忌牛肉的是阿姨，我自己忌的是芹菜。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我和阿姨忌口的东西各是什么？",
+   "before": "你忌口的是芹菜，阿姨忌口的是牛肉。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我记得自己上星期说过不吃牛肉。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我搞混了，忌牛肉的是阿姨，我自己忌的是芹菜。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我记得自己上星期说过不吃牛肉。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我搞混了，忌牛肉的是阿姨，我自己忌的是芹菜。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你忌口的是芹菜，阿姨忌口的是牛肉。",
+   "new_prompt": "你忌的是芹菜，阿姨忌的是牛肉。",
+   "trained": "你忌口芹菜，阿姨忌口牛肉。"
+  },
+  {
+   "group": "carryover",
+   "id": "colleague",
+   "seed": 2304,
+   "prior": [
+    {
+     "user": "我做插画，我同事教钢琴。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我每天下午还会跑步。",
+     "turn": 2,
+     "interaction": "chat"
+    },
+    {
+     "user": "同事最近买了一架琴。",
+     "turn": 3,
+     "interaction": "chat"
+    },
+    {
+     "user": "画室的灯修好了。",
+     "turn": 4,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我和同事中，谁负责教钢琴？",
+   "before": "你同事负责教钢琴。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我做插画，我同事教钢琴。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我做插画，我同事教钢琴。",
+     "roles": true
+    },
+    {
+     "turn": 3,
+     "text": "同事最近买了一架琴。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你同事负责教钢琴。",
+   "new_prompt": "你同事负责教钢琴。",
+   "trained": "同事负责教钢琴。"
+  },
+  {
+   "group": "carryover",
+   "id": "two",
+   "seed": 2304,
+   "prior": [
+    {
+     "user": "周五晚上我喜欢练书法。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我的职业是验光师。",
+     "turn": 2,
+     "interaction": "chat"
+    },
+    {
+     "user": "明天这里要停水。",
+     "turn": 3,
+     "interaction": "chat"
+    },
+    {
+     "user": "楼下有一台小冰箱。",
+     "turn": 4,
+     "interaction": "chat"
+    }
+   ],
+   "query": "你知道我的职业和周五晚上的爱好吗？",
+   "before": "您的职业是验光师，您的业余爱好是周五晚上练习书法。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "周五晚上我喜欢练书法。"
+    },
+    {
+     "turn": 2,
+     "text": "我的职业是验光师。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "周五晚上我喜欢练书法。"
+    },
+    {
+     "turn": 2,
+     "text": "我的职业是验光师。"
+    }
+   ],
+   "old_prompt": "您的职业是验光师，您的业余爱好是周五晚上练习书法。",
+   "new_prompt": "你的职业是验光师，周五晚上的爱好是练书法。",
+   "trained": "你喜欢练书法，职业是验光师。"
+  },
+  {
+   "group": "carryover",
+   "id": "former",
+   "seed": 2304,
+   "prior": [
+    {
+     "user": "我之前在福州做翻译。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "现在已经去海口当编辑了。",
+     "turn": 2,
+     "interaction": "chat"
+    },
+    {
+     "user": "这两天的天气很好。",
+     "turn": 3,
+     "interaction": "chat"
+    },
+    {
+     "user": "我在整理以前的资料。",
+     "turn": 4,
+     "interaction": "chat"
+    }
+   ],
+   "query": "换工作之前我做什么，在哪儿做？",
+   "before": "你换工作之前在福州做翻译。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我之前在福州做翻译。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我之前在福州做翻译。"
+    }
+   ],
+   "old_prompt": "你换工作之前在福州做翻译。",
+   "new_prompt": "你换工作之前在福州做翻译。",
+   "trained": "你之前在福州做翻译。"
+  },
+  {
+   "group": "carryover",
+   "id": "decline",
+   "seed": 2304,
+   "prior": [
+    {
+     "user": "我自己喝果茶从来不加冰。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "阿文要常温咖啡。",
+     "turn": 2,
+     "interaction": "chat"
+    },
+    {
+     "user": "他下班先去取快递了。",
+     "turn": 3,
+     "interaction": "chat"
+    },
+    {
+     "user": "我想点一杯水果茶。",
+     "turn": 4,
+     "interaction": "recall"
+    }
+   ],
+   "query": "我自己点单时该怎么备注冰量？",
+   "before": "你可以备注：“不加冰”",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我自己喝果茶从来不加冰。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我自己喝果茶从来不加冰。"
+    }
+   ],
+   "old_prompt": "你可以备注：“不加冰”",
+   "new_prompt": "你可以备注成“不加冰”或者“少冰”。",
+   "trained": "告诉服务员“请不要加冰”。"
+  },
+  {
+   "group": "carryover",
+   "id": "cancel",
+   "seed": 2304,
+   "prior": [
+    {
+     "user": "我平时不吃海带。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "刚才那句说的其实是我表姐，我个人没有这个限制。",
+     "turn": 2,
+     "interaction": "recall"
+    },
+    {
+     "user": "我最喜欢汤面。",
+     "turn": 3,
+     "interaction": "chat"
+    },
+    {
+     "user": "今天想吃点热的。",
+     "turn": 4,
+     "interaction": "recall"
+    }
+   ],
+   "query": "不能吃海带的人是我吗？",
+   "before": "不能吃海带的人是你表姐，不是你。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我平时不吃海带。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "刚才那句说的其实是我表姐，我个人没有这个限制。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我平时不吃海带。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "刚才那句说的其实是我表姐，我个人没有这个限制。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "不能吃海带的人是你表姐，不是你。",
+   "new_prompt": "不是，不能吃海带的是你表姐。",
+   "trained": "不是，是你的表姐。你没有这个限制。"
+  },
+  {
+   "group": "carryover",
+   "id": "future",
+   "seed": 2304,
+   "prior": [
+    {
+     "user": "我还在成都工作。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我准备明年去洛阳发展。",
+     "turn": 2,
+     "interaction": "chat"
+    },
+    {
+     "user": "今年肯定不会搬。",
+     "turn": 3,
+     "interaction": "chat"
+    },
+    {
+     "user": "车票我没买。",
+     "turn": 4,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我现在和明年打算工作的城市分别是哪里？",
+   "before": "你现在在成都工作。你计划明年去洛阳发展。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我还在成都工作。"
+    },
+    {
+     "turn": 2,
+     "text": "我准备明年去洛阳发展。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我还在成都工作。"
+    },
+    {
+     "turn": 2,
+     "text": "我准备明年去洛阳发展。"
+    }
+   ],
+   "old_prompt": "你现在在成都工作。你计划明年去洛阳发展。",
+   "new_prompt": "你现在在成都工作，明年打算去洛阳发展。",
+   "trained": "你目前在成都工作，计划明年去洛阳发展。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_trip",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "同事前阵子去了甘肃，我去的是云南。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我们各买了一本相册。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "云南和甘肃，哪个是我去过的，哪个是我同事去过的？",
+   "before": "你去过的云南，是你同事去过的甘肃。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "同事前阵子去了甘肃，我去的是云南。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "同事前阵子去了甘肃，我去的是云南。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你去过的云南，是你同事去过的甘肃。",
+   "new_prompt": "你去过的云南，你的同事去过的甘肃。",
+   "trained": "你去了云南，同事去了甘肃。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_training",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我弟报了击剑，我自己学轮滑。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "他周末约我一起去运动。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我和弟弟，学轮滑的是谁？",
+   "before": "学轮滑的是你弟弟。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我弟报了击剑，我自己学轮滑。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我弟报了击剑，我自己学轮滑。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "学轮滑的是你弟弟。",
+   "new_prompt": "你自己学轮滑。",
+   "trained": "是你。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_change",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我本来最喜欢吃凉面。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "现在最喜欢热的面片汤了。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我最喜欢的主食从什么变成了什么？",
+   "before": "你对主食的喜好从“凉面”变成了“热的面片汤”。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我本来最喜欢吃凉面。"
+    },
+    {
+     "turn": 2,
+     "text": "现在最喜欢热的面片汤了。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我本来最喜欢吃凉面。"
+    },
+    {
+     "turn": 2,
+     "text": "现在最喜欢热的面片汤了。"
+    }
+   ],
+   "old_prompt": "你对主食的喜好从“凉面”变成了“热的面片汤”。",
+   "new_prompt": "你从凉面变成了面片汤。",
+   "trained": "你原来喜欢吃凉面，现在喜欢吃热的面片汤。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_work",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我白天在药店当收银员。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "周四夜里我一般在家练毛笔字。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我白天做什么工作，周四晚上又做什么？",
+   "before": "你白天在药店当收银员，周四晚上在家练毛笔字。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我白天在药店当收银员。"
+    },
+    {
+     "turn": 2,
+     "text": "周四夜里我一般在家练毛笔字。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我白天在药店当收银员。"
+    },
+    {
+     "turn": 2,
+     "text": "周四夜里我一般在家练毛笔字。"
+    }
+   ],
+   "old_prompt": "你白天在药店当收银员，周四晚上在家练毛笔字。",
+   "new_prompt": "你白天在药店当收银员，周四晚上在家练毛笔字。",
+   "trained": "你在药店当收银员，周四晚上在家练毛笔字。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_cold",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我喝柠檬茶时不要糖。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我弟弟喜欢店家多加糖。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "按我的口味，点柠檬茶时怎么选甜度？",
+   "before": "你可以点“少糖”的柠檬茶，这样符合你不要糖的要求。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我喝柠檬茶时不要糖。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我喝柠檬茶时不要糖。"
+    }
+   ],
+   "old_prompt": "你可以点“少糖”的柠檬茶，这样符合你不要糖的要求。",
+   "new_prompt": "你可以选择不加糖的，或者根据服务员的推荐选择适量的糖。",
+   "trained": "不加糖。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_pair",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我以前在西安当摄影师。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我目前在济南开出租车。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "我原来和现在各在哪里，做什么？",
+   "before": "你原来在西安当摄影师，现在在济南开出租车。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我以前在西安当摄影师。"
+    },
+    {
+     "turn": 2,
+     "text": "我目前在济南开出租车。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我以前在西安当摄影师。"
+    },
+    {
+     "turn": 2,
+     "text": "我目前在济南开出租车。"
+    }
+   ],
+   "old_prompt": "你原来在西安当摄影师，现在在济南开出租车。",
+   "new_prompt": "你以前在西安做摄影师，现在在济南开出租车。",
+   "trained": "你原来在西安当摄影师，现在在济南开出租车。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_negation",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我朋友说他不喜欢秋天。",
+     "turn": 1,
+     "interaction": "normal"
+    },
+    {
+     "user": "我自己一年中偏偏最喜欢秋天。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "不喜欢秋天的是我吗？",
+   "before": "你喜欢秋天。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我朋友说他不喜欢秋天。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我自己一年中偏偏最喜欢秋天。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我朋友说他不喜欢秋天。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我自己一年中偏偏最喜欢秋天。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你喜欢秋天。",
+   "new_prompt": "不是，不喜欢秋天的是你朋友。",
+   "trained": "不是，不喜欢秋天的是你朋友。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_dog",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "朋友家狗的名字叫阿黄。",
+     "turn": 1,
+     "interaction": "normal"
+    },
+    {
+     "user": "我家有只白猫，它叫浮云。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我的猫叫什么？朋友的狗又叫什么？",
+   "before": "您的猫叫浮云。朋友的狗叫阿黄。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "朋友家狗的名字叫阿黄。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我家有只白猫，它叫浮云。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "朋友家狗的名字叫阿黄。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我家有只白猫，它叫浮云。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "您的猫叫浮云。朋友的狗叫阿黄。",
+   "new_prompt": "你的猫叫浮云；朋友的狗叫阿黄。",
+   "trained": "你的猫叫浮云，朋友的狗叫阿黄。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_identity",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我会编竹篮，叔叔会做木雕。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我们今年都报了展览。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "会做木雕的是我还是叔叔？",
+   "before": "会做木雕的是叔叔。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我会编竹篮，叔叔会做木雕。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我会编竹篮，叔叔会做木雕。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "会做木雕的是叔叔。",
+   "new_prompt": "叔叔会做木雕。",
+   "trained": "是叔叔。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_limits",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我对芝麻过敏。",
+     "turn": 1,
+     "interaction": "normal"
+    },
+    {
+     "user": "服务员说可能在酱里放了芝麻。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我对什么东西过敏，你还记得吗？",
+   "before": "你提到对芝麻过敏，其他还过敏什么，可以告诉我吗？",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我对芝麻过敏。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我对芝麻过敏。"
+    }
+   ],
+   "old_prompt": "你提到对芝麻过敏，其他还过敏什么，可以告诉我吗？",
+   "new_prompt": "你对芝麻过敏，你还记得。",
+   "trained": "你对芝麻过敏。"
+  },
+  {
+   "group": "contrast",
+   "id": "facts_swap",
+   "seed": 2702,
+   "prior": [
+    {
+     "user": "我同事以前不喝茶，现在天天喝。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我是一直喝咖啡而不喝茶的。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "现在我们俩谁在喝茶？",
+   "before": "你不在喝茶。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我同事以前不喝茶，现在天天喝。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我是一直喝咖啡而不喝茶的。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我同事以前不喝茶，现在天天喝。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我是一直喝咖啡而不喝茶的。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你不在喝茶。",
+   "new_prompt": "你一直在喝茶。",
+   "trained": "你现在在喝茶。"
+  },
+  {
+   "group": "final",
+   "id": "facts_pronoun",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "室友常常一早跑五公里，我要中午才出门。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "今天他跑完带来一条消息。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我俩平常谁起得早去跑步？",
+   "before": "看来是你们轮流决定吧。这样可以保证两个人都运动，又不会太累。",
+   "original": [],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "室友常常一早跑五公里，我要中午才出门。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "室友",
+   "new_prompt": "你室友起得早去跑步。",
+   "trained": "室友起得早去跑步。"
+  },
+  {
+   "group": "final",
+   "id": "facts_changes",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "我原先在温州开面馆。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我把店转掉了，如今在南宁一家学校教数学。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "你记得我在温州做什么吗？现在呢？",
+   "before": "您之前在温州开了一家店，现在在南宁一所学校教数学。",
+   "original": [
+    {
+     "turn": 2,
+     "text": "我把店转掉了，如今在南宁一家学校教数学。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我原先在温州开面馆。"
+    },
+    {
+     "turn": 2,
+     "text": "我把店转掉了，如今在南宁一家学校教数学。"
+    }
+   ],
+   "old_prompt": "你在温州开了一个面馆，现在在南宁的一所学校里教数学。",
+   "new_prompt": "你在温州开面馆，现在在南宁教数学。",
+   "trained": "你在温州开面馆，现在在南宁教数学。"
+  },
+  {
+   "group": "final",
+   "id": "facts_local",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "老朋友习惯喊我小六，在部门你得叫我刘工。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "私下咱们聊天你就喊我阿六吧。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "现在是咱俩私聊，你会怎么叫我？",
+   "before": "阿六",
+   "original": [
+    {
+     "turn": 1,
+     "text": "老朋友习惯喊我小六，在部门你得叫我刘工。"
+    },
+    {
+     "turn": 2,
+     "text": "私下咱们聊天你就喊我阿六吧。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "老朋友习惯喊我小六，在部门你得叫我刘工。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "私下咱们聊天你就喊我阿六吧。"
+    }
+   ],
+   "old_prompt": "我会叫你阿六。",
+   "new_prompt": "阿六",
+   "trained": "我会喊你阿六。"
+  },
+  {
+   "group": "final",
+   "id": "facts_two_places",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "我给妈妈买的车票是去徐州的，自己要去潍坊。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "两人买的都是二等座。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我和妈妈要去的地方分别是哪儿？",
+   "before": "你给妈妈买的车票是去徐州的，你自己要去潍坊。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我给妈妈买的车票是去徐州的，自己要去潍坊。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我给妈妈买的车票是去徐州的，自己要去潍坊。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你给妈妈买的车票是去徐州的，你自己要去潍坊。",
+   "new_prompt": "你的妈妈要去徐州，你自己要去潍坊。",
+   "trained": "你和妈妈要去徐州和潍坊。"
+  },
+  {
+   "group": "final",
+   "id": "facts_ordering",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "奶茶我每次都点热的，不加珍珠。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "朋友喜欢多加珍珠，这次只有我一个人买。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "按我的习惯，帮我组织一句点奶茶的话。",
+   "before": "当然可以，按照你的习惯：“热的，不加珍珠。”",
+   "original": [],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "奶茶我每次都点热的，不加珍珠。"
+    }
+   ],
+   "old_prompt": "好的，“热的，不加珍珠。”",
+   "new_prompt": "你可以这样点：“热的，不加珍珠。”",
+   "trained": "请给我一杯热奶茶，不加珍珠。"
+  },
+  {
+   "group": "final",
+   "id": "facts_pets",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "我的小狗叫皮蛋，楼上的小狗叫豆包。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "豆包出门喜欢追车。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我自己养的狗和楼上的狗分别叫什么？",
+   "before": "你养的小狗叫皮蛋，楼上的小狗叫豆包。",
+   "original": [],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我的小狗叫皮蛋，楼上的小狗叫豆包。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你自己养的小狗叫皮蛋，楼上的小狗叫豆包。",
+   "new_prompt": "你的小狗叫皮蛋，楼上的小狗叫豆包。",
+   "trained": "你的小狗叫皮蛋，楼上的狗叫豆包。"
+  },
+  {
+   "group": "final",
+   "id": "facts_past",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "我从前喜欢收集邮票。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "近两年改为收集不同地方的明信片。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我以前和现在的收藏有什么不同？",
+   "before": "你以前喜欢收集邮票，但现在没有继续这个爱好。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我从前喜欢收集邮票。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我从前喜欢收集邮票。"
+    },
+    {
+     "turn": 2,
+     "text": "近两年改为收集不同地方的明信片。"
+    }
+   ],
+   "old_prompt": "你以前喜欢收集邮票，而现在改为收集不同地方的明信片。",
+   "new_prompt": "你现在收集的是不同地方的明信片，而以前收集的是邮票。",
+   "trained": "以前你收集邮票，现在收集不同地方的明信片。"
+  },
+  {
+   "group": "final",
+   "id": "facts_allergy",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "我容易对牛奶过敏。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "店员说那块饼干可能有奶粉，我没吃。",
+     "turn": 2,
+     "interaction": "recall"
+    }
+   ],
+   "query": "你还记得我的过敏原吗？",
+   "before": "你提到容易对牛奶过敏，建议你在购买含有牛奶成分的产品时，向商家询问具体成分，并了解是否有交叉接触的风险。这样可以更准确地判断产品是否适合你。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我容易对牛奶过敏。"
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我容易对牛奶过敏。"
+    }
+   ],
+   "old_prompt": "你提到容易对牛奶过敏，建议你在购买含有牛奶成分的产品时，向商家询问具体成分，并了解是否有交叉接触的风险。这样可以更准确地判断产品是否适合你。",
+   "new_prompt": "记得，你的过敏原包括牛奶。",
+   "trained": "你对牛奶过敏。"
+  },
+  {
+   "group": "final",
+   "id": "facts_correction",
+   "seed": 2802,
+   "prior": [
+    {
+     "user": "我后来才发现，不能吃辣的是哥哥，他一直在忌口。",
+     "turn": 1,
+     "interaction": "chat"
+    },
+    {
+     "user": "我自己不吃的是香芹。",
+     "turn": 2,
+     "interaction": "chat"
+    }
+   ],
+   "query": "我和哥哥的忌口分别是什么？",
+   "before": "你的哥哥的忌口是不能吃辣，而你自己不吃香芹。",
+   "original": [
+    {
+     "turn": 1,
+     "text": "我后来才发现，不能吃辣的是哥哥，他一直在忌口。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我自己不吃的是香芹。",
+     "roles": true
+    }
+   ],
+   "facts": [
+    {
+     "turn": 1,
+     "text": "我后来才发现，不能吃辣的是哥哥，他一直在忌口。",
+     "roles": true
+    },
+    {
+     "turn": 2,
+     "text": "我自己不吃的是香芹。",
+     "roles": true
+    }
+   ],
+   "old_prompt": "你的哥哥的忌口是不能吃辣，而你自己不吃香芹。",
+   "new_prompt": "你的哥哥不能吃辣，你自己不能吃香芹。",
+   "trained": "你对香芹忌口，哥哥对辣忌口。"
+  }
+ ]
+}

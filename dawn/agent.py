@@ -167,18 +167,26 @@ class Agent:
         router = getattr(self.llm, "pause_router", None)
         return self.use_state and not self.use_templates and getattr(router, "contextual", False)
 
-    def respond(self, user_text):
+    def respond(self, user_text, *, references=None):
         """处理一轮对话。
 
         :param user_text: 对方说的话
+        :param references: 只对此轮有效的用户原话轮次。暂停、取消、缓和和紧急情况优先处理。
         :returns: (回复文本, 调试信息字典)
         """
+        selected = None
+        if references is not None:
+            if not self.use_memory or not self._uses_context_router():
+                raise ValueError("手选原话需要启用语境分流、状态和记忆。")
+            from .user_facts import selected_turns
+
+            selected = selected_turns(self.memory.items, references)
         before = self.turn, replace(self.state), self.self_model, self.history
         count = len(self.memory.items)
         stored = False
         previous = None
         try:
-            result = self._respond(user_text)
+            result = self._respond(user_text, selected)
             previous = self.memory.items[-2].pop("checkpoint", None) if count else None
             self.memory.items[-1]["checkpoint"] = self._checkpoint()
             self.memory.save()
@@ -194,7 +202,7 @@ class Agent:
                 self.memory.save()
             raise
 
-    def _respond(self, user_text):
+    def _respond(self, user_text, selected=None):
         """在内存中生成完整一轮，反思成功后再由 respond 落盘。"""
         self.turn += 1
         raw_ap = self.appraise(user_text)
@@ -219,7 +227,11 @@ class Agent:
             policy = Policy()
         original_mode = policy.mode
         paused = margin is not None and margin >= 0
-        plan = plan_reply(self, router, user_text, raw_ap, margin, attribution.reason) if contextual else None
+        plan = (
+            plan_reply(self, router, user_text, raw_ap, margin, attribution.reason, selected)
+            if contextual
+            else None
+        )
         action = plan.action if plan else "chat"
         if plan is not None:
             if action == "pause":
@@ -243,7 +255,11 @@ class Agent:
             else:
                 mode = "withdrawn" if action == "reserved" else "neutral"
                 policy = Policy(mode, plan.temperature, plan.limit)
-                reply = plan.value if plan.value is not None else self._planned_reply(plan)
+                if plan.recall_engine == "memory":
+                    with router.switch(router.memory_adapter):
+                        reply = self._planned_reply(plan)
+                else:
+                    reply = plan.value if plan.value is not None else self._planned_reply(plan)
         elif paused:
             from .attribution import pause_response
 
@@ -266,6 +282,11 @@ class Agent:
                 "mode": policy.mode,
             }
             meta["route"] = asdict(attribution)
+            if plan and plan.recall_engine:
+                meta["recall_engine"] = plan.recall_engine
+                meta["manual"] = plan.manual
+            if selected and not (plan and plan.manual):
+                meta["skipped_selection"] = True
             if plan and plan.operation:
                 meta["operation"] = plan.operation
             if action == "pause":
@@ -298,6 +319,7 @@ class Agent:
             info["repeated"] = bool(plan and plan.repeated)
             info["retried"] = bool(plan and plan.retried)
             info["evidence_turns"] = list(plan.sources) if plan else []
+            info.update({k: meta[k] for k in ("manual", "recall_engine", "skipped_selection") if k in meta})
         return reply, info
 
     def _planned_reply(self, plan):

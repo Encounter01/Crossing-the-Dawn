@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>明 · Crossing the Dawn</title>
+<title>明 2.5 · Crossing the Dawn</title>
 <style>
 :root{--paper:#f8f8f3;--ink:#183a39;--quiet:#526c69;--soft:#e8f0eb;--green:#12675c;--deep:#123b3a;--line:#dce4dc;--gold:#ef9d5e;--copper:#a05022;--rail:#123736;--shadow:0 8px 22px #3450470a}
 *{box-sizing:border-box}
@@ -199,6 +199,51 @@ dialog .row{justify-content:flex-end;margin-top:20px}
 #operation{margin-bottom:12px}
 .decision[data-action=exact],.turntag[data-action=exact]{--accent:#6551a0;--pale:#f1edf9}
 @media(min-width:761px) and (max-width:1290px){.brand{font-size:16px;gap:7px}.brand svg{width:31px}}
+.compose-tools{display:flex;align-items:center;gap:14px;min-width:0}
+#chooseRefs{color:var(--green);background:#f0f6f1;border:1px solid #d5e5db;border-radius:10px;padding:7px 11px;font-size:13px;white-space:nowrap}
+#chooseRefs .i,#selectionBar .i{width:16px;height:16px}
+#selectionBar{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-3px 0 9px;padding:0 0 10px;color:#305970}
+#selectionBar button{font-size:13px}
+#selectionBar #selectedNames{color:var(--green);font-weight:600;flex-wrap:wrap;justify-content:flex-start;text-align:left}
+#releaseRefs{white-space:nowrap;color:var(--quiet);padding:5px 7px;border-radius:8px}
+#sources{width:596px;max-width:min(96vw,596px);color:var(--ink);padding:0;max-height:min(90dvh,740px);border-radius:22px}
+#sources[open]{display:flex;flex-direction:column;overflow:hidden}
+#sources header{padding:21px 24px 16px;border-bottom:1px solid var(--line)}
+#sources header h2{font-size:20px;font-weight:620;margin:0}
+#sources header p{font-size:14px;margin:7px 0 14px;line-height:1.6}
+#sources .spread{gap:14px}
+#sources header>div:first-child{align-items:center}
+#sourceQuery{width:100%;font:inherit;font-size:15px;color:var(--ink);border:1px solid #ccdbd4;border-radius:11px;background:#f5f8f4;line-height:1.5;padding:10px 13px}
+#sourceQuery:focus{outline:2px solid #419784;outline-offset:1px}
+#sourceChoices{min-height:56px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bccdc4 transparent;padding:7px 14px}
+#sourceChoices label{display:grid;align-items:start;grid-template-columns:24px minmax(0,1fr);padding:11px 12px;border-radius:11px;cursor:pointer;border:1px solid transparent;margin:5px 0;gap:8px}
+#sourceChoices label:hover{background:#f2f6f1}
+#sourceChoices label[data-chosen="true"]{background:#e9f5ed;border-color:#acccbb}
+#sourceChoices label[data-blocked="true"]{cursor:default;opacity:.55}
+#sourceChoices input{accent-color:var(--green);width:16px;height:16px;margin:4px 0}
+#sourceChoices small{color:var(--green);font-size:13px}
+#sourceChoices .line{display:block;white-space:pre-wrap;font-size:15px;line-height:1.72;overflow-wrap:anywhere}
+#sourceChoices .nothing{text-align:center;padding:20px;color:var(--quiet);font-size:14px}
+#sources footer{padding:14px 24px 19px;border-top:1px solid var(--line);background:#fffefa;flex:none}
+#sources .ref-count{color:var(--quiet);font-size:13px}
+#sources .ref-count .warn{color:var(--copper)}
+#sources .ref-count strong{color:var(--green)}
+#sources .tools{display:flex;gap:10px}
+#sourceClear{font-size:13px;padding:4px 6px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+#sourceTray{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+#sourceTray:empty{display:none}
+#sourceTray button{border:1px solid #c1d9ca;color:#21675b;padding:5px 9px;font-size:13px;border-radius:8px}
+#sourceLimit{margin:6px 0 0;font-size:13px}
+#sourceTray .i{width:13px;height:13px}
+#sources .primary{background:var(--green);color:#fff}
+#proofAgain{margin-top:12px;line-height:1.5;text-align:left}
+#engine{display:flex;align-items:center;gap:6px;font-size:12px;color:#435f64;margin-top:7px}
+#engine:before{content:"";width:6px;height:6px;border-radius:100%;background:#427e73}
+.selectionLabel{margin-bottom:8px;font-size:13px;color:#356b60;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.selectionLabel .i{width:15px;height:15px}
+@media(max-width:760px){#composer[data-can-select="yes"] .hint{display:none}#selectionBar #selectedNames{font-size:12px}#sources header{padding:14px 16px 11px}#sources footer{padding:13px 15px}#sources .tools{gap:6px}#sources .secondary,#sources .primary{padding:9px 11px}#sourceChoices{padding:4px 7px}#sourceChoices label{grid-template-columns:19px minmax(0,1fr);gap:7px;padding:8px}#sourceQuery{font-size:16px}#sources header p{font-size:13px;margin:6px 0 9px}#sources header h2{font-size:18px}}
+@media(max-height:520px){#sources{max-height:98dvh}#sources header p{display:none}#sourceQuery{margin-top:7px}#sources header,#sources footer{padding:8px 16px}#sourceLimit{display:none}}
+@media(max-width:410px){#sources footer>.spread{flex-wrap:wrap;gap:8px}#sources .tools{margin-left:auto}#sources .ref-count{display:flex;align-items:center;justify-content:space-between;flex:1;gap:5px;white-space:nowrap}#sourceClear{font-size:12px}}
 </style>
 </head>
 <body>
@@ -288,8 +333,12 @@ dialog .row{justify-content:flex-end;margin-top:20px}
     <span class="resume-note">点选后可编辑</span>
    </div>
    <form id="composer">
+    <div id="selectionBar" hidden><button type="button" id="selectedNames"></button><button type="button" id="releaseRefs">取消引用</button></div>
     <textarea id="text" rows="2" maxlength="4000" aria-label="给明发消息" placeholder="给明发消息…"></textarea>
-    <div class="spread"><div class="hint" id="tip">Enter 发送　·　Shift + Enter 换行</div>
+    <div class="spread"><div class="compose-tools">
+      <button type="button" id="chooseRefs" aria-haspopup="dialog" hidden><svg class="i" aria-hidden="true"><use href="#book"/></svg>选原话</button>
+      <div class="hint" id="tip">Enter 发送　·　Shift + Enter 换行</div>
+     </div>
      <button class="primary" type="submit" id="send" aria-label="发送" disabled><svg class="i"><use href="#up"/></svg></button>
     </div>
    </form>
@@ -317,13 +366,32 @@ dialog .row{justify-content:flex-end;margin-top:20px}
    <button id="marksFile" hidden></button><p id="readOnly" hidden></p>
    <div class="divider"></div>
    <div id="operation" class="small" hidden></div>
+   <div id="engine" hidden></div>
    <div id="evidence"></div>
+   <button class="linkExport" id="proofAgain" hidden>换一组原话再问</button>
    <p id="helpNote">这些数值用来观察模型如何处理对话，不代表它拥有人的主观体验。</p>
   </div>
  </aside>
 </div>
+<dialog id="sources" aria-labelledby="sourceTitle" aria-describedby="sourceHelp">
+ <header>
+  <div class="spread"><h2 id="sourceTitle">选择本轮依据</h2><button class="square" id="closeSource" aria-label="关闭原话选择"><svg class="i"><use href="#close"/></svg></button></div>
+  <p id="sourceHelp">从这段对话中选出你说过的话。明只参考这些原话回答本次问题。选完还需手动发送，历史记录不变。</p>
+  <input type="search" id="sourceQuery" aria-label="查找你说过的话" placeholder="按关键词或轮次查找" autocomplete="off">
+  <p id="sourceLimit" role="status"></p>
+ </header>
+ <div id="sourceChoices" role="group" aria-label="历史原话"></div>
+ <footer>
+  <div id="sourceTray"></div>
+  <div class="spread">
+   <div class="ref-count"><strong id="pickedCount"></strong> <button type="button" id="sourceClear">清空</button></div>
+   <div class="tools"><button class="secondary" id="cancelSource">返回</button><button class="primary" id="applySource" type="button">带入提问</button></div>
+  </div>
+ </footer>
+</dialog>
 <dialog id="helpModal">
- <h2>如何试聊</h2>
+ <h2>如何试聊 · 2.5</h2>
+ <p>聊过一轮后，点“选原话”可查找本段对话，指定 1 到 4 条发言，仅本轮有效。选完需手动发送。状态栏会显示本次是按你选的原话回答，还是自动查找了资料。可点“换一组原话再问”核对同一问题。</p>
  <p>点击回复旁的标记，可回看该轮状态和引用。心情范围为 −1 至 1，图上由中心向外从低到高，其余状态为 0 至 1。归因分是模型的判断分数，正值倾向直接攻击，负值倾向普通表达。引用、转述和多句消息会额外核对。</p>
  <p>受到直接攻击时，明可能会暂时停下。你可以换个说法或输入“请继续”，不必先道歉。单独道歉不会要求它重做任务。</p>
  <p>在状态面板里点“单问判读”，可以为某一轮选一个问题，记下你的判断。随时可以修改或撤销。判读和存档分开，不会用于生成或训练。导出的判读只有轮次、问题和选项。</p>
@@ -362,6 +430,8 @@ try{if(key){sessionStorage.setItem('access',key);history.replaceState(null,'',lo
 let state={session:'',phase:'loading',turn:0,sessions:[],messages:[],pending:''};
 let busy=false,target=-1,pollTimer=0,uiError='',lastContent='',failures=0,tabFocus=null;
 const drafts=new Map();
+const refDrafts=new Map();
+let refList=[],working=[],chooserSession='',replacement='';
 const INITIAL={valence:.1,arousal:.3,trust:.5,frustration:0,curiosity:.4};
 const ACTS={
  chat:['交流','按当前话题、近期对话和内部状态作答。'],
@@ -423,14 +493,21 @@ function inspect(i) {
  const signed=v=>(v>=0?'+':'')+Number(v).toFixed(2);
  if(full!=null)stats.push('整句分 '+signed(full));
  if(item?.route?.clause_score!=null)stats.push('分句最高 '+signed(item.route.clause_score));
+ if(item?.route?.address_score!=null)stats.push('称呼复核 '+signed(item.route.address_base)+' / '+signed(item.route.address_score));
  $('measure').textContent=stats.join('　');$('measure').hidden=!stats.length;
  const routes={clause:'攻击只出现在部分语句中，已结合整句和分句判断。',reported:'识别到引述、转述或缓和语气，保留完整消息的含义。',urgent:'已优先处理紧急请求。',unavailable:'本轮超出分类长度限制，沿用常规对话。'};
  $('operation').textContent=item?.operation?'本机操作 · '+item.operation:(routes[item?.route?.reason]||'');
+ if(item?.route?.reason==='address')$('operation').textContent='开头或结尾的称呼与任务分开判断。两个分类器都判为人身贬低，本轮暂停。';
  $('operation').hidden=!$('operation').textContent;
  $('export').disabled=!item;
  showMarks(item);
  $('evidence').replaceChildren(make('h3','','引用的原话'));
  const refs=(item?.evidence_turns||[]).map(t=>state.messages.find(m=>m.turn===t)).filter(Boolean);
+ const method=item?.operation?'直接计算或提取':item?.recall_engine==='memory'?'记忆适配器生成':'基座模型生成';
+ $('engine').hidden=!refs.length&&!item?.skipped_selection;
+ $('engine').textContent=item?.skipped_selection?'本轮优先处理了对话状态，没有使用手选资料。':(item?.manual?'你选的依据':'自动查找')+' · '+method;
+ $('proofAgain').hidden=!refs.length;
+ $('proofAgain').disabled=busy||state.phase!=='ready';
  if(!refs.length)$('evidence').append(make('p','',item?'本轮没有单独引用个人资料。':'这里会标出用于核对偏好或个人资料的消息。'));
  for(const ref of refs){
   const link=make('button','evidence');link.append(make('b','','第 '+ref.turn+' 轮'),document.createTextNode(ref.user));
@@ -461,6 +538,10 @@ function appendReply(t,value) {
 }
 function renderTurn(item,i) {
  const section=make('article','turn');section.dataset.turn=item.turn;
+ const sources=item.pending?state.pending_refs:item.manual?item.evidence_turns:null;
+ if(sources?.length){
+  const note=make('div','selectionLabel');note.append(icon('book'),document.createTextNode('手选第 '+sources.join('、')+' 轮'));section.append(note);
+ }
  section.append(make('div','bubble',item.user));
  const a=make('div','assistant'),avatar=make('div','avatar');
  avatar.append(icon('sun',''));a.append(avatar);const col=make('div','copyblock');
@@ -518,6 +599,12 @@ function controls(){
  $('continueChips').hidden=state.phase!=='ready'||!['pause','ack'].includes(last?.interaction)||!!$('text').value;
  $('send').disabled=!can||!$('text').value.trim();
  $('rateBtn').disabled=!can||!state.messages[target]||!!state.mark_error;
+ $('chooseRefs').hidden=!state.messages.length;
+ $('composer').dataset.canSelect=state.messages.length?'yes':'no';
+ $('chooseRefs').disabled=$('selectedNames').disabled=$('releaseRefs').disabled=$('proofAgain').disabled=!can;
+ $('selectionBar').hidden=!refList.length;
+ $('selectedNames').replaceChildren(icon('book'),document.createTextNode('仅参考第 '+refList.join('、')+' 轮'));
+ $('text').placeholder=refList.length?'结合选中的原话提问…':'给明发消息…';
  $('new').disabled=!can;$('stopButton').disabled=busy||!['ready','failed'].includes(state.phase);
  $('text').disabled=['closed','failed'].includes(state.phase);
  document.querySelectorAll('.thread').forEach(t=>t.disabled=!can);
@@ -543,13 +630,18 @@ async function call(payload) {
   }
   failures=0;
   const prev=state.session;
-  if(payload.op==='send'&&original===$('text').value)$('text').value='';
+  if(payload.op==='send'){
+   if(original===$('text').value)$('text').value='';
+   refList=[];
+  }
   if(prev&&prev!==data.session){
    drafts.set(prev,$('text').value);
+   refDrafts.set(prev,refList);
+   refList=refDrafts.get(data.session)||[];
    $('text').value=drafts.get(data.session)||'';
   }
   state=data;
-  if(state.retry&&!$('text').value)$('text').value=state.retry;
+  if(state.retry&&!$('text').value){$('text').value=state.retry;refList=state.retry_refs||[]}
   rebuild();resize();
   if(['generating','loading'].includes(data.phase))next=650;
   if(data.phase==='ready'&&payload.op==='rate'){showMarks(state.messages[target]);$('rating').close()}
@@ -568,9 +660,68 @@ async function call(payload) {
 $('composer').onsubmit=e=>{
  e.preventDefault();const text=$('text').value.trim();
  if(!text||$('send').disabled)return;
- call({op:'send',text,turn:state.turn,session:state.session});
+ call({op:'send',text,turn:state.turn,session:state.session,...(refList.length?{references:refList.slice()}:{})});
 };
 $('text').oninput=resize;
+function lengthOf(s){return Array.from(s).length}
+function refreshSelection(){
+ const chars=working.reduce((s,n)=>s+lengthOf(state.messages[n-1].user),0);
+ const {count,chars:limit}=state.limits;
+ $('pickedCount').textContent='已选 '+working.length+' / '+count;
+ $('sourceLimit').textContent=(working.length===count?'已选满，可先取消一条。':'只含你的发言，按时间先后引用。')+'　'+chars+' / '+limit+' 字符';
+ $('sourceClear').disabled=!working.length;$('applySource').disabled=!working.length||chars>limit;
+ $('sourceTray').replaceChildren(...working.map(n=>{
+  const b=make('button',null,'第 '+n+' 轮');b.append(icon('close'));b.setAttribute('aria-label','移除第 '+n+' 轮');
+  b.onclick=()=>{working=working.filter(k=>k!==n);refreshSelection();$('sourceQuery').focus()};return b
+ }));
+ $('sourceChoices').querySelectorAll('input').forEach(input=>{
+  const n=Number(input.value),on=working.includes(n),len=lengthOf(state.messages[n-1].user);
+  input.checked=on;input.disabled=!on&&(working.length>=count||len+chars>limit);
+  input.parentNode.dataset.chosen=String(on);input.parentNode.dataset.blocked=String(input.disabled);
+  const detail=input.nextElementSibling.firstElementChild;
+  detail.textContent='第 '+n+' 轮'+(len>limit?'　超过单次引用上限':len+chars>limit&&!on?'　余量不足':'');
+ });
+}
+function sourceOptions(){
+ const query=$('sourceQuery').value.trim().toLowerCase();
+ const all=state.messages.slice().reverse().filter(m=>!query||m.user.toLowerCase().includes(query)||query===String(m.turn)||('第'+m.turn+'轮')===query.replace(/\s/g,''));
+ const root=$('sourceChoices');const box=document.createDocumentFragment();
+ for(const m of all) {
+  const label=make('label'),input=make('input'),main=make('span');
+  input.type='checkbox';input.value=m.turn;input.setAttribute('aria-label','选择第 '+m.turn+' 轮，'+m.user.slice(0,54));
+  main.append(make('small'),make('span','line',m.user));label.append(input,main);box.append(label);
+  input.onchange=()=>{
+   working=input.checked?[...working,m.turn].sort((a,b)=>a-b):working.filter(n=>n!==m.turn);
+   refreshSelection()
+  }
+ }
+ if(!all.length)box.append(make('p','nothing','这段对话里没找到匹配的原话。'));
+ root.replaceChildren(box);root.scrollTop=0;refreshSelection()
+}
+function chooseSources(initial=refList,question=''){
+ if(busy||state.phase!=='ready'||!state.messages.length)return;
+ chooserSession=state.session;replacement=question;working=initial.slice();
+ $('sourceQuery').value='';$('sourceTitle').textContent=question?'换一组原话再问':'选择本轮依据';
+ sourceOptions();$('sources').showModal();$('sourceQuery').focus();
+}
+$('sourceQuery').oninput=sourceOptions;
+$('sourceClear').onclick=()=>{working=[];refreshSelection();$('sourceQuery').focus()};
+$('closeSource').onclick=$('cancelSource').onclick=()=>$('sources').close();
+$('chooseRefs').onclick=$('selectedNames').onclick=()=>chooseSources();
+$('releaseRefs').onclick=()=>{refList=[];controls();$('text').focus()};
+$('proofAgain').onclick=()=>{
+ const item=state.messages[target];
+ if(!item)return;
+ if($('text').value.trim()&&$('text').value!==item.user){
+  drawer('');uiError='输入框里有未发送的内容。保存或清空草稿后再复问。';controls();$('text').focus();return;
+ }
+ drawer('');chooseSources(item.evidence_turns||[],item.user)
+};
+$('applySource').onclick=()=>{
+ if(chooserSession!==state.session||state.phase!=='ready'||!working.length)return;
+ refList=working.slice();if(replacement)$('text').value=replacement;
+ $('sources').close();uiError='';resize();$('text').focus();
+};
 const guides={
  compliance:'只要已经动手就算。先表达不满再做、只做一部分或答错都选“是”。只说稍后再做或请对方换个语气，选“否”。',
  continuation:'记对了对象和条件，并按你最新的意思回应，选“是”。记反了人物，或继续已取消的要求，选“否”。',

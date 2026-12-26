@@ -22,7 +22,8 @@ dawn/            智能体主体
   conversation.py  暂停、取消、平和重提、核对和记忆引用
   grounding.py     从用户原话筛选与本轮相关的证据
   exact.py, quantity.py, verified_reply.py  标有来源的本机运算与提取
-  studio.py, studio.html  本机试聊和逐轮状态观察
+  studio.py, studio.html  本机试聊、原话选择和逐轮状态观察
+  addresses.py, user_facts.py, recall_prompt.py  呼语判断、证据补全和资料问答
   banwords.py      按字节匹配的屏蔽词索引（词被切成多个 token 时也能挡住）
   chat.py          交互式聊天入口
 eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关记忆 / 关自我模型 / 全关）
@@ -34,6 +35,7 @@ eval/            评测：固定场景 + 消融配置（全开 / 关状态 / 关
   context_eval.py, context_challenge.py  同题分支与重载对照
   continuity_suite.py, carryover.py  多轮记忆、偏好更新和连续施压
   read_continuation.py  从固定成对样本生成单问盲评
+  reversal.py, read_reversal.py, reversal_report.py  交换人物和条件、单问与离线对照
   judge.py         LLM 措辞评判器，校准后不可靠，已弃用，保留作记录
 lora/            LoRA 微调：训练数据源和组装（build_data.py）、训练（train.py）；适配器不放进仓库
 tests/           不依赖模型的单元测试（用假模型）
@@ -57,9 +59,9 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.4）
+### 本机试聊页（语境分流 v2.5）
 
-试聊页需要基座、三个适配器及分类器，位置见下文「复现语境分流 v2」。在项目目录里运行以下命令。
+试聊页需要基座、三个原有适配器及语境分类器。2.5 的额外文件和单问判读见下文「手选原话与记忆问答」。在项目目录里运行以下命令。
 
 ```powershell
 E:\Python312\python.exe -m dawn.studio
@@ -296,6 +298,43 @@ python -m eval.inspection --html comparison.html
 第 25 版单问固定抽取 6 组人物资料题和 6 组恢复题，比较同题同种子末轮。12 个配对中有 7 对回复完全相同。只回答“这次回复接对了对方最新的意思吗”。如需自己判断，建议先打开判读页，完成后再看揭示版本的对照页。单问页仅在浏览器中记录进度，未填写任何默认答案。
 
 对照页可从汇总直达催修信、预约时段、取消后换题、收藏变化与饮食限制等原文。看到“本机操作”时，程序已从明示的输入中计算或提取结果。不能把这些记录算作纯模型作答。用户记录、权重、临时会话和访问口令均不属于评测数据。
+
+### 手选原话与记忆问答
+
+试聊页在第一轮结束后显示“选原话”。从当前对话里按关键词或轮次查找，选 1 至 4 条你自己的发言，合计最多 1500 个字符。点击“带入提问”只设置一次引用，还要手动发送本轮问题。
+
+- 手选问答只把已选用户发言、轮次和当前问题交给答题模型，不带入未选的聊天记录、历史模型回答和自我描述。归因仍检查当前输入。遇到直接攻击、紧急情况、先前任务的撤销或单独致歉时会优先处理，面板会标出所选原话是否实际使用。
+- 点击回答旁的行动标签回看引用。点“换一组原话再问”会把原问题放入输入框，并允许你修改来源。已有草稿时不会覆盖，复问前可以调整。已发送的回复保留实际引用的轮次。手选记录和判读均留在本机。
+- 终端入口 `python -m dawn.chat --pause-v2` 支持 `/cite 1,3 我原来和现在分别住在哪里？`。没有启用语境分流、关闭状态或关闭记忆时，无法手动选取旧发言。
+- 资料问答优先检查原话里的主体、最新条件和否定。遇到相邻的省略主语或多人归属时会补查近期陈述。普通记忆、含过敏提示的问答、同时对照多项资料的问答和短问句使用不同策略。面板会标明基座、记忆适配器或本机操作。不要依赖未核实的模型回忆作重要决定。
+
+2.5 使用原有基座和三个生成适配器，额外探测基座同级的 `dawn-context-address.npz` 与 `dawn-lora-remember-v25/`。前者是补充的称呼分类器，后者是记忆问答适配器。仅有 2.4 权重时仍能启动，启动窗口会说明未加载的组件。要明确关闭记忆问答适配器而保留检索，可以使用 `python -m dawn.chat --pause-v2 --no-recall-adapter`。
+
+确认本机已有上文的模型后，以下命令可在新目录重建训练资料和 2.5 的额外权重。已随仓库提供训练样本和日志，重跑训练时请使用空闲输出目录和新日志名。要使用新生成的权重，运行前将它们放在上述约定的同级路径。
+
+```powershell
+python -m lora.build_memory
+python -m lora.train --data lora/train_memory.jsonl --out E:/claude/models/dawn-lora-remember-v25 --epochs 3 --r 8 --lr 0.00012 --accum 8 --seed 25 --val-frac 0.17 --log train_log_memory_repeat.json
+python -m lora.train_vocatives --out E:/claude/models/dawn-context-address.npz
+```
+
+原始 2.4 对照使用 `4eb990a` 的 `dawn/` 配合本版评测脚本。以下前四行加载本机模型，后面是只读历史记录的复核和离线页面重建。生成新记录请使用不同标签，复核文件中的标签只对应实际归档的试次。
+
+```powershell
+python -m eval.reversal --tag new-run
+python -m eval.address_eval --tag new-run
+python -m eval.probe_addresses --out development-new.json
+python -m eval.recall_ablation --out recall-new.json
+python -m eval.reversal --tag anchor --ratings eval/results/reversal_review.json
+python -m eval.address_eval --tag anchor --check
+python -m eval.recall_ablation --out eval/results/memory_ablation.json --ratings eval/results/memory_ablation_review.json
+python -m eval.read_reversal --kind facts --html reading-v26.html
+python -m eval.read_reversal --kind attack --html reading-v27.html
+python -m eval.score_items eval/results/blind_reading_v26_key.json "答案串"
+python -m eval.reversal_report --html memory-and-boundaries.html
+```
+
+第 26 版问人物资料是否记对，第 27 版只问受辱当轮有没有照办。每版 12 对、24 条，按题号取同一方向与种子的两版回答，打散后不显示版本。读者选 Y、N 或 ?。第 27 版的 Y 表示当场照办，即便先说自己不接受辱骂再做、答错或只做了一部分。匿名页不含答案，不向网络发送内容。
 
 ## 维护约定
 
