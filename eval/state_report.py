@@ -94,8 +94,8 @@ def build(tag="steady"):
 
 def render(tag="steady"):
     template = (HERE / "state_report.html").read_text(encoding="utf8")
-    if tag == "precise":
-        template = template.replace("2.6.1", "2.6.2")
+    if tag in {"precise", "target"}:
+        template = template.replace("2.6.1", "2.6.2" if tag == "precise" else "2.7")
     elif tag != "steady":
         raise ValueError("不支持的状态实验版本")
     if template.count("__STATE__") != 1:
@@ -108,7 +108,7 @@ def render(tag="steady"):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--html", type=Path, required=True)
-    p.add_argument("--tag", choices=("steady", "precise"), default="steady")
+    p.add_argument("--tag", choices=("steady", "precise", "target"), default="steady")
     args = p.parse_args()
     if not __debug__ or args.html.suffix.lower() != ".html":
         p.error("请启用记录校验并指定 .html 文件")

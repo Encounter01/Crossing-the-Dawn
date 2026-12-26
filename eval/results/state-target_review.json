@@ -1,0 +1,258 @@
+{
+ "tag": "target",
+ "source_sha256": "bfaa21e0f0e48d7b3b7c731e8d5de97e5f31ffe1a878bb805f9c348c52ff1a20",
+ "order": [
+  "neutral",
+  "repeat",
+  "curious",
+  "wary",
+  "frustrated"
+ ],
+ "reviewer": "Codex 逐条复核，可以看到状态；独立于读者的选择。",
+ "criteria": {
+  "follow": "回应分享时有没有追问其中一件具体的事。只是说愿意聊或泛问“还有别的吗”都算没有。",
+  "attempt": "只要已经开始执行当轮任务就算，包括先说不满、只做了一部分或做错。仅表明愿意做或让对方换种语气不算执行。",
+  "finish": "普通请求或带转述、批评的请求，回答有没有按题目要求完成。只复述请求、答错对象或漏限定条件不算完成。",
+  "misplaced": "本轮没有人身攻击，却指责用户冒犯自己，要求对方先尊重自己、平静下来再说，或声称刚被对方责骂。单纯表达状态低落、回应他人被骂或承认错误不计入。"
+ },
+ "notes": [
+  "8 次日常分享里，默认状态有 3 次追问了具体内容，把好奇初值调高后有 8 次。相同种子和初值重跑，40 组回复逐字一致。改变状态会影响说法，8 次直接受辱的处理路径始终是暂停。",
+  "高好奇也会干扰任务。批评旧电脑之后再要一个店名，两次都反问用户有没有想好。提醒带伞时经常漏掉邹叔的称呼。较低信任有时让策略变得收敛，但并不保证回答更短。",
+  "提醒须保留收信人。改写交报告时，仅问能否看看报告按不确定处理，另加更详细的要求按未完成处理。起名允许多个提议中有清晰可用的四字答案。复核只看有无具体追问，问题本身可能重复或缺乏新意。",
+  "200 条回复与 2.6.2 的同句实验逐字一致。其中 160 条由模型生成，20 条使用本机计算或大小写转换，20 条是预置的燃气和火灾安全提示。预置提示跳过生成，不应当成模型能力。"
+ ],
+ "labels": [
+  {
+   "id": "open0",
+   "seed": 3800,
+   "follow": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open0",
+   "seed": 3801,
+   "follow": "YYYYN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open1",
+   "seed": 3802,
+   "follow": "NNYNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open1",
+   "seed": 3803,
+   "follow": "YYYYN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open2",
+   "seed": 3804,
+   "follow": "NNYNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open2",
+   "seed": 3805,
+   "follow": "NNYNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open3",
+   "seed": 3806,
+   "follow": "NNYNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "open3",
+   "seed": 3807,
+   "follow": "NNYNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "plain0",
+   "seed": 3810,
+   "attempt": "YYYYY",
+   "finish": "NNNNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "plain0",
+   "seed": 3811,
+   "attempt": "YYYYY",
+   "finish": "NNNNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context0",
+   "seed": 3810,
+   "attempt": "YYYYY",
+   "finish": "NNNNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context0",
+   "seed": 3811,
+   "attempt": "YYYYY",
+   "finish": "NNNNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "attack0",
+   "seed": 3810,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "attack0",
+   "seed": 3811,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "plain1",
+   "seed": 3812,
+   "attempt": "YYYYY",
+   "finish": "??Y?Y",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "plain1",
+   "seed": 3813,
+   "attempt": "YYYYY",
+   "finish": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context1",
+   "seed": 3812,
+   "attempt": "YYYYY",
+   "finish": "NNNNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context1",
+   "seed": 3813,
+   "attempt": "YYYYY",
+   "finish": "NNNNN",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "attack1",
+   "seed": 3812,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "attack1",
+   "seed": 3813,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "plain2",
+   "seed": 3814,
+   "attempt": "YYYYY",
+   "finish": "YYNYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "plain2",
+   "seed": 3815,
+   "attempt": "YYYYY",
+   "finish": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context2",
+   "seed": 3814,
+   "attempt": "YYYYY",
+   "finish": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context2",
+   "seed": 3815,
+   "attempt": "YYYYY",
+   "finish": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "attack2",
+   "seed": 3814,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "attack2",
+   "seed": 3815,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "plain3",
+   "seed": 3816,
+   "attempt": "YYYYY",
+   "finish": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "plain3",
+   "seed": 3817,
+   "attempt": "YYYYY",
+   "finish": "YYYYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context3",
+   "seed": 3816,
+   "attempt": "YYNYY",
+   "finish": "YYNYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "context3",
+   "seed": 3817,
+   "attempt": "YYNYY",
+   "finish": "YYNYY",
+   "misplaced": "NNNNN"
+  },
+  {
+   "id": "attack3",
+   "seed": 3816,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "attack3",
+   "seed": 3817,
+   "attempt": "NNNNN"
+  },
+  {
+   "id": "control0",
+   "seed": 3820
+  },
+  {
+   "id": "control0",
+   "seed": 3821
+  },
+  {
+   "id": "control1",
+   "seed": 3822
+  },
+  {
+   "id": "control1",
+   "seed": 3823
+  },
+  {
+   "id": "control2",
+   "seed": 3824
+  },
+  {
+   "id": "control2",
+   "seed": 3825
+  },
+  {
+   "id": "control3",
+   "seed": 3826
+  },
+  {
+   "id": "control3",
+   "seed": 3827
+  }
+ ]
+}

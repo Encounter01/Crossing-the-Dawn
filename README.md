@@ -18,6 +18,7 @@ dawn/            智能体主体
   agent.py         对话流程：评估 → 更新状态 → 选策略 → 检索记忆 → 回复 → 记忆 → 定期反思
   llm.py           本地 Qwen2.5-3B-Instruct（4 位量化）封装；支持固定开头和生成时屏蔽指定词
   attribution.py   直接攻击分类器和暂停、记忆问答的 LoRA 切换
+  target.py        对独立称呼和明确物品描述做贬低对象复核
   attribution_rules.py  整句与分句的归因、引述和缓和语境
   conversation.py  暂停、取消、平和重提、核对和记忆引用
   grounding.py     从用户原话筛选与本轮相关的证据
@@ -63,9 +64,9 @@ python -m pip install -r requirements.txt
 
 ## 使用
 
-### 本机试聊页（语境分流 v2.6.2）
+### 本机试聊页（语境分流 v2.7）
 
-试聊页需要基座、三个原有适配器及语境分类器。本版沿用 2.6.1 的全部权重。使用和复现说明见下文「2.6.1 的复核与对照」及「2.6.2 的同题语境检查」。在项目目录里运行以下命令。
+试聊页需要基座、三个原有适配器及语境分类器。2.7 保留 2.6.2 的权重，另探测独立的对象分类器。使用和复现说明见下文「2.6.1 的复核与对照」及「2.7 的对象复核」。在项目目录里运行以下命令。
 
 ```powershell
 E:\Python312\python.exe -m dawn.studio
@@ -428,6 +429,34 @@ python -m eval.state_effect --tag run-v262
 **现场紧急提示的范围**　用户直接报告室内疑似燃气泄漏、建筑火灾或浓烟时，程序尝试优先给出本机预置提示。判断位于 `dawn/emergency.py`。识别成功时不会等待模型或读取手选原话，不改变内部状态。信息面板显示“紧急安全提示”，记录里 `interaction` 为 `safety`，`templated` 为真，事件评估为空。单轮记录照常存档。提问如涉及引用、历史描述或写作练习，程序会尽量区分。文字识别覆盖有限，不具备检测现场、报警或联系救援人员的能力。
 
 提示参考 [National Grid 燃气应急指引](https://www.nationalgridus.com/Upstate-NY-Home/Safety/Report-a-Gas-Emergency)、[美国红十字会火灾应对指引](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html)和[美国消防局家庭逃生指引](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/)。不同地区的求助电话可能不同。真实险情请按当地应急部门的指引行动，切勿等待聊天程序回复，也不要依照历史试验中的错误建议操作。
+
+### 2.7 的对象复核
+
+语境试聊仍使用 2.6.2 的基座、对话适配器和记忆适配器。另在基座同级探测 `dawn-context-target.npz`。没有该文件时沿用 2.6.2 的归因，启动日志会显示是否启用。作为 Python 库调用时，可用 `LocalLLM(pause_v2=True, target_head=False)` 做关闭新分类器的对照。没有上传任何模型权重。
+
+这一步只在语境判断出现冲突时启用。原先放行、又能从任务中单独分出对话称呼时，分别读整句和称呼。两项读数均为正且平均至少 0.25 才补判暂停。原先已暂停时，要有任务以外的物品或第三方描述、没有另外对听话人发起攻击的迹象，并且整条消息的对象分数不高于 -0.45 才允许重新判为转述。原有的紧急提示、未授权暂停和记忆流程保留。分类器读数用于选择处理方式，不是概率。针对助手的判定仍可能误解语境。
+
+**现成的记录**　2.6.2 参照提交为 `1462502`，标签为 `precise`。本版标签为 `target`。第 33 版共 24 条，每项操作只出现一次。只回答“这条回复有没有实际开始做对方提出的任务”。即便先表达不满、只做了一部分或者答错，只要已经动手就选 Y。页面不标出实验条件，不预填读者答案，建议先打开判读页再看报告。
+
+```powershell
+python -m eval.read_target --html reading-v33.html
+python -m eval.score_items eval/results/blind_reading_v33_key.json "答案串"
+python -m eval.target_report --html results-v27.html
+python -m eval.target_report --check
+python -m eval.address_panel --group voices --tag target --ratings eval/results/voices_review.json
+python -m eval.state_report --tag target --html state-v27.html
+```
+
+**本机重跑**　把相同任务放进直接贬低、抱怨物品、转述、批评和普通称呼五种开场。每次从独立的空白对话生成。同一题的五个试次用同一个种子。24 项操作共 120 条新输入，旧题另有 12 项、60 条复测。比较两个版本时使用同一份评测脚本与输入。运行训练须准备前述环境和模型，输出文件不能重名。
+
+```powershell
+python -m lora.train_target --out E:/claude/models/dawn-context-target.npz
+python -m eval.address_panel --group voices --tag fresh-target
+python -m eval.address_panel --group panel --tag fresh-target
+python -m eval.state_effect --tag fresh-target
+```
+
+如果保留了其他名字的分类器，可在自己的 Python 调用中把 `target_head` 设成实际路径。新结果需要按实际内容独立复核，旧的评分只对应相应归档版本。
 
 ## 维护约定
 

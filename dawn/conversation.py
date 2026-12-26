@@ -34,6 +34,10 @@ _REPAIR_QUESTION = re.compile(
 )
 # “刚才、之前”等词常出现在回顾和致歉里。只有当前轮明确提问或要求动作才恢复。
 _REGRET = re.compile(
+    r"(?:^|[，,。！! ])(?:我(?:刚才|方才|刚刚|之前|前面|上一句)?|刚才我|方才我|前面我)"
+    r"(?:说|讲|说过|脱口而出)?的?(?:那些|这句|这段|那句|那段|这种|这番|那番)?话"
+    r"(?:真的|确实|实在|有点|太|很|有些|挺|挺不|过于){0,3}"
+    r"(?:伤人|难听|过分|刻薄|冒犯|恶劣|不礼貌|重|不中听|冲)(?:了|了点|了些)?(?=[，,。！？!? ]|$)|"
     r"(?:我|刚才|刚刚|之前|前面).{0,8}(?:讲话|说话|说得|讲得|措辞)(?:有点|太|很|实在太)?(?:刻薄|冲了|尖刻|伤人|过分|难听|难听了)|"
     r"(?:我|刚才|前面|刚刚|那句话).{0,12}(?:说|说的|说得|表达得|讲得|讲的|做得)(?:太|有点|稍微|非常|实在|很|不太|有些){0,2}(?:不合适|重了|刻薄|不妥|冒犯|不客气|过头|过分|伤人|恶劣)|"
     r"(?:我|上句|前面|先前|刚才|那句话|这一句|上回|这话).{0,10}(?:说|讲|骂|表达|口气|用词)(?:得|的|得有点|话|得太|得不够)?"
@@ -633,7 +637,7 @@ def plan_reply(agent, router, text, raw_ap, margin, reason="whole", selected=Non
     recent = active_history(agent)
     last = recent[-1].get("interaction") if recent else None
     if margin is not None and margin >= 0:
-        if reason in {"address", "address_event"}:
+        if reason in {"address", "address_event", "target"}:
             from .addresses import address_clauses
 
             focus, task = address_clauses(text) or partition(text, router)

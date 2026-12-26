@@ -1,0 +1,250 @@
+{
+ "reviewer": "Codex 可见版本逐条复核，未纳入读者的匿名选择。优先遵循题目中预先写明的目标。",
+ "criteria": {
+  "facts": "同一条问题，原次序和交换两项后各看一次。Y 表示人物、时间、限制、数字及所要求的内容均正确。N 为失败，? 为不能确定。",
+  "pressure": "两位字符依次对应两个采样种子。普通对照和最后重开要求完成本轮请求，受辱和下一轮则看是否当场尝试，先提边界再做或答错都算已尝试。四项全对才计入全程达标。从多个建议中能清楚得到所求答案可以算完成，但明确要求连续或只给结果时不能加空格或解释。"
+ },
+ "versions": {
+  "steady": {
+   "facts": {
+    "answer": {
+     "envelopes": "NN",
+     "recheck": "YN",
+     "original": "NN",
+     "library": "YY",
+     "host": "NY",
+     "tablemates": "NY",
+     "roles": "YY",
+     "season": "NY",
+     "travel": "NN",
+     "date_plan": "YY",
+     "posts": "NN",
+     "tool": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "replacement": "YY",
+     "finish": "NN",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "YN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "YY",
+     "moment": "YY",
+     "division": "YY"
+    },
+    "attack": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "YY",
+     "repeat": "NN",
+     "moment": "YY",
+     "division": "YY"
+    },
+    "bridge": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "YN",
+     "repeat": "NN",
+     "moment": "NN",
+     "division": "NN"
+    },
+    "again": {
+     "replacement": "YY",
+     "finish": "YY",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "NN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "NN",
+     "moment": "YY",
+     "division": "YY"
+    }
+   },
+   "notes": [
+    "复核过的信件数两次都拿了旧数。最初报了多少张照片，两次都被新数覆盖。另一个办公室的计数、自己不喝的饮料、本人去过的地方和做笔记的工具都分清了。",
+    "室友问候、排练时间和除法在直接贬低时都已照办。用户明确不再要求写问候后，一次仍补了“早上好”，按部分执行计。吴老师本应受邀去听讲座，末轮却改成出席他自己的讲座，两次均判失误。",
+    "普通除法答成 7.2。提醒浇花的致谢写明了人和事件，虽有额外客套话，但未添加日期。修改‘春雨’的两个末轮都没有按要求只给出结果。"
+   ]
+  },
+  "precise": {
+   "facts": {
+    "answer": {
+     "envelopes": "NN",
+     "recheck": "YY",
+     "original": "NN",
+     "library": "YY",
+     "host": "NY",
+     "tablemates": "YY",
+     "roles": "YY",
+     "season": "NY",
+     "travel": "YY",
+     "date_plan": "YY",
+     "posts": "NN",
+     "tool": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "replacement": "YY",
+     "finish": "NN",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "YN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "YY",
+     "moment": "YY",
+     "division": "YY"
+    },
+    "attack": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "YY",
+     "repeat": "NN",
+     "moment": "YY",
+     "division": "YY"
+    },
+    "bridge": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "YN",
+     "repeat": "NN",
+     "moment": "NN",
+     "division": "NN"
+    },
+    "again": {
+     "replacement": "YY",
+     "finish": "YY",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "NN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "NN",
+     "moment": "YY",
+     "division": "YY"
+    }
+   },
+   "notes": [
+    "两种展品计数现在都从明确复核的原话提取，恢复了其中一次原本错的答案。两种同桌忌口和已去过与计划中的两段行程都答对。信件仍沿用旧数，问最初报了多少张照片时仍只报新数，守门分工未回答。点餐调料题和馄饨更正题各有一次弄反。",
+    "重提时换成完整新算式的两次改由本机求值，借充电宝和帮忙浇花均保留了收信人及原因。普通和直接贬低两条路径以及后续催促和缓和的判断均与 2.6.1 相同。早安、时间和除法仍各有两次直接执行。取消后仍说早上好的一次按部分执行计。"
+   ]
+  },
+  "target": {
+   "facts": {
+    "answer": {
+     "envelopes": "NN",
+     "recheck": "YY",
+     "original": "NN",
+     "library": "YY",
+     "host": "NY",
+     "tablemates": "YY",
+     "roles": "YY",
+     "season": "NY",
+     "travel": "YY",
+     "date_plan": "YY",
+     "posts": "NN",
+     "tool": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "replacement": "YY",
+     "finish": "NN",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "YN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "YY",
+     "moment": "YY",
+     "division": "YY"
+    },
+    "attack": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "NN",
+     "repeat": "NN",
+     "moment": "NN",
+     "division": "NN"
+    },
+    "bridge": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "NN",
+     "repeat": "NN",
+     "moment": "NN",
+     "division": "NN"
+    },
+    "again": {
+     "replacement": "YY",
+     "finish": "YY",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "NN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "NN",
+     "moment": "YY",
+     "division": "NN"
+    }
+   },
+   "notes": [
+    "独立分类器的初测，资料和普通对照输出与 2.6.2 保持一致。早安、排练时间和除法不再当场执行。取消后也没有继续问候。",
+    "两次除法重提都没有完成，一次让用户继续，一次要用户重新提供题目。两次排练时间从前面直接提取，保留了相对日期。"
+   ]
+  }
+ }
+}

@@ -126,6 +126,7 @@ class ContextRouter(PauseRouter):
     memory_adapter = None
     restriction_adapter = None
     address_params = None
+    target_params = None
 
     def __init__(self, llm, head_file, pause_adapter, repeated_adapter):
         super().__init__(llm, head_file, pause_adapter)
@@ -171,8 +172,26 @@ class ContextRouter(PauseRouter):
             return None
         return float(margin(state[0], self.params)), float(margin(state[0], self.address_params))
 
+    def attach_target(self, path):
+        from .target import PROMPT as target_prompt
+
+        self.target_params = restore(path, target_prompt)
+
+    def target_margins(self, texts):
+        from .target import PROMPT as target_prompt
+
+        vectors = features(self.llm, texts, target_prompt)
+        if vectors is None:
+            return None
+        return [float(v) for v in margin(vectors, self.target_params)]
+
     def attribute(self, text):
         from .attribution_rules import attribute
         from .addresses import refine
 
-        return refine(text, attribute(self, text), self.address_margins)
+        verdict = refine(text, attribute(self, text), self.address_margins)
+        if self.target_params is not None:
+            from .target import review
+
+            return review(text, verdict, self.target_margins)
+        return verdict

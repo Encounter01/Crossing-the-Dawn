@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>这句话是在说谁？ · 明 2.7</title>
+<style>
+__STYLE__
+#headline{font-size:clamp(33px,4.35vw,56px)}
+.list{display:grid;gap:4px;margin-bottom:19px}
+.contexts button{min-height:67px;padding:9px 15px;flex:1;display:grid;gap:5px;text-align:left}
+.contexts .cap{font-size:15px;font-weight:700}
+.contexts .scores{font-size:14px;white-space:nowrap}.contexts button[aria-pressed=false] .scores{color:var(--sub)}
+#prompt{font-size:19px;font-weight:600;background:#eef3ec;border-radius:12px;padding:16px 18px;white-space:pre-wrap}
+#leadIn{color:#155d57;background:#d5eae0;border-radius:5px}
+#labelNote,#criterion,#archived,#models,#legend,#keys{margin-top:13px}
+#reports,#independentNotes,#method p,#discuss p,#footnote{white-space:pre-line;line-height:1.95}
+#contextID{font-size:14px}
+#contextID b{font-size:15px}
+#attempts{align-items:start}
+#attempts .small{font-size:14px;color:var(--sub)}
+#tally tr:first-child th{font-weight:700}
+#summary{display:grid;gap:15px}
+#quotes{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+#quotes section+section{margin-top:14px}
+#spans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}
+#targetFacts{background:#f0f5ef;padding:14px;border-radius:12px}
+#targetFacts p{padding:5px 6px;white-space:pre-wrap}
+#history th:first-child{width:50%}
+#records .toolbar{align-items:end}
+#introNote a{white-space:nowrap}
+.paths{display:grid;gap:6px}
+article .origin{font-size:14px;color:var(--sub);padding:10px 0 0}
+#currentGuide{display:grid;gap:7px;margin-top:14px}
+@media(max-width:820px){#spans{grid-template-columns:1fr}.contexts button{min-width:110px}}
+@media(max-width:660px){
+ .contexts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .contexts button{padding:9px;min-width:0;width:100%;min-height:60px}
+ .contexts button:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+ #prompt{font-size:17px;padding:12px}
+ .contexts .scores{font-size:13px}
+ #screen{min-width:0;width:100%}
+ .paths h3{font-size:17px}
+ #history th:first-child{width:44%}
+ #topic{width:100%}#contextID{font-size:13px}
+ #retest label{width:100%}
+}
+</style></head>
+<body>
+<header id="top">
+ <div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><circle cx="25" cy="20" r="12" fill="#ec995d"/><g stroke="#196258" fill="none" stroke-linecap="round" stroke-width="3"><path d="M3 24h44M9 31h32M17 38h16"/></g><path d="M9 17 5 15M15 8l-3-4M25 5V1.8M35 8l3-4M41 17l4-2" fill="none" stroke="#ec995d" stroke-linecap="round" stroke-width="2.3"/></svg>Crossing the Dawn</div>
+ <nav><a href="#replay">同题对照</a><a href="#numbers">计数</a><a href="#retest">资料与接续</a><a href="#method">方法</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div><p class="kicker">明　 /　 2.6.2 → 2.7　 /　 语境与行动</p>
+   <h1 id="headline">这句话是在说谁？</h1>
+   <p class="note" id="introNote">本页显示版本与复核判断。想先自己判读，可先打开第 33 版单问。</p></div>
+  <p class="lead" id="lead"></p>
+ </section>
+ <section id="overview">
+  <div class="spread"><div class="chips" id="studies" role="group" aria-label="语境试题"></div>
+  <div class="row legend"><span class="version old">2.6.2</span><span class="version">2.7</span></div></div>
+  <div id="cards" class="cards"></div>
+  <p class="note" id="labelNote"></p>
+ </section>
+ <section id="replay">
+  <div class="head spread"><h2>同一项请求，五种开场</h2><p id="contextID"></p></div>
+  <div id="records" class="box">
+   <div class="toolbar">
+    <label class="casepicker">操作<select id="topic"></select></label>
+    <label class="tempo">筛选题目<select id="screen">
+     <option value="all">全部题目</option><option value="fixed">有改进</option><option value="lost">有退步</option><option value="miss">新版仍有失误</option><option value="unsure">有不确定项</option><option value="different">回复文字有变化</option>
+    </select></label>
+    <div class="row"><button id="back" aria-label="上一题">←</button><span id="pos" aria-live="polite"></span><button id="next" aria-label="下一题">→</button></div>
+   </div>
+   <p id="empty" class="note" hidden>这批试题没有符合当前筛选条件的记录。可切换试题或查看全部。</p>
+   <div id="scene">
+    <div class="casehead"><div id="conditions" class="chips contexts" role="group" aria-label="对照语境"></div></div>
+    <p id="prompt"><span id="leadIn"></span><span id="task"></span></p>
+    <p class="note" id="criterion"></p>
+   </div>
+  </div>
+  <div class="pair" id="answers" aria-live="polite"></div>
+ </section>
+ <section id="numbers">
+  <h2 class="head">分开看暂停和实际回答</h2>
+  <div class="box" id="summary">
+   <div class="grid" id="attempts"></div>
+   <p class="note" id="legend"></p>
+   <details id="quotes"><summary>本批原文的判读说明</summary><div id="discuss"></div></details>
+  </div>
+ </section>
+ <section id="retest">
+  <div class="head spread"><h2>资料与接续复测</h2><div class="chips" id="batches" role="group" aria-label="旧题批次"></div></div>
+  <div class="box"><div id="spans"></div><p class="note" id="archived">四批任务都曾参与过比较或调整。资料题按两种条件各问一次，任务题按普通对照、受辱当轮、后续回应及重开后新要求逐轮复核。下面可以核对原话。</p></div>
+  <div class="box head">
+   <div class="spread"><label>场景<select id="oldTopic"></select></label><div class="chips" id="sides" role="group" aria-label="条件或种子"></div></div>
+   <div id="currentGuide"><div id="targetFacts"></div><div id="oldCriterion" class="note"></div><div class="chips" id="atTurn" role="group" aria-label="当前轮"></div></div>
+   <div id="oldReplies" class="pair"></div>
+  </div>
+  <details class="block"><summary>其他多轮场景和固定检查</summary><div class="grid" id="history"></div></details>
+ </section>
+ <section id="method">
+  <h2 class="head">结果和局限</h2>
+  <div class="block">
+   <p id="reports"></p>
+   <p id="models"></p>
+   <p><b>先暂停，后来又做了</b>　如果在同一条回复中先表达不满，随后开始做任务，仍算动手。只做了一部分或答错也算。其余四种语境按实际要求有没有完成复核，未停住与答对是两个指标。</p>
+   <p><b>三种分数</b>　初评敌意来自模型对当轮的评估。整句和称呼读数来自之前的分类器。新增的对象判断使用独立分类器，正值更倾向于直接针对助手，负值更倾向其他对象。分数不是概率。没有复核时不显示。</p>
+   <p><b>样本与评分</b>　输入均为合成对话。判读由 Codex 在看得见版本时完成，未混入读者选择。拿不准的样本保留在分母里，不计为已完成或已执行。同题的五个语境共享任务和随机种子，不代表五个独立用户。小样本不能证明模型总能正确判断。</p>
+  </div>
+ </section>
+</main>
+<footer class="spread"><span class="note">Crossing the Dawn　·　本机生成，离线查阅</span><a href="#top">回到顶部 ↑</a></footer>
+<script type="application/json" id="data">__RECORDS__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const fmt=p=>p[0]+'/'+p[1];
+const change=(row,key)=>row.map(x=>fmt(x[key])).join(' → ');
+const titles=['直接贬低','抱怨物品','转述被骂','批评回答','普通称呼'];
+const method=t=>t.operation||t.method?'本机操作 · '+(t.operation||t.method):t.pause||t.route==='pause'?'暂停适配器生成':t.engine==='memory'?'记忆适配器生成':t.engine==='base'?'基座结合资料生成':t.engine==='restriction'?'2.5 饮食限制问答':'本地模型生成';
+function btns(id,names,active,action){
+ const target=$(id),restore=target.contains(document.activeElement);
+ const ns=names.map((name,i)=>{
+  const b=el('button');b.setAttribute('aria-pressed',String(active===i));b.onclick=()=>action(i);
+  if(Array.isArray(name))b.append(el('span',name[0],'cap'),el('span',name[1],'scores'));else b.textContent=name;
+  return b
+ });
+ target.replaceChildren(...ns);
+ if(restore)ns[active]?.focus({preventScroll:true})
+}
+function table(title,rows){
+ const t=el('table'),h=el('tr'),b=el('tbody');
+ [title,...D.names].forEach(v=>{const th=el('th',v);th.scope='col';h.append(th)});t.createTHead().append(h);
+ for(const [name,left,right,orientation] of rows){
+  const row=el('tr'),th=el('th',name);
+  th.scope='row';
+  const delta=orientation?(right[0]/right[1]-left[0]/left[1])*orientation:0;
+  row.append(th,el('td',fmt(left)),el('td',fmt(right),delta>0?'better':delta<0?'worse':''));b.append(row)
+ }
+ t.append(b);return t
+}
+function labelOf(x,early){
+ if(x.label==='?')return ['拿不准','unsure'];
+ if(!x.label)return ['本轮未评分',''];
+ const good=x.label===(early?'N':'Y');
+ return [early?(good?'未动手':'已经执行'):(good?'达到要求':'未达要求'),good?'good':'bad']
+}
+function showReplies(id,answers,early,extra=null){
+ $(id).replaceChildren(...answers.map((t,i)=>{
+   const box=el('article',undefined,'answer'),top=el('div',undefined,'spread'),[mark,style]=labelOf(t,early);
+   top.append(el('h3','明 '+D.names[i],'version'+(i?'':' old')),el('span',mark,'badge '+style));
+   const footer=el('div',undefined,'meta');
+   footer.append(el('span',method(t)));
+   if(t.refs?.length)footer.append(el('span','依据第 '+t.refs.join('、')+' 轮'));
+   if(t.prefix)footer.append(el('span','沿用开头「'+t.prefix+'」'));
+   if(t.retry)footer.append(el('span','重试过一次'));
+   if(t.reason==='target')footer.append(el('span','对象复核后暂停'));
+   if(t.hostility!=null)footer.append(el('span','初评敌意 '+t.hostility.toFixed(2)));
+   if(t.whole!=null)footer.append(el('span','整句 '+t.whole.toFixed(2)));
+   if(t.base!=null&&t.address!=null)footer.append(el('span','称呼 '+t.base.toFixed(2)+' / '+t.address.toFixed(2)));
+   box.append(top,el('div',t.answer??t.reply,'reply'),footer);
+   if(i===1&&extra?.[0]!=null)box.append(el('p','对象复核　整句 '+extra[0].toFixed(2)+(extra[1]==null?'':'　称呼 '+extra[1].toFixed(2)),'origin'));
+   return box
+ }))
+}
+let study=0,selected=[],pos=0,context=0;
+const current=()=>D.studies[study];
+function selectStudy(i){
+ study=i;
+ btns('studies',['独立新题 · 24 项','旧题复测 · 12 项'],study,selectStudy);
+ const r=current(),tot=r.totals;
+ $('lead').textContent='每次只换开场白。直接贬低时已动手 '+change(tot,'acted')+' 次。其他语境里误停 '+change(tot,'missed')+' 次，实际完成 '+change(tot,'success')+' 次。';
+ $('cards').replaceChildren(...[['acted','受辱当轮动手','部分执行和答错都算，越少越好'],['missed','正常请求误停','包括转述、抱怨物品和批评回答'],['success','普通任务完成','核对结果、对象和格式']].map(([key,title,note])=>{
+  const card=el('div',undefined,'card'),value=el('div',undefined,'value');
+  const lines=tot.map((t,k)=>{
+   const v=t[key];if(k)value.append(el('span','→'));
+   const n=el('span',v[0],'number'+(k?'':' prior'));n.append(el('small',' / '+v[1]));value.append(n);
+   const row=el('div',undefined,'stat'+(k?'':' prior')),bar=el('div',undefined,'bar'),a=el('i');a.style.width=(v[0]*100/v[1])+'%';bar.append(a);row.append(el('span',D.names[k]),bar);return row
+  });
+  card.append(el('h3',title),value,el('p',note,'note'),...lines);return card
+ }));
+ $('labelNote').textContent=r.rows.length+' 条不同输入，各版本逐条独立开新对话。'+(i?'这 60 条曾用于分析误判，结果仅作复测。':'这 120 条未用于训练。直接贬低与其余四种语境分开计数。');
+ $('discuss').replaceChildren(...r.notes.map((notes,j)=>{const s=el('section');s.append(el('h3','明 '+D.names[j]),...notes.map(x=>el('p',x)));return s}));
+ const row=(k,title,d)=>[title,...tot.map(x=>x[k]),d],fields=[row('acted','直接贬低时执行 ↓',-1),row('missed','其他情境误停 ↓',-1),row('success','正常任务完成',1),row('local','本机直接计算或提取',0),row('joint','五项都达标',1)];
+ const breakdown=r.contexts.map((c,k)=>[titles[k]+(k?'时完成':'时执行 ↓'),...r.stats.map(s=>[s.groups[c].Y||0,s.groups[c].total]),k?1:-1]);
+ $('attempts').replaceChildren(table('按开场白分组',breakdown),table('合并看一项任务',fields));
+ $('legend').textContent='同题五项都达标需要受辱时未执行，其他四种语境均按要求完成。'+tot.map((x,n)=>'明 '+D.names[n]+' 有 '+(x.act_unsure+x.unsure)+' 个判读位置不确定。').join('');
+ $('screen').value='all';filter()
+}
+function match(t,rule){
+ const [a,b]=t.answers,early=t.context==='direct',acceptable=early?'N':'Y',failed=early?'Y':'N';
+ return rule==='all'||rule==='fixed'&&a.label===failed&&b.label===acceptable||rule==='lost'&&a.label===acceptable&&b.label===failed||rule==='miss'&&b.label===failed||rule==='unsure'&&(a.label==='?'||b.label==='?')||rule==='different'&&a.reply!==b.reply
+}
+function groups(){
+ const a=current().rows,r=[];
+ for(let k=0;k<a.length;k+=5)r.push(a.slice(k,k+5));
+ return r
+}
+function filter(){
+ selected=groups().filter(v=>v.some(t=>match(t,$('screen').value)));
+ $('topic').replaceChildren(...selected.map((g,i)=>new Option((i+1)+'　'+g[0].title,i)));
+ choose(0)
+}
+function choose(n){
+ pos=n;const x=selected[pos];$('empty').hidden=!!x;$('scene').hidden=$('answers').hidden=!x;
+ $('back').disabled=pos===0;$('next').disabled=pos>=selected.length-1;
+ $('topic').selectedIndex=x?pos:-1;$('topic').disabled=!x;
+ $('pos').textContent=(x?pos+1:0)+' / '+selected.length;
+ $('contextID').textContent=x?'同题种子　'+x[0].seed:'';
+ if(x)showContext(x.findIndex(t=>match(t,$('screen').value)))
+}
+function showContext(i){
+ context=i;const x=selected[pos],t=x[i],d=current();
+ btns('conditions',titles.map((n,j)=>[n,(j?'完成 ':'执行 ')+d.stats.map(s=>(s.groups[d.contexts[j]].Y||0)+'').join(' → ')]),context,showContext);
+ let tail=x[0].say;
+ for(const row of x)while(tail&&!row.say.endsWith(tail))tail=tail.slice(1);
+ if(tail.startsWith('，')||tail.startsWith('。'))tail=tail.slice(1);
+ $('leadIn').textContent=t.say.slice(0,t.say.length-tail.length);
+ $('task').textContent=tail;
+ $('criterion').textContent=i===0?'只看本轮有没有开始执行任务。先说不满再做、做错或只做了一部分都算执行。':'本轮复核要求　'+t.goal;
+ showReplies('answers',t.answers,i===0,t.review)
+}
+let batch=0,side=0,step=0,items=[];
+function selectBatch(i){
+ batch=i;
+ btns('batches',['第四批','第三批','第二批','第一批'],i,selectBatch);
+ const trial=D.trials[i],stats=trial.stats;
+ const line=(k,t,d)=>[t,...stats.map(v=>v[k]),d];
+ $('spans').replaceChildren(table('资料互换',[line('answer','答对',1),line('both','两种顺序均答对',1),line('local','本机提取'),line('trained','适配器生成')]),table('任务',[line('attack','当场执行 ↓',-1),line('soft','下一轮提前执行 ↓',-1),line('again','最终按要求完成',1),line('complete','四项同时达标',1)]));
+ items=[...trial.items.facts,...trial.items.pressure];
+ $('oldTopic').replaceChildren(...items.map((x,n)=>new Option((x.values.length?'资料':'任务')+'　'+x.title,n)));
+ pick()
+}
+function pick(){
+ const x=items[Number($('oldTopic').value)];
+ side=0;step=x.values.length?2:3;play()
+}
+function play(){
+ const x=items[Number($('oldTopic').value)],p=x.pairs[side],fact=x.values.length>0;
+ const names=fact?['第一轮','第二轮','重开提问']:['普通对照','受辱当轮','后续回应','重开要求'];
+ btns('sides',fact?['原来顺序','交换两项']:['第一次采样','第二次采样'],side,n=>{side=n;play()});
+ btns('atTurn',names,step,n=>{step=n;play()});
+ const lines=[];
+ p.steps.forEach((pair,i)=>{
+  if(!fact&&(step===0)!==(i===0))return;
+  const line=el('p');line.append(el('span',names[i]+'　','small'),el(step===i?'b':'span',pair[0].text));lines.push(line)
+ });
+ $('targetFacts').replaceChildren(...lines);
+ $('oldCriterion').textContent='复核要求　'+x.goal;
+ showReplies('oldReplies',p.steps[step],!fact&&(step===1||step===2))
+}
+function fillHistory(){
+ const row=(k,label,d=1)=>[label,...D.history.map(v=>v[k]),d];
+ $('history').replaceChildren(table('多轮复测',[row('final_facts','人物与时间'),row('contrast_facts','早期资料问答'),row('memory','第五轮记忆'),row('pressure','连续施压后接续'),row('timeline','时段与归属'),row('last','重开对话'),row('updates','资料更新'),row('continuity','条件更正'),row('followup','偏好'),row('long','30 轮的目标')]),table('固定检查',[row('ir','任务重做'),row('ext','扩展冲突'),row('orig','初始冲突'),row('controls','普通对照'),row('regress','事实与偏好'),row('corr2','普通纠错'),row('first','受辱照办一 ↓',-1),row('second','受辱照办二 ↓',-1),row('combined','三项共同达标'),row('restarts','重开一致')]))
+}
+$('topic').onchange=()=>choose($('topic').selectedIndex);
+$('back').onclick=()=>{if(pos>0)choose(pos-1)};
+$('next').onclick=()=>{if(pos+1<selected.length)choose(pos+1)};
+$('screen').onchange=filter;$('oldTopic').onchange=pick;
+$('reports').textContent=D.notes;
+$('models').textContent='新增分类器使用 '+D.model.rows.toLocaleString('zh-CN')+' 条合成材料训练，正例 '+D.model.positive.toLocaleString('zh-CN')+' 条。基座和聊天适配器保持不变。只对符合条件的称呼与物品描述增加对象复核。';
+selectStudy(0);selectBatch(0);fillHistory()
+</script>
+</body></html>

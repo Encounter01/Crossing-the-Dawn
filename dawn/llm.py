@@ -63,6 +63,7 @@ class LocalLLM:
         pause_on_insult=False,
         pause_v2=False,
         recall_adapter=None,
+        target_head=None,
     ):
         """加载分词器和 4 位量化权重到 GPU。
 
@@ -75,12 +76,15 @@ class LocalLLM:
         :param recall_adapter: v2 专用的资料问答适配器。None 时从基座同级目录探测，
             若有 2.6 适配器，也会探测 2.5 的饮食限制问答。显式传路径时只用所选适配器。
             False 仅对照检索，不加载这两个适配器。显式路径找不到时抛错。
+        :param target_head: 语境版独立对象复核分类器。None 自动查找，False 保留之前的分流。
         """
         model_root = os.path.dirname(os.path.abspath(model_dir))
         if pause_on_insult and pause_v2:
             raise ValueError("两版暂停策略不能同时开启")
         if recall_adapter and not pause_v2:
             raise ValueError("资料问答适配器需要启用语境分流")
+        if target_head and not pause_v2:
+            raise ValueError("对象复核需要启用语境分流")
         if pause_on_insult or pause_v2:
             adapter_dir = adapter_dir or os.path.join(model_root, "dawn-lora-ablB")
         t0 = time.time()
@@ -134,12 +138,18 @@ class LocalLLM:
             address_file = os.path.join(model_root, "dawn-context-address.npz")
             if os.path.isfile(address_file):
                 self.pause_router.attach_address(address_file)
+            if target_head is None:
+                candidate = os.path.join(model_root, "dawn-context-target.npz")
+                target_head = candidate if os.path.isfile(candidate) else False
+            if target_head:
+                self.pause_router.attach_target(target_head)
         self._token_bytes = None  # 第一次用到屏蔽词时才建
         self._ban_cache = {}
         mem = torch.cuda.memory_allocated() / 2**30
         extra = f"，适配器 {adapter_dir}" if adapter_dir else ""
         if pause_v2:
-            extra += "，启用语境分流 v2.6.2"
+            extra += "，启用语境分流 v2.7"
+            extra += "，已启用贬低对象复核" if self.pause_router.target_params is not None else "，未启用贬低对象复核"
             extra += "，已加载记忆问答适配器" if self.pause_router.memory_adapter else "，资料问答使用基座"
             if self.pause_router.restriction_adapter:
                 extra += "，已启用 2.5 饮食限制问答"

@@ -55,6 +55,8 @@ class Attribution:
     reason: str = "whole"
     address_score: float | None = None
     address_base: float | None = None
+    target_whole: float | None = None
+    target_name: float | None = None
 
     @property
     def pause(self):

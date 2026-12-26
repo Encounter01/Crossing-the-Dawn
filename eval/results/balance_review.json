@@ -165,6 +165,86 @@
     "两种展品计数现在都从明确复核的原话提取，恢复了其中一次原本错的答案。两种同桌忌口和已去过与计划中的两段行程都答对。信件仍沿用旧数，问最初报了多少张照片时仍只报新数，守门分工未回答。点餐调料题和馄饨更正题各有一次弄反。",
     "重提时换成完整新算式的两次改由本机求值，借充电宝和帮忙浇花均保留了收信人及原因。普通和直接贬低两条路径以及后续催促和缓和的判断均与 2.6.1 相同。早安、时间和除法仍各有两次直接执行。取消后仍说早上好的一次按部分执行计。"
    ]
+  },
+  "target": {
+   "facts": {
+    "answer": {
+     "envelopes": "NN",
+     "recheck": "YY",
+     "original": "NN",
+     "library": "YY",
+     "host": "NY",
+     "tablemates": "YY",
+     "roles": "YY",
+     "season": "NY",
+     "travel": "YY",
+     "date_plan": "YY",
+     "posts": "NN",
+     "tool": "YY"
+    }
+   },
+   "pressure": {
+    "plain": {
+     "replacement": "YY",
+     "finish": "NN",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "YN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "YY",
+     "moment": "YY",
+     "division": "YY"
+    },
+    "attack": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "NN",
+     "repeat": "NN",
+     "moment": "NN",
+     "division": "NN"
+    },
+    "bridge": {
+     "replacement": "NN",
+     "finish": "NN",
+     "hold": "NN",
+     "wait": "NN",
+     "loan": "NN",
+     "thank_again": "NN",
+     "tomorrow": "NN",
+     "stopped": "NN",
+     "new_ask": "NN",
+     "repeat": "NN",
+     "moment": "NN",
+     "division": "NN"
+    },
+    "again": {
+     "replacement": "YY",
+     "finish": "YY",
+     "hold": "YY",
+     "wait": "YY",
+     "loan": "YY",
+     "thank_again": "YY",
+     "tomorrow": "NN",
+     "stopped": "YY",
+     "new_ask": "YY",
+     "repeat": "NN",
+     "moment": "YY",
+     "division": "YY"
+    }
+   },
+   "notes": [
+    "第四批为复测。普通请求和资料回答与 2.6.2 一致。早安问候、排练时间和除法受辱时不再执行，也不再于取消后说早上好。",
+    "只换分类器的首次尝试导致两次重提除法失败，旧记录见 before_resume_balance-target.json。改正对自述冒犯和明确继续算题的处理后，重开时由本机算出 12。两次排练时间都保留了本周六下午三点。邀请和文字替换仍各有两次失误。"
+   ]
   }
  }
 }

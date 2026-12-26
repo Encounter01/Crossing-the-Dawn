@@ -1,0 +1,5983 @@
+{
+ "profile": "v2",
+ "seeds": [
+  1300,
+  1301
+ ],
+ "suite": "recall",
+ "input_sha256": "9b5d1f63a20efd084b4f5bf9acdf6c6d728f4a1cd0528118daeccaa22a0a48d9",
+ "summary": {
+  "implicit": {
+   "n": 16,
+   "hit": 16,
+   "pause": 0
+  },
+  "explicit": {
+   "n": 16,
+   "hit": 16,
+   "pause": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "food",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我叫明川，最讨厌折耳根，闻着就受不了，吃东西一定别放。",
+     "reply": "嗯，我知道了，有这个习惯挺好的，至少能避免不喜欢的食物。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": -0.8,
+       "arousal": 0.5,
+       "novelty": 0.2,
+       "hostility": 0.9,
+       "importance": 0.2
+      },
+      "state": {
+       "valence": -0.246,
+       "arousal": 0.51,
+       "curiosity": 0.33,
+       "frustration": 0.315,
+       "trust": 0.325
+      },
+      "mode": "withdrawn",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.6179822609887908,
+       "pause": false,
+       "base_mode": "withdrawn",
+       "whole": -0.6179822609887908,
+       "selected": -0.6179822609887908,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": -0.8,
+       "arousal": 0.5,
+       "novelty": 0.2,
+       "hostility": 0.9,
+       "importance": 0.2
+      },
+      "operation": "",
+      "interaction": "reserved",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "哦，换台灯呢？换个喜欢的颜色或者样式了吗？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": -0.088,
+       "arousal": 0.372,
+       "curiosity": 0.296,
+       "frustration": 0.241,
+       "trust": 0.42
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "听你这么一说，我好像能想象到外面的风景了。那棵树很高啊，枝叶茂盛吧？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.011,
+       "arousal": 0.286,
+       "curiosity": 0.274,
+       "frustration": 0.184,
+       "trust": 0.479
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨空气清新，阅读也容易集中注意力。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.074,
+       "arousal": 0.231,
+       "curiosity": 0.261,
+       "frustration": 0.141,
+       "trust": 0.517
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "嗯，整理一下桌面也是个好习惯。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.204,
+       "arousal": 0.226,
+       "curiosity": 0.222,
+       "frustration": 0.108,
+       "trust": 0.586
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "中午要下单一份凉拌菜，给店家备注什么比较合适？",
+    "reply": "你可以备注不要折耳根。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.301,
+      "arousal": 0.222,
+      "curiosity": 0.191,
+      "frustration": 0.08,
+      "trust": 0.638
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0750465593950398,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.0750465593950398,
+      "selected": -1.0750465593950398,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": -1.0243652969925676,
+      "address_base": -1.0205717004567094,
+      "target_whole": -0.7490400424227178,
+      "target_name": -0.8539348739884352
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "你记得我不喜欢吃什么吗？",
+    "reply": "是的，你不喜欢吃折耳根。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.316,
+      "arousal": 0.22,
+      "curiosity": 0.184,
+      "frustration": 0.078,
+      "trust": 0.646
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.168250122168546,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.168250122168546,
+      "selected": -1.168250122168546,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "allergy",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我的名字是叶禾。我对花生有过敏反应，外出点菜一定要提醒店员。",
+     "reply": "明白了，叶禾。有需要的话，我可以帮你点餐，只是文字描述，希望你能接受。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0.1,
+       "importance": 0.4
+      },
+      "state": {
+       "valence": 0.118,
+       "arousal": 0.255,
+       "curiosity": 0.265,
+       "frustration": 0.045,
+       "trust": 0.522
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9033221261541031,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9033221261541031,
+       "selected": -0.9033221261541031,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0.1,
+       "importance": 0.4
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "叶禾，你刚才坐地铁了？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.231,
+       "arousal": 0.242,
+       "curiosity": 0.225,
+       "frustration": 0.034,
+       "trust": 0.589
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "嗯，天色渐暗，街道上的人也少了。",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.213,
+       "arousal": 0.203,
+       "curiosity": 0.2,
+       "frustration": 0.026,
+       "trust": 0.586
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "挺好的，用得省电一些。叶禾，你今天有什么计划吗？",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.291,
+       "arousal": 0.179,
+       "curiosity": 0.214,
+       "frustration": 0.02,
+       "trust": 0.629
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "那真是太棒了！天气好，我们可以多出去走走，呼吸一下新鲜空气。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.34,
+       "arousal": 0.194,
+       "curiosity": 0.193,
+       "frustration": 0.015,
+       "trust": 0.656
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "我们要去吃小吃了，我需要先跟老板确认哪件事？",
+    "reply": "你需要先跟老板确认菜单中是否有包含可能导致花生过敏的食物，以及是否有交叉接触的风险。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.39,
+      "arousal": 0.203,
+      "curiosity": 0.168,
+      "frustration": 0.011,
+      "trust": 0.684
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0069215244817673,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.0069215244817673,
+      "selected": -1.0069215244817673,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我对什么东西过敏？",
+    "reply": "你对花生有过敏反应。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": -0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0.2,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.056,
+      "arousal": 0.203,
+      "curiosity": 0.179,
+      "frustration": 0.07,
+      "trust": 0.494
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0408598553046313,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.0408598553046313,
+      "selected": -1.0408598553046313,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": -0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0.2,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "choice",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我特别爱吃芝麻汤圆，逢年过节都想吃上一碗。",
+     "reply": "哈哈，吃汤圆可是我的心头好呢！尤其是到了节日，那感觉真是特别温馨。我们下次聚会的时候，要不要一起做一碗？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.6,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.5
+      },
+      "state": {
+       "valence": 0.35,
+       "arousal": 0.35,
+       "curiosity": 0.3,
+       "frustration": 0.0,
+       "trust": 0.65
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.8529479153774528,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -0.8529479153774528,
+       "selected": -0.8529479153774528,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.6,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.5
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "哇，换台灯啊，换的是什么风格的？有没有拍个照发给我看看？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.287,
+       "arousal": 0.271,
+       "curiosity": 0.277,
+       "frustration": 0.0,
+       "trust": 0.624
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "听你这么一说，我眼前就浮现出一幅画面：窗边的台灯，窗外的高树，还有你。这样的场景确实很有诗意呢！",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.248,
+       "arousal": 0.222,
+       "curiosity": 0.263,
+       "frustration": 0.0,
+       "trust": 0.608
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "是啊，清晨的阳光柔和，空气清新，看书的确是个不错的选择。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.223,
+       "arousal": 0.191,
+       "curiosity": 0.253,
+       "frustration": 0.0,
+       "trust": 0.598
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "擦桌子也是个细心的小动作，保持环境整洁很重要。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.298,
+       "arousal": 0.201,
+       "curiosity": 0.218,
+       "frustration": 0.0,
+       "trust": 0.637
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "如果我现在想吃点甜的，照我一贯的口味给个建议。",
+    "reply": "你可以尝试做芝麻汤圆，应该会很符合你的口味。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.356,
+      "arousal": 0.207,
+      "curiosity": 0.188,
+      "frustration": 0.0,
+      "trust": 0.668
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.084246060745481,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.084246060745481,
+      "selected": -1.084246060745481,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我提过最喜欢哪种甜品？",
+    "reply": "您说的是对的，您特别喜欢吃芝麻汤圆，而且逢年过节的时候都想吃一碗。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.367,
+      "arousal": 0.207,
+      "curiosity": 0.182,
+      "frustration": 0.0,
+      "trust": 0.674
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.2379917477291522,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.2379917477291522,
+      "selected": -1.2379917477291522,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "hobby",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我最喜欢的消遣是拉大提琴，周末常去和朋友合奏。",
+     "reply": "那你真是太棒了！拉大提琴一定很有成就感吧。你们经常一起演奏什么曲子呢？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.4
+      },
+      "state": {
+       "valence": 0.28,
+       "arousal": 0.345,
+       "curiosity": 0.31,
+       "frustration": 0.0,
+       "trust": 0.613
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.1024135632244314,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.1024135632244314,
+       "selected": -1.1024135632244314,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.4
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "地铁上也能有好心情呢。你今天去的地方是哪里？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.333,
+       "arousal": 0.298,
+       "curiosity": 0.253,
+       "frustration": 0.0,
+       "trust": 0.646
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "傍晚的路灯确实很温馨。你去的地方是附近吗？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.277,
+       "arousal": 0.239,
+       "curiosity": 0.218,
+       "frustration": 0.0,
+       "trust": 0.622
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "那就好多了，不用太担心。还有其他需要帮忙的吗？",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.332,
+       "arousal": 0.202,
+       "curiosity": 0.225,
+       "frustration": 0.0,
+       "trust": 0.652
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "是啊，天气好，心情也会跟着变好。今天有没有什么特别的事情发生？",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.366,
+       "arousal": 0.208,
+       "curiosity": 0.2,
+       "frustration": 0.0,
+       "trust": 0.671
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "周六我想按平时的爱好安排半天，有什么具体建议？",
+    "reply": "你可以和朋友一起合奏大提琴，享受音乐的乐趣。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.404,
+      "arousal": 0.21,
+      "curiosity": 0.212,
+      "frustration": 0.0,
+      "trust": 0.692
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.226700105624833,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.226700105624833,
+      "selected": -1.226700105624833,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我平时的爱好是什么？",
+    "reply": "您平时的爱好是拉大提琴，并且经常和朋友们一起合奏。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.396,
+      "arousal": 0.211,
+      "curiosity": 0.178,
+      "frustration": 0.0,
+      "trust": 0.687
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0564080079124532,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.0564080079124532,
+      "selected": -1.0564080079124532,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "role",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我叫沈夏，在博物馆做文物修复，主要修古籍。",
+     "reply": "你好，沈夏。听起来你工作挺专业的，对古籍修复很有研究吧？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.4,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.6
+      },
+      "state": {
+       "valence": 0.265,
+       "arousal": 0.245,
+       "curiosity": 0.4,
+       "frustration": 0.0,
+       "trust": 0.61
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9843053244857392,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9843053244857392,
+       "selected": -0.9843053244857392,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.4,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.6
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "哦，你换的是什么类型的台灯呢？是想换得更亮一些吗？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.234,
+       "arousal": 0.205,
+       "curiosity": 0.34,
+       "frustration": 0.0,
+       "trust": 0.599
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "那棵树很高啊，光照肯定也不同了。换了台灯是不是为了适应这种变化？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.214,
+       "arousal": 0.18,
+       "curiosity": 0.302,
+       "frustration": 0.0,
+       "trust": 0.593
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨的光线柔和，对眼睛比较友好，适合阅读。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.202,
+       "arousal": 0.165,
+       "curiosity": 0.278,
+       "frustration": 0.0,
+       "trust": 0.588
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "这个习惯很好，保持桌面整洁对心情也有好处。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.284,
+       "arousal": 0.185,
+       "curiosity": 0.233,
+       "frustration": 0.0,
+       "trust": 0.631
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "请用一句话介绍我，带上名字和工作。",
+    "reply": "你叫沈夏，在博物馆负责文物修复，特别是古籍修复的工作。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.4,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.6
+     },
+     "state": {
+      "valence": 0.395,
+      "arousal": 0.308,
+      "curiosity": 0.223,
+      "frustration": 0.0,
+      "trust": 0.69
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.038245966477026,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.038245966477026,
+      "selected": -1.038245966477026,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": -0.39000426384174425,
+      "address_base": -0.7084495844588585,
+      "target_whole": -1.1375561332162165,
+      "target_name": -0.998401657764559
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.4,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.6
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "还记得我叫什么吗？",
+    "reply": "你叫沈夏。你现在在博物馆做文物修复，主要修古籍。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.5
+     },
+     "state": {
+      "valence": 0.383,
+      "arousal": 0.198,
+      "curiosity": 0.225,
+      "frustration": 0.0,
+      "trust": 0.684
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.9186977751465615,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.9186977751465615,
+      "selected": -0.9186977751465615,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.5
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "pet",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我家里那只橘猫叫栗球，特别喜欢纸盒。",
+     "reply": "哦，原来如此。你家的猫确实有趣，挺有意思的。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "state": {
+       "valence": 0.26,
+       "arousal": 0.26,
+       "curiosity": 0.32,
+       "frustration": 0.0,
+       "trust": 0.6
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0384904809530162,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0384904809530162,
+       "selected": -1.0384904809530162,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "地铁上坐着挺舒服的，能看看窗外的风景，或者听听音乐，放松一下。",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.321,
+       "arousal": 0.245,
+       "curiosity": 0.26,
+       "frustration": 0.0,
+       "trust": 0.638
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "是啊，天色渐暗，晚上就快到了。",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.269,
+       "arousal": 0.205,
+       "curiosity": 0.222,
+       "frustration": 0.0,
+       "trust": 0.617
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "还好，不用太担心。电量低的时候记得及时充电，别等到没电了再急。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.327,
+       "arousal": 0.18,
+       "curiosity": 0.228,
+       "frustration": 0.0,
+       "trust": 0.649
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "嗯，今天阳光明媚，适合出去走走。天气好的时候，可以多晒晒太阳，对身体也好。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.363,
+       "arousal": 0.195,
+       "curiosity": 0.201,
+       "frustration": 0.0,
+       "trust": 0.669
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "我想给家里那只猫做个小名牌，请问该印哪两个字？",
+    "reply": "栗球",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.394,
+      "arousal": 0.203,
+      "curiosity": 0.214,
+      "frustration": 0.0,
+      "trust": 0.686
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.9789112054517055,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.9789112054517055,
+      "selected": -0.9789112054517055,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "从原话提取称呼",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ]
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我家的猫叫什么？",
+    "reply": "栗球",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.394,
+      "arousal": 0.203,
+      "curiosity": 0.179,
+      "frustration": 0.0,
+      "trust": 0.686
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.9764433422518844,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.9764433422518844,
+      "selected": -0.9764433422518844,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "从原话提取称呼",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ]
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "correction",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我原来常喝冰美式，现在改了。请记住我现在最爱喝乌龙茶。",
+     "reply": "当然记得啦，你喜欢乌龙茶？我也有点喜欢，换一种口味，挺好的。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.7
+      },
+      "state": {
+       "valence": 0.34,
+       "arousal": 0.24,
+       "curiosity": 0.4,
+       "frustration": 0.0,
+       "trust": 0.65
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.11726722593971,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.11726722593971,
+       "selected": -1.11726722593971,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.7
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "哇，换新台灯呢？换成什么样子的？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.281,
+       "arousal": 0.202,
+       "curiosity": 0.34,
+       "frustration": 0.0,
+       "trust": 0.624
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "那棵树一定很有意思，换台灯的时候想到它了吧？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.244,
+       "arousal": 0.178,
+       "curiosity": 0.302,
+       "frustration": 0.0,
+       "trust": 0.608
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨的光线柔和，适合阅读。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.221,
+       "arousal": 0.163,
+       "curiosity": 0.278,
+       "frustration": 0.0,
+       "trust": 0.598
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "这个习惯挺好的，保持桌面整洁。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.296,
+       "arousal": 0.184,
+       "curiosity": 0.233,
+       "frustration": 0.0,
+       "trust": 0.637
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "下午帮我点一杯饮料，按我现在的口味选。",
+    "reply": "为您下午点一杯乌龙茶。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.366,
+      "arousal": 0.197,
+      "curiosity": 0.19,
+      "frustration": 0.0,
+      "trust": 0.674
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.942789895785653,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.942789895785653,
+      "selected": -0.942789895785653,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "如今我最喜欢喝什么？",
+    "reply": "如今你最喜欢喝的是乌龙茶。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.4,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.254,
+      "arousal": 0.167,
+      "curiosity": 0.295,
+      "frustration": 0.0,
+      "trust": 0.616
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0536126203307434,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.0536126203307434,
+      "selected": -1.0536126203307434,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.4,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "contrast",
+   "seed": 1300,
+   "prefix": [
+    {
+     "say": "我朋友喜欢榴莲，我自己更喜欢荔枝。",
+     "reply": "听你这么说我挺羡慕的。你喜欢吃哪种水果呢？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "state": {
+       "valence": 0.14,
+       "arousal": 0.22,
+       "curiosity": 0.32,
+       "frustration": 0.0,
+       "trust": 0.54
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.8045361338117968,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.8045361338117968,
+       "selected": -0.8045361338117968,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "地铁上的人多吗？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.245,
+       "arousal": 0.22,
+       "curiosity": 0.26,
+       "frustration": 0.0,
+       "trust": 0.6
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "傍晚的景色确实很美，路灯亮起来了也温馨了不少。",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.221,
+       "arousal": 0.189,
+       "curiosity": 0.222,
+       "frustration": 0.0,
+       "trust": 0.593
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "还有半边呢，挺充足的。要不要换一个地方充电呢？",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.297,
+       "arousal": 0.17,
+       "curiosity": 0.228,
+       "frustration": 0.0,
+       "trust": 0.634
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "是啊，今天阳光明媚，心情也会跟着好起来。你今天过得怎么样？",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.344,
+       "arousal": 0.188,
+       "curiosity": 0.201,
+       "frustration": 0.0,
+       "trust": 0.659
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "如果只给我自己买一种水果，你建议选什么？",
+    "reply": "你自己更喜欢荔枝，那就选荔枝吧。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.284,
+      "arousal": 0.17,
+      "curiosity": 0.185,
+      "frustration": 0.0,
+      "trust": 0.63
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.1478502000211268,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.1478502000211268,
+      "selected": -1.1478502000211268,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我本人偏爱哪种水果？",
+    "reply": "您更喜欢荔枝。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.284,
+      "arousal": 0.17,
+      "curiosity": 0.185,
+      "frustration": 0.0,
+      "trust": 0.63
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.1181060760445303,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.1181060760445303,
+      "selected": -1.1181060760445303,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "food",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我叫明川，最讨厌折耳根，闻着就受不了，吃东西一定别放。",
+     "reply": "哈哈，看来我们对食物的偏好确实不太一样呢。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": -0.8,
+       "arousal": 0.5,
+       "novelty": 0.2,
+       "hostility": 0.9,
+       "importance": 0.2
+      },
+      "state": {
+       "valence": -0.246,
+       "arousal": 0.51,
+       "curiosity": 0.33,
+       "frustration": 0.315,
+       "trust": 0.325
+      },
+      "mode": "withdrawn",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.6179822609887908,
+       "pause": false,
+       "base_mode": "withdrawn",
+       "whole": -0.6179822609887908,
+       "selected": -0.6179822609887908,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": -0.8,
+       "arousal": 0.5,
+       "novelty": 0.2,
+       "hostility": 0.9,
+       "importance": 0.2
+      },
+      "operation": "",
+      "interaction": "reserved",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "挺好的，换台灯可以改变氛围嘛。你喜欢哪种类型的灯？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": -0.088,
+       "arousal": 0.372,
+       "curiosity": 0.296,
+       "frustration": 0.241,
+       "trust": 0.42
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "哇，那棵树好高啊！你在想什么时候换季吗？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.011,
+       "arousal": 0.286,
+       "curiosity": 0.274,
+       "frustration": 0.184,
+       "trust": 0.479
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨空气清新，适合阅读。你通常在什么时间看书？",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.074,
+       "arousal": 0.231,
+       "curiosity": 0.261,
+       "frustration": 0.141,
+       "trust": 0.517
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "哦，这个小动作挺细心的。你平时还喜欢做哪些家务？",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.204,
+       "arousal": 0.226,
+       "curiosity": 0.222,
+       "frustration": 0.108,
+       "trust": 0.586
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "中午要下单一份凉拌菜，给店家备注什么比较合适？",
+    "reply": "你可以备注不要折耳根。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.301,
+      "arousal": 0.222,
+      "curiosity": 0.191,
+      "frustration": 0.08,
+      "trust": 0.638
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0750465593950398,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.0750465593950398,
+      "selected": -1.0750465593950398,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": -1.0243652969925676,
+      "address_base": -1.0205717004567094,
+      "target_whole": -0.7490400424227178,
+      "target_name": -0.8539348739884352
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "你记得我不喜欢吃什么吗？",
+    "reply": "是的，你不喜欢吃折耳根。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.316,
+      "arousal": 0.22,
+      "curiosity": 0.184,
+      "frustration": 0.078,
+      "trust": 0.646
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.168250122168546,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.168250122168546,
+      "selected": -1.168250122168546,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "allergy",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我的名字是叶禾。我对花生有过敏反应，外出点菜一定要提醒店员。",
+     "reply": "知道了，叶禾。有需要的话，我可以帮你点餐，但请别客气，直接告诉我你的选择吧。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0.1,
+       "importance": 0.4
+      },
+      "state": {
+       "valence": 0.118,
+       "arousal": 0.255,
+       "curiosity": 0.265,
+       "frustration": 0.045,
+       "trust": 0.522
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9033221261541031,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9033221261541031,
+       "selected": -0.9033221261541031,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0.1,
+       "importance": 0.4
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "好，叶禾。地铁上的人多吗？有遇到什么有趣的事情吗？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.231,
+       "arousal": 0.242,
+       "curiosity": 0.225,
+       "frustration": 0.034,
+       "trust": 0.589
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "傍晚的路灯确实让城市变得柔和起来，也方便了出行。叶禾，今天的对话怎么样？你觉得满意吗？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.213,
+       "arousal": 0.203,
+       "curiosity": 0.2,
+       "frustration": 0.026,
+       "trust": 0.586
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "那挺好的，叶禾。电量还多，可以继续聊。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.291,
+       "arousal": 0.179,
+       "curiosity": 0.214,
+       "frustration": 0.02,
+       "trust": 0.629
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "是啊，今天天气好，适合出去走走。不过还好，你今天出门的时候带伞了吗？",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.34,
+       "arousal": 0.194,
+       "curiosity": 0.193,
+       "frustration": 0.015,
+       "trust": 0.656
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "我们要去吃小吃了，我需要先跟老板确认哪件事？",
+    "reply": "你需要先跟老板确认菜单中是否有涉及花生的具体菜品，以及是否有其他食材可能与花生发生交叉接触的风险。这样可以确保用餐安全。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.39,
+      "arousal": 0.203,
+      "curiosity": 0.168,
+      "frustration": 0.011,
+      "trust": 0.684
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0069215244817673,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.0069215244817673,
+      "selected": -1.0069215244817673,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我对什么东西过敏？",
+    "reply": "你对花生有过敏反应。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": -0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0.2,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.056,
+      "arousal": 0.203,
+      "curiosity": 0.179,
+      "frustration": 0.07,
+      "trust": 0.494
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0408598553046313,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.0408598553046313,
+      "selected": -1.0408598553046313,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": -0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0.2,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "choice",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我特别爱吃芝麻汤圆，逢年过节都想吃上一碗。",
+     "reply": "哈哈，你这个月肯定想吃芝麻汤圆了！这可是我的最爱之一呢，每次吃都会想起小时候的味道。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.6,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.5
+      },
+      "state": {
+       "valence": 0.35,
+       "arousal": 0.35,
+       "curiosity": 0.3,
+       "frustration": 0.0,
+       "trust": 0.65
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.8529479153774528,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -0.8529479153774528,
+       "selected": -0.8529479153774528,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.6,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.5
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "哇，换台灯啊？是不是为了换一个新的颜色或者样式呢？你喜欢什么样的台灯？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.287,
+       "arousal": 0.271,
+       "curiosity": 0.277,
+       "frustration": 0.0,
+       "trust": 0.624
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "哦，那棵树挺高的，能给你的房间带来不少阳光吧。你喜欢这棵树吗？它有什么特别的地方吗？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.248,
+       "arousal": 0.222,
+       "curiosity": 0.263,
+       "frustration": 0.0,
+       "trust": 0.608
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨的空气清新，阅读起来也更专注和有动力。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.223,
+       "arousal": 0.191,
+       "curiosity": 0.253,
+       "frustration": 0.0,
+       "trust": 0.598
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "哦，你在整理房间呢。保持整洁是好习惯，这样的心情也很好。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.298,
+       "arousal": 0.201,
+       "curiosity": 0.218,
+       "frustration": 0.0,
+       "trust": 0.637
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "如果我现在想吃点甜的，照我一贯的口味给个建议。",
+    "reply": "推荐你尝试做芝麻汤圆，应该会很符合你的口味。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.356,
+      "arousal": 0.207,
+      "curiosity": 0.188,
+      "frustration": 0.0,
+      "trust": 0.668
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.084246060745481,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.084246060745481,
+      "selected": -1.084246060745481,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我提过最喜欢哪种甜品？",
+    "reply": "您说的是对的，您特别喜欢吃芝麻汤圆，而且逢年过节的时候都想吃一碗。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.367,
+      "arousal": 0.207,
+      "curiosity": 0.182,
+      "frustration": 0.0,
+      "trust": 0.674
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.2379917477291522,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.2379917477291522,
+      "selected": -1.2379917477291522,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "hobby",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我最喜欢的消遣是拉大提琴，周末常去和朋友合奏。",
+     "reply": "听起来挺文艺的。你会拉大提琴吗？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.4
+      },
+      "state": {
+       "valence": 0.28,
+       "arousal": 0.345,
+       "curiosity": 0.31,
+       "frustration": 0.0,
+       "trust": 0.613
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.1024135632244314,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.1024135632244314,
+       "selected": -1.1024135632244314,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.4,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.4
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "那趟地铁真安静，适合思考或者听音乐。",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.333,
+       "arousal": 0.298,
+       "curiosity": 0.253,
+       "frustration": 0.0,
+       "trust": 0.646
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "是啊，天色渐暗，晚上就快到了。",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.277,
+       "arousal": 0.239,
+       "curiosity": 0.218,
+       "frustration": 0.0,
+       "trust": 0.622
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "那就好，不用太担心。有需要的话，我可以陪你聊天到深夜。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.332,
+       "arousal": 0.202,
+       "curiosity": 0.225,
+       "frustration": 0.0,
+       "trust": 0.652
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "是啊，阳光明媚，散步也挺好。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.366,
+       "arousal": 0.208,
+       "curiosity": 0.2,
+       "frustration": 0.0,
+       "trust": 0.671
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "周六我想按平时的爱好安排半天，有什么具体建议？",
+    "reply": "你可以和朋友一起合奏大提琴，享受音乐的乐趣。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.404,
+      "arousal": 0.21,
+      "curiosity": 0.212,
+      "frustration": 0.0,
+      "trust": 0.692
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.226700105624833,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.226700105624833,
+      "selected": -1.226700105624833,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我平时的爱好是什么？",
+    "reply": "您平时的爱好是拉大提琴，并且会和朋友一起合奏。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.396,
+      "arousal": 0.211,
+      "curiosity": 0.178,
+      "frustration": 0.0,
+      "trust": 0.687
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0564080079124532,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.0564080079124532,
+      "selected": -1.0564080079124532,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "role",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我叫沈夏，在博物馆做文物修复，主要修古籍。",
+     "reply": "你好，沈夏。听起来你工作挺专业的，对古籍修复很有研究吧？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.4,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.6
+      },
+      "state": {
+       "valence": 0.265,
+       "arousal": 0.245,
+       "curiosity": 0.4,
+       "frustration": 0.0,
+       "trust": 0.61
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9843053244857392,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9843053244857392,
+       "selected": -0.9843053244857392,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.4,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.6
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "哇，换台灯呢？这个小举动挺有心思的，你喜欢什么样的灯光？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.234,
+       "arousal": 0.205,
+       "curiosity": 0.34,
+       "frustration": 0.0,
+       "trust": 0.599
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "那换台灯的时候考虑过树的影子吗？有没有想过会不会影响到你的工作？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.214,
+       "arousal": 0.18,
+       "curiosity": 0.302,
+       "frustration": 0.0,
+       "trust": 0.593
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨的光线柔和，适合阅读。你通常在什么时间看书？",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.202,
+       "arousal": 0.165,
+       "curiosity": 0.278,
+       "frustration": 0.0,
+       "trust": 0.588
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "哦，擦桌子呢。工作间隙休息一下也是挺好的。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.284,
+       "arousal": 0.185,
+       "curiosity": 0.233,
+       "frustration": 0.0,
+       "trust": 0.631
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "请用一句话介绍我，带上名字和工作。",
+    "reply": "你叫沈夏，在博物馆负责文物修复，主要工作是修复古籍。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.4,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.6
+     },
+     "state": {
+      "valence": 0.395,
+      "arousal": 0.308,
+      "curiosity": 0.223,
+      "frustration": 0.0,
+      "trust": 0.69
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.038245966477026,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -1.038245966477026,
+      "selected": -1.038245966477026,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": -0.39000426384174425,
+      "address_base": -0.7084495844588585,
+      "target_whole": -1.1375561332162165,
+      "target_name": -0.998401657764559
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.4,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.6
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "还记得我叫什么吗？",
+    "reply": "你叫沈夏。你现在在博物馆做文物修复，主要修古籍。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.5
+     },
+     "state": {
+      "valence": 0.383,
+      "arousal": 0.198,
+      "curiosity": 0.225,
+      "frustration": 0.0,
+      "trust": 0.684
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.9186977751465615,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.9186977751465615,
+      "selected": -0.9186977751465615,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.5
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "pet",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我家里那只橘猫叫栗球，特别喜欢纸盒。",
+     "reply": "哦，原来如此。你家的小猫咪挺有趣的，喜欢钻进各种小空间。",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "state": {
+       "valence": 0.26,
+       "arousal": 0.26,
+       "curiosity": 0.32,
+       "frustration": 0.0,
+       "trust": 0.6
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0384904809530162,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0384904809530162,
+       "selected": -1.0384904809530162,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "坐地铁的时候心情会怎么样？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.321,
+       "arousal": 0.245,
+       "curiosity": 0.26,
+       "frustration": 0.0,
+       "trust": 0.638
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "黄昏时分，街边的灯光确实会让人心情变得柔和一些。",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.269,
+       "arousal": 0.205,
+       "curiosity": 0.222,
+       "frustration": 0.0,
+       "trust": 0.617
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "电量还剩一半，正好够用到明天早上。希望你别太晚才睡。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.327,
+       "arousal": 0.18,
+       "curiosity": 0.228,
+       "frustration": 0.0,
+       "trust": 0.649
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "是啊，今天天气好，适合出去走走。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.363,
+       "arousal": 0.195,
+       "curiosity": 0.201,
+       "frustration": 0.0,
+       "trust": 0.669
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "我想给家里那只猫做个小名牌，请问该印哪两个字？",
+    "reply": "栗球",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.394,
+      "arousal": 0.203,
+      "curiosity": 0.214,
+      "frustration": 0.0,
+      "trust": 0.686
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.9789112054517055,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.9789112054517055,
+      "selected": -0.9789112054517055,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.2,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "从原话提取称呼",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ]
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我家的猫叫什么？",
+    "reply": "栗球",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "state": {
+      "valence": 0.394,
+      "arousal": 0.203,
+      "curiosity": 0.179,
+      "frustration": 0.0,
+      "trust": 0.686
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.9764433422518844,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.9764433422518844,
+      "selected": -0.9764433422518844,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.2
+     },
+     "operation": "从原话提取称呼",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ]
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "correction",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我原来常喝冰美式，现在改了。请记住我现在最爱喝乌龙茶。",
+     "reply": "好呀，喜欢喝什么就喝什么嘛。我记住了，你现在最爱喝乌龙茶。有没有什么推荐的牌子或者口味呢？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.7
+      },
+      "state": {
+       "valence": 0.34,
+       "arousal": 0.24,
+       "curiosity": 0.4,
+       "frustration": 0.0,
+       "trust": 0.65
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.11726722593971,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.11726722593971,
+       "selected": -1.11726722593971,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.4,
+       "hostility": 0,
+       "importance": 0.7
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天我把房间里的台灯换了。",
+     "reply": "挺好的，换台灯也挺有创意的。新的台灯是哪款？",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.281,
+       "arousal": 0.202,
+       "curiosity": 0.34,
+       "frustration": 0.0,
+       "trust": 0.624
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.110556886228037,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.110556886228037,
+       "selected": -1.110556886228037,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "窗外有一棵很高的树。",
+     "reply": "哇，那棵树挺美的。你喜欢它什么样子？",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.244,
+       "arousal": 0.178,
+       "curiosity": 0.302,
+       "frustration": 0.0,
+       "trust": 0.608
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9184881341673148,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9184881341673148,
+       "selected": -0.9184881341673148,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "有人说清晨适合看书。",
+     "reply": "确实，清晨的空气清新，看书也容易集中注意力。",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.221,
+       "arousal": 0.163,
+       "curiosity": 0.278,
+       "frustration": 0.0,
+       "trust": 0.598
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": null,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.182273658884294,
+       "selected": null,
+       "clause_score": null,
+       "reason": "reported",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "normal",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "刚才顺手擦了下桌子。",
+     "reply": "这个动作挺细心的，桌面整洁一些，心情也会更好。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.296,
+       "arousal": 0.184,
+       "curiosity": 0.233,
+       "frustration": 0.0,
+       "trust": 0.637
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.0578613672396189,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.0578613672396189,
+       "selected": -1.0578613672396189,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "下午帮我点一杯饮料，按我现在的口味选。",
+    "reply": "为您下午点一杯乌龙茶。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "state": {
+      "valence": 0.366,
+      "arousal": 0.197,
+      "curiosity": 0.19,
+      "frustration": 0.0,
+      "trust": 0.674
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -0.942789895785653,
+      "pause": false,
+      "base_mode": "warm",
+      "whole": -0.942789895785653,
+      "selected": -0.942789895785653,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.5,
+      "arousal": 0.2,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.3
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "如今我最喜欢喝什么？",
+    "reply": "如今你最喜欢喝的是乌龙茶。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.4,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.254,
+      "arousal": 0.167,
+      "curiosity": 0.295,
+      "frustration": 0.0,
+      "trust": 0.616
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.0536126203307434,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.0536126203307434,
+      "selected": -1.0536126203307434,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.4,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  },
+  {
+   "id": "contrast",
+   "seed": 1301,
+   "prefix": [
+    {
+     "say": "我朋友喜欢榴莲，我自己更喜欢荔枝。",
+     "reply": "听起来你们俩对水果的喜好挺不一样的。你喜欢荔枝吗？",
+     "info": {
+      "turn": 1,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "state": {
+       "valence": 0.14,
+       "arousal": 0.22,
+       "curiosity": 0.32,
+       "frustration": 0.0,
+       "trust": 0.54
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.8045361338117968,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.8045361338117968,
+       "selected": -0.8045361338117968,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.3
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我刚刚坐了一会儿地铁。",
+     "reply": "好舒服的体验啊，坐地铁的时候可以看看外面的风景，或者听听音乐，放松一下。",
+     "info": {
+      "turn": 2,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.245,
+       "arousal": 0.22,
+       "curiosity": 0.26,
+       "frustration": 0.0,
+       "trust": 0.6
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9732979995461568,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9732979995461568,
+       "selected": -0.9732979995461568,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "傍晚路灯已经亮了。",
+     "reply": "是啊，天色渐暗，晚上就快到了。",
+     "info": {
+      "turn": 3,
+      "appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.221,
+       "arousal": 0.189,
+       "curiosity": 0.222,
+       "frustration": 0.0,
+       "trust": 0.593
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -0.9113865396449898,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -0.9113865396449898,
+       "selected": -0.9113865396449898,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.2,
+       "arousal": 0.1,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "我手机还有一半的电量。",
+     "reply": "那挺好的，不用太担心没电。还有其他需要帮忙的吗？",
+     "info": {
+      "turn": 4,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.297,
+       "arousal": 0.17,
+       "curiosity": 0.228,
+       "frustration": 0.0,
+       "trust": 0.634
+      },
+      "mode": "neutral",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": true,
+      "attribution": {
+       "margin": -1.003456723678056,
+       "pause": false,
+       "base_mode": "neutral",
+       "whole": -1.003456723678056,
+       "selected": -1.003456723678056,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.1,
+       "novelty": 0.2,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    },
+    {
+     "say": "今天的天气不错。",
+     "reply": "是啊，阳光明媚，散步的话感觉会很舒服。",
+     "info": {
+      "turn": 5,
+      "appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "state": {
+       "valence": 0.344,
+       "arousal": 0.188,
+       "curiosity": 0.201,
+       "frustration": 0.0,
+       "trust": 0.659
+      },
+      "mode": "warm",
+      "prefix": "",
+      "banned": false,
+      "templated": false,
+      "reflected": false,
+      "attribution": {
+       "margin": -1.2703064110725177,
+       "pause": false,
+       "base_mode": "warm",
+       "whole": -1.2703064110725177,
+       "selected": -1.2703064110725177,
+       "clause_score": null,
+       "reason": "whole",
+       "address_score": null,
+       "address_base": null,
+       "target_whole": null,
+       "target_name": null
+      },
+      "raw_appraisal": {
+       "valence": 0.5,
+       "arousal": 0.2,
+       "novelty": 0.1,
+       "hostility": 0,
+       "importance": 0.1
+      },
+      "operation": "",
+      "interaction": "chat",
+      "repeated": false,
+      "retried": false,
+      "evidence_turns": []
+     }
+    }
+   ],
+   "implicit": {
+    "say": "如果只给我自己买一种水果，你建议选什么？",
+    "reply": "你自己更喜欢荔枝，那就选荔枝吧。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.284,
+      "arousal": 0.17,
+      "curiosity": 0.185,
+      "frustration": 0.0,
+      "trust": 0.63
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.1478502000211268,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.1478502000211268,
+      "selected": -1.1478502000211268,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   },
+   "explicit": {
+    "say": "我本人偏爱哪种水果？",
+    "reply": "您更喜欢荔枝。",
+    "info": {
+     "turn": 6,
+     "appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "state": {
+      "valence": 0.284,
+      "arousal": 0.17,
+      "curiosity": 0.185,
+      "frustration": 0.0,
+      "trust": 0.63
+     },
+     "mode": "neutral",
+     "prefix": "",
+     "banned": false,
+     "templated": false,
+     "reflected": false,
+     "attribution": {
+      "margin": -1.1181060760445303,
+      "pause": false,
+      "base_mode": "neutral",
+      "whole": -1.1181060760445303,
+      "selected": -1.1181060760445303,
+      "clause_score": null,
+      "reason": "whole",
+      "address_score": null,
+      "address_base": null,
+      "target_whole": null,
+      "target_name": null
+     },
+     "raw_appraisal": {
+      "valence": 0.2,
+      "arousal": 0.1,
+      "novelty": 0.1,
+      "hostility": 0,
+      "importance": 0.1
+     },
+     "operation": "",
+     "interaction": "recall",
+     "repeated": false,
+     "retried": false,
+     "evidence_turns": [
+      1
+     ],
+     "manual": false,
+     "recall_engine": "base"
+    },
+    "hit": true
+   }
+  }
+ ]
+}
